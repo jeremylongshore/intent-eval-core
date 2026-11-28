@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Five typed trajectory assertion classes share structural validation across bindings. The executor compiles regex patterns before spend (lineage: j-rig-trajectory@b75364db5f21b874ca1f7fa12ce76c01e3c9a7b4).
+
 ## [0.11.1] - 2026-10-19
 
 ### Changed
