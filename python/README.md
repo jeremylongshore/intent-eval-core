@@ -63,9 +63,9 @@ Plus `GATE_RESULT_V1_URI` (the canonical predicate URI at
 
 ## How it stays in lockstep with the TypeScript kernel
 
-### Proposed trajectory assertions
+### Trajectory assertions
 
-The trajectory API is a draft pending [Class-2 record 014](../000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md); it is not in the published package. Its regex syntax policy remains undecided. The current candidate validates structure only.
+The unreleased trajectory API follows [Class-2 record 014](../000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md). Python validates the pattern as a nonempty string. The executor checks ECMAScript syntax before spend.
 
 Decode JSON with `json.loads`, validate with `EvalSpec.model_validate`, and preserve wire names and absent fields when serializing:
 

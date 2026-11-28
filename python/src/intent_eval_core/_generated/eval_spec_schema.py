@@ -222,8 +222,8 @@ class FileExistsTarget(RootModel[FileExistsTarget1 | FileExistsTarget2]):
     root: FileExistsTarget1 | FileExistsTarget2
 
 
-class In(BaseModel):
-    pass
+class In(RootModel[constr(min_length=1)]):
+    root: constr(min_length=1)
 
 
 class FileMatchesShaInTarget1(BaseModel):
