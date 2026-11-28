@@ -35,3 +35,22 @@ scripts/canonical-payload.fixture.json
 # 6hm8 — runtime reference drift gate and its corruption/missing-file tests.
 scripts/codegen-validators.ts
 scripts/codegen-validators.test.ts
+
+# 0k3s — Pydantic regeneration preservation and failure-path regressions.
+scripts/codegen_pydantic.py
+python/tests/test_codegen_preservation.py
+
+# wcze.9 — reviewed development-dependency mitigations and bypass regressions.
+patches/*.patch
+scripts/toolchain-patches.test.ts
+
+# wcze.10 — Python generator security pin and published compatibility checks.
+python/pyproject.toml
+python/tests/test_codegen_security.py
+
+# h08j.6.3 — declared type-test floor and its compilation/discovery inputs.
+scripts/type-test-inventory.test.ts
+tests/TESTING.md
+vitest.config.ts
+tsconfig.json
+package.json

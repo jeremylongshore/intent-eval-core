@@ -8,8 +8,8 @@ name = "intent-eval-core"
 # Schemas under schemas/v1/ are the shared source of truth for both
 # distributions, so the versions move together. CI gate:
 # scripts/check_version_lockstep.py.
-version = "0.11.0"
-description = "Python (Pydantic v2) distribution of @intentsolutions/core — the canonical contracts kernel for the Intent Eval Platform. The same entity + predicate contracts the TypeScript package exposes as Zod validators + JSON Schemas, as Pydantic v2 models."
+version = "0.11.1"
+description = "The spec authority kernel for agent-native artifacts — Python runtime models from @intentsolutions/core, using Pydantic v2."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
@@ -49,7 +49,7 @@ dependencies = [
 # Codegen + parity-test toolchain. The datamodel-code-generator version is
 # PINNED for reproducible generation (matches DCG_PIN in scripts/codegen_pydantic.py).
 dev = [
-  "datamodel-code-generator[http]==0.25.9",
+  "datamodel-code-generator[http]==0.86.0",
   "pytest>=8.0",
 ]
 

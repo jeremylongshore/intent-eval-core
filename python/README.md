@@ -1,16 +1,21 @@
 # intent-eval-core (Python)
 
-Python (Pydantic v2) distribution of
-[`@intentsolutions/core`](https://www.npmjs.com/package/@intentsolutions/core) —
-the canonical contracts kernel for the
-[Intent Eval Platform](https://github.com/jeremylongshore/intent-eval-lab).
+The spec authority kernel for agent-native artifacts — Python runtime models.
+
+This Pydantic v2 distribution provides runtime contracts from
+[`@intentsolutions/core`](https://www.npmjs.com/package/@intentsolutions/core)
+for the [Intent Eval Platform](https://github.com/jeremylongshore/intent-eval-lab).
+It does not implement the kernel's authoring-schema validators. The kernel's
+[authority and upstream sources](https://github.com/jeremylongshore/intent-eval-core#authority-and-upstream-sources)
+explain the marketplace scope, upstream provenance, and authoring lifecycle.
 
 The **same** entity + predicate contracts the TypeScript package exposes as Zod
 validators and JSON Schemas, here as **Pydantic v2 models** for Python
 consumers. The models are code-generated from the canonical `schemas/v1/*.json`
 JSON Schemas and validated for parity against the same golden fixtures the
 TypeScript/AJV side validates — a payload accepted by the Zod validator is
-accepted here, and one rejected there is rejected here.
+accepted here, and one rejected there is rejected here for the shared fixture
+set. A known published exception for omitted nullable fields is recorded below.
 
 ## Install
 
@@ -47,11 +52,11 @@ print(gate.gate_decision)                 # GateDecision.pass_
 
 ## What's exported
 
-15 canonical entities + 3 predicate bodies (Blueprint B § 2 / § 7 + SkillVersion DR-028 T1 + UsageEvent DR-103 D1):
+16 canonical entities + 4 predicate bodies (Blueprint B § 2 / § 7 + SkillVersion DR-028 T1 + UsageEvent and HumanReview DR-103 D1):
 
 | Entity models | Predicate-body models |
 | --- | --- |
-| `EvalSpec`, `EvalRun`, `MatcherMap`, `EvidenceBundle`, `JudgeDecision`, `RuntimeReceipt`, `RegressionPack`, `RolloutGate`, `SkillSnapshot`, `SessionTrace`, `ToolInvocation`, `CostRecord`, `FailureTaxonomy` | `GateResultV1`, `RetractionV1`, `DashboardRenderV1` |
+| `EvalSpec`, `EvalRun`, `MatcherMap`, `EvidenceBundle`, `JudgeDecision`, `RuntimeReceipt`, `RegressionPack`, `RolloutGate`, `SkillSnapshot`, `SkillVersion`, `HumanReview`, `SessionTrace`, `ToolInvocation`, `CostRecord`, `UsageEvent`, `FailureTaxonomy` | `GateResultV1`, `RetractionV1`, `DashboardRenderV1`, `SkillRefinerPassV1` |
 
 Plus `GATE_RESULT_V1_URI` (the canonical predicate URI at
 `evals.intentsolutions.io`).
@@ -80,6 +85,13 @@ wire = spec.model_dump(mode="json", by_alias=True, exclude_unset=True)
   `datamodel-code-generator` (pinned) over the canonical
   `schemas/v1/*.json`. The output lives in `intent_eval_core/_generated/`
   (reference material; never import from it directly).
+- **Security and compatibility** — generation requires the exact 0.86.0 pin
+  and rejects remote schema references. Scoped defaults preserve 0.11.0's
+  Python behavior for 21 omitted nullable fields across eight entities, even
+  though the canonical JSON Schemas require those fields. The defaults are
+  enumerated in `scripts/codegen_pydantic.py`; `test_codegen_security.py`
+  records these known differences. Removing them is a separate contract
+  decision tracked by `bd_000-projects-wcze.11`, not part of this security update.
 - **Cross-field rules** — the JSON Schema `allOf`/`if-then` conditional rules
   (e.g. gate-result/v1's "advisory requires advisory_severity",
   "fail/advisory/error requires a non-empty reason") cannot be expressed by the

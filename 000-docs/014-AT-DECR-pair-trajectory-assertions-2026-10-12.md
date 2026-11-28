@@ -1,6 +1,6 @@
 # Class-2 pair review: typed trajectory assertions
 
-**Status: PROPOSED — awaiting Jeremy Longshore’s decision.** Neither review is owner ratification. Kernel merge, release preparation and J-Rig migration remain pending.
+**Status: RATIFIED for kernel source integration, 2026-11-28.** Jeremy delegated the outstanding decisions to the acting CTO. The kernel checks that a pattern is a nonempty string. J-Rig owns ECMAScript compilation before spend. Package publication and adapter migration remain separate work.
 
 ## Scope and authority
 
@@ -36,7 +36,7 @@ Use `tool-called`, `tool-not-called`, `order-before`, `file-exists` and `file-ma
 
 All parameter objects are strict. File selectors require exactly one nonempty `path` or `pattern`; optional fields reject null. Preserve the existing slash-based `in` restrictions without inventing additional path normalization. `negate` must never turn invalid or missing evidence into success; that rule is executor-owned.
 
-## Decision still required: regex boundary
+## Regex boundary considered during review
 
 The existing J-Rig validator calls JavaScript `new RegExp(pattern)` without flags. That differs from Python `re` and the installed standard JSON Schema regex checker. For example, `a\Z`, `\8`, and `(?<name>x)` expose differing acceptance. Passing a structural string check does not prove valid ECMAScript syntax.
 
@@ -45,7 +45,7 @@ The existing J-Rig validator calls JavaScript `new RegExp(pattern)` without flag
 | Exact ECMAScript validation | Every kernel binding rejects the same syntax J-Rig rejects | Python needs a verified ECMAScript parser or a bounded Node syntax oracle; dependency and deployment implications require a decision |
 | Structural contract | Kernel validates parameter types, requiredness and cross-field rules; executor compiles patterns before spend | No JavaScript runtime dependency for Python; explicitly accepts some structurally valid declarations that J-Rig rejects |
 
-No portable-subset restriction or Python-regex substitution is proposed. Until Jeremy selects this boundary, a structural candidate is a review artifact and must not be merged or advertised as full acceptance parity.
+No portable-subset restriction or Python-regex substitution is proposed. The selected structural contract guarantees cross-binding shape validation. Syntax acceptance belongs to the executor.
 
 ## CTO review
 
@@ -184,7 +184,7 @@ The candidate must include TypeScript types, canonical JSON Schema, public Zod/P
 
 ## Decision and provenance
 
-**Decision: pending.** Jeremy has not selected the regex strategy, ratified this proposal, or authorized a specific release commit. The complete verbatim seat returns and structured vote records are retained in executive decision council session `2026-10-12-typed-trajectory-assertions`, `session.jsonl`. This Markdown is generated from those session records and filed with the document-filing workflow.
+**Decision: adopt the five typed assertions and the structural regex boundary for kernel source integration.** The two advisory reviews above record the positions at review time.
 
 ## Candidate implementation and review follow-up
 
