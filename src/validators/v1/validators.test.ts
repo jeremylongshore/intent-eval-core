@@ -121,6 +121,25 @@ describe('Zod validators — positive fixtures parse cleanly', () => {
 });
 
 describe('Zod validators — negative fixtures REJECT', () => {
+  it('rejects an empty RuntimeReceipt worker identity', () => {
+    const receipt = RuntimeReceiptSchema.parse(loadJson('runtime-receipt.valid.json'));
+    const result = RuntimeReceiptSchema.safeParse({ ...receipt, worker_identity: '' });
+    expect(result.error?.issues.map((issue) => issue.path)).toEqual([['worker_identity']]);
+  });
+
+  it('accepts zero RuntimeReceipt network egress bytes and rejects negative usage', () => {
+    const receipt = RuntimeReceiptSchema.parse(loadJson('runtime-receipt.valid.json'));
+    const withEgress = (bytes: number) => ({
+      ...receipt,
+      actual_resource_usage: { ...receipt.actual_resource_usage, network_egress_bytes: bytes },
+    });
+    expect(RuntimeReceiptSchema.safeParse(withEgress(0)).success).toBe(true);
+    const result = RuntimeReceiptSchema.safeParse(withEgress(-1));
+    expect(result.error?.issues.map((issue) => issue.path)).toEqual([
+      ['actual_resource_usage', 'network_egress_bytes'],
+    ]);
+  });
+
   it('gate-result missing gate_name → REJECT', () => {
     const result = GateResultV1Schema.safeParse(
       loadJson('gate-result.invalid-missing-gate_name.json'),
