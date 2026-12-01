@@ -76,7 +76,7 @@ test:types (tsd) + harness:verify + api:check/api:diff + Codecov upload.
 
 ## Project structure
 
-Package version: **`@intentsolutions/core@0.11.1`**. Check npm and PyPI for published versions; npm releases carry Sigstore provenance. The kernel is **bicameral** — a runtime tier and an authoring tier:
+Package version: **`@intentsolutions/core@0.12.0`**. Check npm and PyPI for published versions; npm releases carry Sigstore provenance. The kernel is **bicameral** — a runtime tier and an authoring tier:
 
 ```text
 intent-eval-core/
