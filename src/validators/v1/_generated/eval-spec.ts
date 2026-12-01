@@ -108,7 +108,7 @@ export default z
         ),
       )
       .describe(
-        'Legacy named assertions retain open targets; trajectory assertions have strict typed targets. extension:true payloads remain opaque, including class-name collisions. Class-2 proposal 014 is awaiting ratification.',
+        'Legacy named assertions retain open targets. Trajectory assertions have strict typed targets. Payloads with extension set to true remain opaque, including class-name collisions.',
       ),
     scoring: z
       .object({

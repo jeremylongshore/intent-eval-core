@@ -65,7 +65,7 @@ Plus `GATE_RESULT_V1_URI` (the canonical predicate URI at
 
 ### Trajectory assertions
 
-The unreleased trajectory API follows [Class-2 record 014](../000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md). Python validates the pattern as a nonempty string. The executor checks ECMAScript syntax before spend.
+Version 0.12.0 introduced typed trajectory assertions. Python checks that each pattern is a nonempty string. J-Rig compiles the pattern as ECMAScript before running the evaluation. [Class-2 decision 014](https://github.com/jeremylongshore/intent-eval-core/blob/v0.12.0/000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md)
 
 Decode JSON with `json.loads`, validate with `EvalSpec.model_validate`, and preserve wire names and absent fields when serializing:
 

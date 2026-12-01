@@ -1,6 +1,6 @@
 /**
- * Structural trajectory contract candidate (bd_000-projects-dn6j.15).
- * Regex syntax policy is pending Class-2 record 014; no syntax parity is claimed.
+ * Structural trajectory contract (Class-2 decision 014).
+ * The kernel checks nonempty pattern strings. J-Rig compiles their ECMAScript syntax.
  */
 import { z } from 'zod';
 

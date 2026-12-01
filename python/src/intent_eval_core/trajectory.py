@@ -1,6 +1,6 @@
-"""Strict structural trajectory contracts; Class-2 proposal 014 is unratified.
+"""Structural trajectory contracts from Class-2 decision 014.
 
-Patterns are ECMAScript source, not Python regex. Syntax policy remains pending.
+The kernel checks for nonempty pattern strings. J-Rig compiles their ECMAScript syntax.
 Serialize with ``model_dump(mode="json", by_alias=True, exclude_unset=True)``
 to preserve omitted fields. No evidence is read or evaluated here.
 """

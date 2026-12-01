@@ -90,7 +90,7 @@ __all__ = [
     "SkillRefinerPassV1",
     # Constants
     "GATE_RESULT_V1_URI",
-    # Typed trajectory expressions and reusable targets (Class-2 proposal 014)
+    # Typed trajectory expressions and reusable targets (Class-2 decision 014)
     "TrajectoryAssertion",
     "TrajectoryToolMatcher",
     "ToolCalledTarget",
