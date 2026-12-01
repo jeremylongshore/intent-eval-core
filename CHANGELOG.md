@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Correct trajectory assertion descriptions in the JSON Schema and generated bindings. The kernel checks that each pattern is a nonempty string. Executors must compile the ECMAScript syntax before evaluation (lineage: intent-eval-core@v0.12.0).
+
 ## [0.12.0] - 2026-11-28
 
 ### Added

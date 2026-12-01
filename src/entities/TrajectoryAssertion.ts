@@ -1,7 +1,7 @@
 /**
  * Declarative trajectory assertions (bd_000-projects-dn6j.15).
  * Execution, evidence completeness and fail-closed outcomes belong to consumers.
- * Class-2 proposal: 000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md.
+ * Class-2 decision: 000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md.
  */
 
 export const TRAJECTORY_ASSERTION_CLASSES = [
