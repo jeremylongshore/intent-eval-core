@@ -19,7 +19,7 @@ Part of the **[Intent Eval Platform](https://github.com/intent-solutions-io/inte
 
 Shared contracts for the [Intent Eval Platform](https://github.com/jeremylongshore/intent-eval-lab) — TypeScript types, JSON Schemas, Zod validators, and state machines for runtime evidence and authoring artifacts.
 
-> **Package version — v0.11.1.** Published versions are listed on [npm](https://www.npmjs.com/package/@intentsolutions/core) and [PyPI](https://pypi.org/project/intent-eval-core/). Contracts follow SemVer. npm releases carry Sigstore provenance — verify the installed release via `npm audit signatures`.
+> **Package version — v0.12.0.** Published versions are listed on [npm](https://www.npmjs.com/package/@intentsolutions/core) and [PyPI](https://pypi.org/project/intent-eval-core/). Contracts follow SemVer. npm releases carry Sigstore provenance — verify the installed release via `npm audit signatures`.
 
 ## Install
 
