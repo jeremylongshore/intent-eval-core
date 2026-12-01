@@ -130,8 +130,10 @@ describe('runtime reference codegen', () => {
     await expect(generateValidators(root, false)).rejects.toThrow('Expected a regular file');
     expect(readFileSync(target, 'utf8')).toBe('untouched');
   });
+});
 
-  it('CLI fails on drift and invalid arguments, and passes after regeneration', () => {
+describe('runtime reference codegen CLI', () => {
+  function cliFixture() {
     const root = fixture();
     mkdirSync(join(root, 'scripts'));
     cpSync(
@@ -146,17 +148,40 @@ describe('runtime reference codegen', () => {
         ['--experimental-strip-types', join(root, 'scripts/codegen-validators.ts'), ...args],
         { cwd: tmpdir(), encoding: 'utf8' },
       );
+    return { root, run };
+  }
+
+  it('rejects unknown arguments', () => {
+    const { run } = cliFixture();
     expect(run('--unknown').status).toBe(1);
+  });
+
+  it('reports missing references without writing them in check mode', () => {
+    const { root, run } = cliFixture();
     const stale = run('--check');
     expect(stale.status).toBe(1);
     expect(stale.stderr).toContain('sample.ts');
     expect(readdirSync(join(root, output))).toEqual(['README.md']);
+  });
+
+  it('accepts the output it regenerated', () => {
+    const { run } = cliFixture();
     expect(run().status).toBe(0);
     expect(run('--check').status).toBe(0);
+  });
+
+  it('rejects modified output without overwriting it in check mode', () => {
+    const { root, run } = cliFixture();
     writeFileSync(join(root, output, 'sample.ts'), '// tampered\n');
     expect(run('--check').status).toBe(1);
     expect(readFileSync(join(root, output, 'sample.ts'), 'utf8')).toBe('// tampered\n');
+  });
+
+  it('rejects malformed input', () => {
+    const { root, run } = cliFixture();
     writeFileSync(join(root, 'schemas/v1/sample.schema.json'), '{broken');
-    expect(run('--check').status).toBe(1);
+    const invalid = run('--check');
+    expect(invalid.status).toBe(1);
+    expect(invalid.stderr).toMatch(/JSON/i);
   });
 });
