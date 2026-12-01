@@ -151,9 +151,11 @@ describe('runtime reference codegen CLI', () => {
     return { root, run };
   }
 
-  it('rejects unknown arguments', () => {
-    const { run } = cliFixture();
+  it('rejects unknown arguments without changing output', () => {
+    const { root, run } = cliFixture();
+    const before = snapshot(root);
     expect(run('--unknown').status).toBe(1);
+    expect(snapshot(root)).toEqual(before);
   });
 
   it('reports missing references without writing them in check mode', () => {
