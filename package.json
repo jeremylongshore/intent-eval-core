@@ -142,7 +142,7 @@
     "tsd": "^0.33.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.2",
-    "vite": "^6.4.3",
+    "vite": "^6.4.5",
     "vitest": "^4.1.12"
   },
   "dependencies": {
@@ -152,6 +152,11 @@
     "patchedDependencies": {
       "braces@3.0.3": "patches/braces@3.0.3.patch",
       "sprintf-js@1.0.3": "patches/sprintf-js@1.0.3.patch"
+    },
+    "overrides": {
+      "fast-uri@>=3.0.0 <3.1.9": "3.1.9",
+      "minimatch@>=7.0.0 <11.0.1": "11.0.1",
+      "cross-spawn@>=7.0.0 <7.1.0": "7.1.0"
     }
   }
 }
