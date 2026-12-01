@@ -386,7 +386,7 @@
         "pattern": {
           "type": "string",
           "minLength": 1,
-          "description": "Nonempty ECMAScript regex source without flags. The executor compiles the pattern before running the evaluation."
+          "description": "Nonempty ECMAScript regex source without flags. Executors must compile the pattern before running the evaluation."
         },
         "produced": {
           "type": "boolean"
@@ -413,7 +413,7 @@
         "pattern": {
           "type": "string",
           "minLength": 1,
-          "description": "Nonempty ECMAScript regex source without flags. The executor compiles the pattern before running the evaluation."
+          "description": "Nonempty ECMAScript regex source without flags. Executors must compile the pattern before running the evaluation."
         },
         "in": {
           "type": "string",
