@@ -61,7 +61,7 @@ from .trajectory import (
 
 # Kept in lockstep with npm package.json#version by scripts/check_version_lockstep.py
 # (CI-gated). The JSON Schemas under schemas/v1/ are the shared source of truth.
-__version__ = "0.12.0"
+__version__ = "0.12.1"
 
 __all__ = [
     "__version__",
