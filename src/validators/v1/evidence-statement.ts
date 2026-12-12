@@ -32,7 +32,7 @@
  */
 
 import { z } from 'zod';
-import { GateResultV1Schema } from './gate-result-v1.js';
+import { GateResultV1ReaderSchema, GateResultV1Schema } from './gate-result-v1.js';
 import { GATE_RESULT_V1_URI } from './gate-result-v1.js';
 import { InTotoSubjectSchema } from './evidence-bundle.js';
 
@@ -41,6 +41,44 @@ export const IN_TOTO_STATEMENT_V1_TYPE = 'https://in-toto.io/Statement/v1' as co
 
 /** Length of the `sha256:` prefix every predicate `input_hash` carries. */
 const SHA256_PREFIX_LEN = 'sha256:'.length;
+
+/** Fields the statement invariants read. */
+interface EvidenceStatementInvariantInput {
+  subject: { name: string; digest: { sha256: string } }[];
+  predicate: { gate_id: string; input_hash: string };
+}
+
+/** Invariants I1 and I2, shared by the writer and reader statement schemas. */
+function checkEvidenceStatementInvariants(
+  data: EvidenceStatementInvariantInput,
+  ctx: z.RefinementCtx,
+): void {
+  const subject0 = data.subject[0];
+  /* v8 ignore next -- .min(1) guarantees subject[0]; guard is for noUncheckedIndexedAccess */
+  if (subject0 === undefined) return;
+
+  // I1 — subject[0].name MUST equal predicate.gate_id
+  if (subject0.name !== data.predicate.gate_id) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['subject', 0, 'name'],
+      message:
+        'subject[0].name must equal predicate.gate_id (Blueprint B § 7.3 line 792 invariant I1)',
+    });
+  }
+
+  // I2 — subject[0].digest.sha256 MUST equal predicate.input_hash sans sha256:
+  // prefix. input_hash is always sha256-prefixed (Sha256PrefixedSchema), so a
+  // plain slice is total here.
+  if (subject0.digest.sha256 !== data.predicate.input_hash.slice(SHA256_PREFIX_LEN)) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['subject', 0, 'digest', 'sha256'],
+      message:
+        'subject[0].digest.sha256 must equal predicate.input_hash without the sha256: prefix (Blueprint B § 7.3 line 792 invariant I2)',
+    });
+  }
+}
 
 /**
  * EvidenceStatement — one in-toto Statement v1 row carrying a `gate-result/v1`
@@ -59,33 +97,28 @@ export const EvidenceStatementSchema = z
     extensions: z.record(z.string(), z.unknown()).optional(),
   })
   .strict()
-  .superRefine((data, ctx) => {
-    const subject0 = data.subject[0];
-    /* v8 ignore next -- .min(1) guarantees subject[0]; guard is for noUncheckedIndexedAccess */
-    if (subject0 === undefined) return;
+  .superRefine(checkEvidenceStatementInvariants);
 
-    // I1 — subject[0].name MUST equal predicate.gate_id
-    if (subject0.name !== data.predicate.gate_id) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['subject', 0, 'name'],
-        message:
-          'subject[0].name must equal predicate.gate_id (Blueprint B § 7.3 line 792 invariant I1)',
-      });
-    }
-
-    // I2 — subject[0].digest.sha256 MUST equal predicate.input_hash sans sha256:
-    // prefix. input_hash is always sha256-prefixed (Sha256PrefixedSchema), so a
-    // plain slice is total here.
-    if (subject0.digest.sha256 !== data.predicate.input_hash.slice(SHA256_PREFIX_LEN)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['subject', 0, 'digest', 'sha256'],
-        message:
-          'subject[0].digest.sha256 must equal predicate.input_hash without the sha256: prefix (Blueprint B § 7.3 line 792 invariant I2)',
-      });
-    }
-  });
+/**
+ * EvidenceStatement READER schema (DR-064 rule (a), FORWARD).
+ *
+ * The in-toto envelope stays closed-world, but the `gate-result/v1` predicate is
+ * read with {@link GateResultV1ReaderSchema}: a field added by a later minor
+ * revision of the v1 body is dropped from the parsed output instead of failing
+ * the row. I1 and I2 are enforced exactly as on the writer schema. Consumers
+ * that verify rows someone else signed (dashboard ingest, the gate) use this.
+ */
+export const EvidenceStatementReaderSchema = z
+  .object({
+    _type: z.literal(IN_TOTO_STATEMENT_V1_TYPE),
+    subject: z.array(InTotoSubjectSchema).min(1),
+    predicateType: z.literal(GATE_RESULT_V1_URI),
+    predicate: GateResultV1ReaderSchema,
+    /** Non-normative experimental fields. Never used for ship/no-ship decisions. */
+    extensions: z.record(z.string(), z.unknown()).optional(),
+  })
+  .strict()
+  .superRefine(checkEvidenceStatementInvariants);
 
 export type EvidenceStatement = z.infer<typeof EvidenceStatementSchema>;
 
@@ -103,3 +136,6 @@ export type EvidenceStatement = z.infer<typeof EvidenceStatementSchema>;
 export const EvidenceBundlePayloadSchema = z.array(EvidenceStatementSchema);
 
 export type EvidenceBundlePayload = z.infer<typeof EvidenceBundlePayloadSchema>;
+
+/** Reader form of {@link EvidenceBundlePayloadSchema}: every row is read with {@link EvidenceStatementReaderSchema}. */
+export const EvidenceBundlePayloadReaderSchema = z.array(EvidenceStatementReaderSchema);
