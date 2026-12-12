@@ -35,6 +35,7 @@ Naming: `NNN-CC-ABCD-description-YYYY-MM-DD.md` where:
 | 014 | [Typed trajectory assertion pair review](014-AT-DECR-pair-trajectory-assertions-2026-10-12.md) | 2026-10-12 | AT-DECR | RATIFIED for source integration with structural pattern validation |
 | 015 | [YAML substitution policy baseline](015-AA-EVAL-yaml-shell-substitution-baseline-2026-10-19.md) | 2026-10-19 | AA-EVAL | Measured; kernel targets not met against marketplace labels; policy follow-up `9pey` remains open. |
 | 016 | [Kernel adoption disposition packet](016-PP-PLAN-kernel-adoption-disposition-2026-11-12.md) | 2026-11-12 | PP-PLAN | PROPOSED — owner decisions unset; skill-card, capability and evaluation-profile review for bead6fwn / issue90; no schema adoption or release. |
+| 017 | [Evidence contract vNext design](017-DR-RFC-evidence-contract-vnext-2026-12-12.md) | 2026-12-12 | DR-RFC | PROPOSED — design for the one-way-door review; reserves no field name or URI; blocked for release on the gate-result reader fix (#142). |
 
 ## Cross-repo authority chain
 
