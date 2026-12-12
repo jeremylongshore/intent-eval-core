@@ -67,7 +67,7 @@ One optional object. Every member below is inside it, so `gate-result/v1` gains 
 
 | Field | Type | Required | Source | Meaning |
 |---|---|---|---|---|
-| `methods` | object: `stats`, `judge`, `task` (each a method id) | yes | 129, 130, 131 | e.g. `iep-stats/1`. Lets a verifier pick the recomputation rules. |
+| `methods` | object: `stats` (required), `judge`, `task` (each a method id, present when that method applies; D4) | yes | 129, 130, 131 | e.g. `iep-stats/1`. Lets a verifier pick the recomputation rules. |
 | `cells` | array of §4.2 | yes (may be empty only on `error` rows) | 129 §2 | One entry per criterion per cell. |
 | `pins` | object, §4.3 | yes | plan direction | What exactly ran. |
 | `split` | object: `evaluated` (`dev` or `held_out`), `manifest_digest`, `salt_record_digest` | when the suite has a split | 131 §5 | Which split this evidence covers. |
@@ -88,7 +88,7 @@ One optional object. Every member below is inside it, so `gate-result/v1` gains 
 | `counts` | object: `attempted`, `completed`, `harness_failure_count`, `ungraded`, `n`, `c`, `unknown` | Source of truth. Statistics are derived from these. |
 | `interval` | object: `method` (`wilson`), `confidence` (0.95), `lower`, `upper` | 129 §4. |
 | `pass_k` | object: `k`, `estimate`, `lower` | Present only when the policy declares `k`; `lower` = `L^k`. |
-| `baseline` | object: `arms` (`[{arm, n, c}]`, arm ∈ `with`, `without`, `self_generated`), `difference`, `interval` (`newcombe`, `lower`, `upper`), `mde`, `mde_reference_rate` | 129 §8. `self_generated` measures Blueprint A's re-open trigger only. |
+| `baseline` | object: `arms` (`[{arm, config_id, config_version, n, c}]`, arm ∈ `with`, `without`, `self_generated`; D1), `difference`, `interval` (`newcombe`, `lower`, `upper`), `mde` (no upper bound; D2), `mde_reference_rate` | 129 §8. `self_generated` measures Blueprint A's re-open trigger only. The cell entry is keyed on the `with` arm's config. |
 | `judge` | object: `card_digest`, `f_u`, `l_adj` | Present when an LLM judge grades the criterion. 130 §9. |
 | `decision` | object: `threshold`, `under_sampled` (bool), `reason` | The emitting gate's own determination, for verification. |
 
@@ -124,7 +124,7 @@ Both are new URIs under `evals.intentsolutions.io`, minted only after review.
    `interval`, `pass_k`, `baseline`, `judge` or `decision`. Counts may stay for diagnosis.
 3. **Count consistency.** `attempted = completed + harness_failure_count`; `c ≤ n`;
    `unknown ≤ n − c`. On a non-error row, `ungraded = 0` and `n = completed`.
-4. `pass_k` present ⇒ `n ≥ k`. `judge` present ⇔ `pins.judge_model_id` present.
+4. `pass_k` present ⇒ `n ≥ k`. `judge` present ⇒ `pins.judge_model_id` present (one-way; D3).
 5. `provenance_class = reported` ⇒ `pins.harness` names the external harness.
 
 **Enforced by verifiers** (audit-harness `report-lineage`), not the schema:
@@ -168,14 +168,17 @@ One criterion, one cell, 20 trials per arm, with-skill 18 of 20, without-skill 1
     "reward_hack_flags": [],
     "cells": [
       {
-        "cell": { "task_id": "t-01", "task_version": "1", "config_id": "default", "config_version": "1", "model": "<resolved model id>", "grader_snapshot_sha256": "<64 hex>" },
+        "cell": { "task_id": "t-01", "task_version": "1", "config_id": "default", "config_version": "1", "model": "<resolved model id>", "grader_snapshot_sha256": "sha256:<64 hex>" },
         "criterion_id": "produces-valid-report",
         "criterion_type": "achievement",
         "counts": { "attempted": 20, "completed": 20, "harness_failure_count": 0, "ungraded": 0, "n": 20, "c": 18, "unknown": 0 },
         "interval": { "method": "wilson", "confidence": 0.95, "lower": 0.698966, "upper": 0.972134 },
         "pass_k": { "k": 3, "estimate": 0.715789, "lower": 0.341483 },
         "baseline": {
-          "arms": [ { "arm": "with", "n": 20, "c": 18 }, { "arm": "without", "n": 20, "c": 11 } ],
+          "arms": [
+            { "arm": "with", "config_id": "default", "config_version": "1", "n": 20, "c": 18 },
+            { "arm": "without", "config_id": "no-skill", "config_version": "1", "n": 20, "c": 11 }
+          ],
           "difference": 0.35,
           "interval": { "method": "newcombe", "lower": 0.072146, "upper": 0.570072 },
           "mde": 0.395643,
@@ -209,3 +212,18 @@ Emit prototype rows from two emitters, J-Rig and a `claude plugin eval` result a
 unsigned fixtures. Check that every field can be filled from real output. Check that §6's schema
 invariants reject hand-made violations. Recompute every statistic in an independent
 implementation.
+
+## 11. Revisions after the two-emitter validation (000-docs/018)
+
+Validating the design against J-Rig and a mapped `claude plugin eval` result (018) changed five
+things. The tables and example above already include them.
+
+- **D1.** Each baseline arm names its own config, because the arms are separate cells.
+- **D2.** `mde` has no upper bound. A value above 1 means no lift is detectable at that size.
+- **D3.** The judge invariant is one-way. A judged criterion without a card is reported, and the
+  gate refuses it with `JUDGE_UNVALIDATED`.
+- **D4.** Only `methods.stats` is required.
+- **D5.** `grader_snapshot_sha256` uses the prefixed digest form.
+
+The draft schema these fixtures validate against is `018a`. The emitter and adapter gaps found
+(018 §4 and §5) decide what each emitter must change before it can produce vNext rows.
