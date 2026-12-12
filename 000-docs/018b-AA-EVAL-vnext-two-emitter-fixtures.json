@@ -1,0 +1,375 @@
+{
+  "description": "Design-validation fixtures for 000-docs/018. Unsigned; never evidence. Validate each `fixture.measurement` against 018a.",
+  "jrig": {
+    "source": "J-Rig origin/main c82d5b3, @j-rig/core summarizeGradeObservations over controlled observations (see 018 \u00a72.1)",
+    "jrig_output": {
+      "measurements": [
+        {
+          "task_id": "t-01",
+          "task_version": "1",
+          "config_id": "with-skill",
+          "config_version": "1",
+          "model": "claude-sonnet-5-5-20261101",
+          "grader_id": "produces-valid-report",
+          "grader_version": "1",
+          "grader_snapshot_sha256": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "attempted_runs": 21,
+          "completed_runs": 20,
+          "active_runs": 0,
+          "harness_failure_count": 1,
+          "graded_runs": 20,
+          "ungraded_completed_runs": 0,
+          "pass_count": 18,
+          "fail_count": 2,
+          "pass_rate": 0.9,
+          "standard_error": 0.06708203932499368,
+          "confidence_interval_95": {
+            "lower": 0.6989663547715128,
+            "upper": 0.9721335187862319,
+            "confidence_level": 0.95
+          },
+          "mean_score": 0.9,
+          "score_standard_error": 0.06882472016116853,
+          "judge_sampled_runs": 20,
+          "judge_vote_count": 60,
+          "judge_disagreement_count": 0,
+          "judge_disagreement_rate": 0,
+          "judge_agreement_mean": 1
+        },
+        {
+          "task_id": "t-01",
+          "task_version": "1",
+          "config_id": "without-skill",
+          "config_version": "1",
+          "model": "claude-sonnet-5-5-20261101",
+          "grader_id": "produces-valid-report",
+          "grader_version": "1",
+          "grader_snapshot_sha256": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "attempted_runs": 20,
+          "completed_runs": 20,
+          "active_runs": 0,
+          "harness_failure_count": 0,
+          "graded_runs": 20,
+          "ungraded_completed_runs": 0,
+          "pass_count": 11,
+          "fail_count": 9,
+          "pass_rate": 0.55,
+          "standard_error": 0.11124297730643495,
+          "confidence_interval_95": {
+            "lower": 0.34208534245034233,
+            "upper": 0.7418021417443759,
+            "confidence_level": 0.95
+          },
+          "mean_score": 0.55,
+          "score_standard_error": 0.11413288653790232,
+          "judge_sampled_runs": 20,
+          "judge_vote_count": 60,
+          "judge_disagreement_count": 2,
+          "judge_disagreement_rate": 0.1,
+          "judge_agreement_mean": 0.9
+        }
+      ],
+      "derived_unsure_counts": {
+        "with-skill": 0,
+        "without-skill": 2
+      }
+    },
+    "case_ledger": {
+      "cases": [
+        {
+          "case_id": "c-7f3a",
+          "split": "held_out",
+          "validity": "valid"
+        }
+      ]
+    },
+    "fixture": {
+      "measurement": {
+        "methods": {
+          "stats": "iep-stats/1",
+          "task": "iep-task/1"
+        },
+        "suite_role": "capability",
+        "provenance_class": "executed",
+        "case_ledger_digest": "sha256:6b8724df3686f68b5015000a9346dc5976277017ad60d8abeccc78de2c509bfb",
+        "pins": {
+          "model_id": "claude-sonnet-5-5-20261101",
+          "judge_model_id": "claude-haiku-5-5-20261101",
+          "harness": "j-rig@2.1.0"
+        },
+        "run_completeness": {
+          "partial": false,
+          "skipped_graders": []
+        },
+        "reward_hack_flags": [],
+        "cells": [
+          {
+            "cell": {
+              "task_id": "t-01",
+              "task_version": "1",
+              "config_id": "with-skill",
+              "config_version": "1",
+              "model": "claude-sonnet-5-5-20261101",
+              "grader_snapshot_sha256": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "criterion_id": "produces-valid-report",
+            "counts": {
+              "attempted": 21,
+              "completed": 20,
+              "harness_failure_count": 1,
+              "ungraded": 0,
+              "n": 20,
+              "c": 18,
+              "unknown": 0
+            },
+            "interval": {
+              "method": "wilson",
+              "confidence": 0.95,
+              "lower": 0.698966,
+              "upper": 0.972134
+            },
+            "pass_k": {
+              "k": 3,
+              "estimate": 0.715789,
+              "lower": 0.341483
+            },
+            "baseline": {
+              "arms": [
+                {
+                  "arm": "with",
+                  "config_id": "with-skill",
+                  "config_version": "1",
+                  "n": 20,
+                  "c": 18
+                },
+                {
+                  "arm": "without",
+                  "config_id": "without-skill",
+                  "config_version": "1",
+                  "n": 20,
+                  "c": 11
+                }
+              ],
+              "difference": 0.35,
+              "interval": {
+                "method": "newcombe",
+                "lower": 0.072146,
+                "upper": 0.570072
+              },
+              "mde": 0.395643,
+              "mde_reference_rate": 0.725
+            },
+            "decision": {
+              "threshold": 0.6,
+              "under_sampled": false,
+              "reason": "PASS_LOWER_BOUND"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "plugin_eval": {
+    "source": "Constructed from the documented aggregate-result.json field subset (schemaVersion 1); not real output (see 018 \u00a72.2)",
+    "sample_result": {
+      "schemaVersion": 1,
+      "partial": false,
+      "claudeVersion": "2.1.346",
+      "costUsd": 0.41,
+      "durationSeconds": 212,
+      "aggregates": {
+        "overallScore": 0.83,
+        "casesPassed": 1,
+        "casesTotal": 1,
+        "meanDelta": 0.5
+      },
+      "cases": [
+        {
+          "name": "writes-report",
+          "aggregates": {
+            "score": 0.83,
+            "delta": 0.5
+          },
+          "arms": {
+            "with": [
+              {
+                "error": null,
+                "aborted": null,
+                "skippedPaidGraders": false,
+                "graders": [
+                  {
+                    "name": "report-valid",
+                    "type": "llm",
+                    "passed": true
+                  },
+                  {
+                    "name": "used-skill",
+                    "type": "tool_used",
+                    "passed": true,
+                    "scored": false
+                  }
+                ]
+              },
+              {
+                "error": null,
+                "aborted": null,
+                "skippedPaidGraders": false,
+                "graders": [
+                  {
+                    "name": "report-valid",
+                    "type": "llm",
+                    "passed": true
+                  },
+                  {
+                    "name": "used-skill",
+                    "type": "tool_used",
+                    "passed": true,
+                    "scored": false
+                  }
+                ]
+              },
+              {
+                "error": null,
+                "aborted": null,
+                "skippedPaidGraders": false,
+                "graders": [
+                  {
+                    "name": "report-valid",
+                    "type": "llm",
+                    "passed": true
+                  },
+                  {
+                    "name": "used-skill",
+                    "type": "tool_used",
+                    "passed": true,
+                    "scored": false
+                  }
+                ]
+              }
+            ],
+            "without": [
+              {
+                "error": null,
+                "aborted": null,
+                "skippedPaidGraders": false,
+                "graders": [
+                  {
+                    "name": "report-valid",
+                    "type": "llm",
+                    "passed": true
+                  }
+                ]
+              },
+              {
+                "error": null,
+                "aborted": null,
+                "skippedPaidGraders": false,
+                "graders": [
+                  {
+                    "name": "report-valid",
+                    "type": "llm",
+                    "passed": false
+                  }
+                ]
+              },
+              {
+                "error": "timed out after 300s",
+                "aborted": null,
+                "skippedPaidGraders": false,
+                "graders": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "case_ledger": {
+      "cases": [
+        {
+          "case_id": "writes-report",
+          "split": "dev",
+          "validity": "unverified"
+        }
+      ]
+    },
+    "fixture": {
+      "measurement": {
+        "methods": {
+          "stats": "iep-stats/1"
+        },
+        "suite_role": "capability",
+        "provenance_class": "reported",
+        "case_ledger_digest": "sha256:beba0b1ea25715cd2ad4c767b89a9abf7a9dbc557f382a9e64ed42d9c4a72af3",
+        "pins": {
+          "model_id": "claude-sonnet-5-5-20261101",
+          "judge_model_id": "claude-haiku-5-5-20261101",
+          "harness": "claude-code-plugin-eval@2.1.346"
+        },
+        "run_completeness": {
+          "partial": false,
+          "skipped_graders": []
+        },
+        "reward_hack_flags": [],
+        "cells": [
+          {
+            "cell": {
+              "task_id": "writes-report",
+              "task_version": "sha256:36da1463649d7d914a1d43750aff1d1bc5c722a9394d8a1e15caf0bd96db9aa6",
+              "config_id": "with-plugin",
+              "config_version": "1.4.0",
+              "model": "claude-sonnet-5-5-20261101",
+              "grader_snapshot_sha256": "sha256:d3824bd019939fc29c6c25efff731eb87b481502cbb89f061e89486fccba38d2"
+            },
+            "criterion_id": "report-valid",
+            "counts": {
+              "attempted": 3,
+              "completed": 3,
+              "harness_failure_count": 0,
+              "ungraded": 0,
+              "n": 3,
+              "c": 3,
+              "unknown": 0
+            },
+            "interval": {
+              "method": "wilson",
+              "confidence": 0.95,
+              "lower": 0.438503,
+              "upper": 1.0
+            },
+            "baseline": {
+              "arms": [
+                {
+                  "arm": "with",
+                  "config_id": "with-plugin",
+                  "config_version": "1.4.0",
+                  "n": 3,
+                  "c": 3
+                },
+                {
+                  "arm": "without",
+                  "config_id": "without-plugin",
+                  "config_version": "none",
+                  "n": 2,
+                  "c": 1
+                }
+              ],
+              "difference": 0.5,
+              "interval": {
+                "method": "newcombe",
+                "lower": -0.192592,
+                "upper": 0.905469
+              },
+              "mde": 1.213302,
+              "mde_reference_rate": 0.75
+            },
+            "decision": {
+              "threshold": 0.6,
+              "under_sampled": true,
+              "reason": "UNDER_SAMPLED"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

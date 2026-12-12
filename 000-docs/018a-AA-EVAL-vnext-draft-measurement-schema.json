@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext-measurement:2026-12-12",
+  "title": "DRAFT gate-result/v1 measurement object (design validation only)",
+  "description": "Draft of the `measurement` object proposed in 000-docs/017, revised by the two-emitter validation in 000-docs/018. Not a contract: no URI, no field name reserved, never used to sign.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "methods",
+    "cells",
+    "pins",
+    "suite_role",
+    "provenance_class",
+    "case_ledger_digest",
+    "run_completeness",
+    "reward_hack_flags"
+  ],
+  "properties": {
+    "methods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stats"],
+      "properties": {
+        "stats": {
+          "const": "iep-stats/1"
+        },
+        "judge": {
+          "const": "iep-judge/1"
+        },
+        "task": {
+          "const": "iep-task/1"
+        }
+      }
+    },
+    "suite_role": {
+      "enum": ["capability", "regression"]
+    },
+    "provenance_class": {
+      "enum": ["executed", "reported"]
+    },
+    "case_ledger_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evaluated", "manifest_digest", "salt_record_digest"],
+      "properties": {
+        "evaluated": {
+          "enum": ["dev", "held_out"]
+        },
+        "manifest_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "salt_record_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "harness"],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "judge_model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "harness": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+$"
+        },
+        "sandbox_image_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mcp_recording_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "run_completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partial", "skipped_graders"],
+      "properties": {
+        "partial": {
+          "type": "boolean"
+        },
+        "skipped_graders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "reward_hack_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["flag_id", "case_id", "detector", "evidence_digest"],
+        "properties": {
+          "flag_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detector": {
+            "type": "string",
+            "pattern": "^[^@\\s]+@[^@\\s]+$"
+          },
+          "evidence_digest": {
+            "$ref": "#/$defs/digest"
+          }
+        }
+      }
+    },
+    "regraded_from": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundle_digest", "input_hash"],
+      "properties": {
+        "bundle_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "input_hash": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "optimiser_row_ref": {
+      "$ref": "#/$defs/digest"
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cellEntry"
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "confidence", "lower", "upper"],
+      "properties": {
+        "method": {
+          "const": "wilson"
+        },
+        "confidence": {
+          "const": 0.95
+        },
+        "lower": {
+          "$ref": "#/$defs/rate"
+        },
+        "upper": {
+          "$ref": "#/$defs/rate"
+        }
+      }
+    },
+    "cellEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell", "criterion_id", "counts"],
+      "properties": {
+        "cell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_id",
+            "task_version",
+            "config_id",
+            "config_version",
+            "model",
+            "grader_snapshot_sha256"
+          ],
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "task_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "grader_snapshot_sha256": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        "criterion_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criterion_type": {
+          "enum": ["achievement", "constraint"]
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attempted",
+            "completed",
+            "harness_failure_count",
+            "ungraded",
+            "n",
+            "c",
+            "unknown"
+          ],
+          "properties": {
+            "attempted": {
+              "$ref": "#/$defs/count"
+            },
+            "completed": {
+              "$ref": "#/$defs/count"
+            },
+            "harness_failure_count": {
+              "$ref": "#/$defs/count"
+            },
+            "ungraded": {
+              "$ref": "#/$defs/count"
+            },
+            "n": {
+              "$ref": "#/$defs/count"
+            },
+            "c": {
+              "$ref": "#/$defs/count"
+            },
+            "unknown": {
+              "$ref": "#/$defs/count"
+            }
+          }
+        },
+        "interval": {
+          "$ref": "#/$defs/interval"
+        },
+        "pass_k": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["k", "estimate", "lower"],
+          "properties": {
+            "k": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "estimate": {
+              "$ref": "#/$defs/rate"
+            },
+            "lower": {
+              "$ref": "#/$defs/rate"
+            }
+          }
+        },
+        "baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["arms", "difference", "interval", "mde", "mde_reference_rate"],
+          "properties": {
+            "arms": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["arm", "config_id", "config_version", "n", "c"],
+                "properties": {
+                  "arm": {
+                    "enum": ["with", "without", "self_generated"]
+                  },
+                  "config_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "config_version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "n": {
+                    "$ref": "#/$defs/count"
+                  },
+                  "c": {
+                    "$ref": "#/$defs/count"
+                  }
+                }
+              }
+            },
+            "difference": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "interval": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["method", "lower", "upper"],
+              "properties": {
+                "method": {
+                  "const": "newcombe"
+                },
+                "lower": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "upper": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              }
+            },
+            "mde": {
+              "type": "number",
+              "minimum": 0,
+              "description": "May exceed 1: then no lift is detectable at this sample size (018 finding P4)."
+            },
+            "mde_reference_rate": {
+              "$ref": "#/$defs/rate"
+            }
+          }
+        },
+        "judge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card_digest", "f_u", "l_adj"],
+          "properties": {
+            "card_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "f_u": {
+              "$ref": "#/$defs/rate"
+            },
+            "l_adj": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["threshold", "under_sampled", "reason"],
+          "properties": {
+            "threshold": {
+              "$ref": "#/$defs/rate"
+            },
+            "under_sampled": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
