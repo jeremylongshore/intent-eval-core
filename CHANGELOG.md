@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `GateResultV1ReaderSchema`, `EvidenceStatementReaderSchema` and `EvidenceBundlePayloadReaderSchema`
+  (`validators/v1`): reader forms for consumers of rows someone else signed. They enforce every
+  known field and cross-field invariant exactly as the writer schemas do, but drop unknown keys
+  instead of rejecting the row, as DR-064 rule (a) (FORWARD) requires. The writer schemas
+  (`GateResultV1Schema`, `EvidenceStatementSchema`) are unchanged and stay closed-world. Consumers
+  must move to the reader forms before any producer emits a field added after their pinned Core
+  version (#142).
+
 ## [0.12.1] - 2026-12-01
 
 ### Fixed
