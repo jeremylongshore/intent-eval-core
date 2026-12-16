@@ -81,7 +81,7 @@ Removing any waiver requires an engineer commit that adds the gate AND re-pins v
 
 | Layer | Gate | Tool | Invocation |
 | --- | --- | --- | --- |
-| L0 | enforcement harness | `@intentsolutions/audit-harness@1.4.0` | `pnpm exec audit-harness <cmd>` |
+| L0 | enforcement harness | `@intentsolutions/audit-harness@3.1.0` | `pnpm exec audit-harness <cmd>` |
 | L1 | pre-commit | `husky@9.1.7` + `lint-staged@17` | `.husky/pre-commit` |
 | L1 | CI checks | GitHub Actions | `.github/workflows/ci.yml` (`lint + typecheck + test + build` required) |
 | L2 | lint | ESLint 9 flat | `pnpm run lint` |

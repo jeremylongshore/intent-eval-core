@@ -16,6 +16,10 @@ unresolved classification signals. Registry hash:
 Installed harness: **1.4.0**. The separately tracked 2.0 propagation decision
 remains outside this refresh; no tooling upgrade was performed.
 
+Later change, 2026-12-16: the installed harness moved to **3.1.0**. The
+measurements and the registry hash in this audit were taken on 1.4.0 and have
+not been re-run on 3.1.0.
+
 The kernel owns contracts, schemas, validators and state machines. It ships
 Zod runtime validators and a Pydantic distribution; it does not execute agents,
 judge evaluations, sign evidence, or operate persistence services. The old
