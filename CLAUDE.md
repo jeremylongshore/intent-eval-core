@@ -160,25 +160,15 @@ Use `bd-sync link/note/close` for every state change. After bulk operations, JSO
 
 ## AI code review
 
-Advisory MiniMax and Greptile reviews were observed on
-[PR #121](https://github.com/jeremylongshore/intent-eval-core/pull/121) on
-2026-10-19. The July 2026 observation that both review services were inactive
-is historical. Gemini's retained configuration is not evidence that its service
-is active.
+The required CI checks are the only merge gate. All of them must pass on the
+exact PR head; merge with `safe-merge` under the estate merge policy.
 
-Read reviews that have arrived and check their claims against implementation
-and test evidence. Never wait for an advisory review to merge. All required
-checks must pass on the exact PR head; use `safe-merge` under the estate merge
-policy. Review comments do not replace deterministic CI or authorize weakening
-its gates.
-
-The MiniMax workflow runs defect and adversarial lanes with the review rules
-from the PR's base commit. It uses the SHA-pinned
-`jeremylongshore/minimax-code-review` fork, the same-repository PR guard,
-`MINIMAX_API_KEY`, and `ENABLE_MINIMAX_REVIEW=true`. Its prompts are grounded in
-this kernel's boundaries, JSON Schema/Zod/Pydantic parity, signed contracts,
-and cross-field invariants. Keep review configuration and API credentials
-separate; changing repository files does not install a GitHub App.
+MiniMax review is retired estate-wide (owner decision, 2026-12-10). This repo
+carries no MiniMax workflow (removed in #139); do not re-add one or wait for
+MiniMax comments. Greptile review is advisory where it runs: read a review that
+has arrived and check its claims against implementation and test evidence, but
+never wait for one. Gemini's retained configuration is inert. Review comments do
+not replace deterministic CI or authorize weakening its gates.
 
 ## Anti-goals (binding scope control)
 
