@@ -1,0 +1,24 @@
+{
+  "schema": "iep/doc-filing-baseline/v1",
+  "standard": "4.6",
+  "frozen": [
+    "000-docs/001-AA-AACR-release-v0.1.0-2026-05-17.md",
+    "000-docs/002-AT-ARCH-repo-blueprint-2026-05-18.md",
+    "000-docs/003-AT-STND-core-repo-boundaries-2026-05-18.md",
+    "000-docs/004-AT-AAR-testing-cicd-bootstrap-2026-05-19.md",
+    "000-docs/006-AA-AACR-v0.2.0-additive-schema-evolution-2026-06-03.md",
+    "000-docs/007-DR-RFC-emit-evidence-dashboard-ingest-2026-06-07.md",
+    "000-docs/008-AA-EVAL-schema-policy-marketplace-tier-2026-06-09.md",
+    "000-docs/009-DR-RFC-compositiondag-wire-format-2026-06-10.md",
+    "000-docs/010-AT-STND-id-and-event-id-invariants-2026-06-13.md",
+    "000-docs/011-AT-DECR-skillversion-signing-state-machine-2026-07-09.md",
+    "000-docs/012-AT-SPEC-eval-substrate-contract-identity-2026-08-01.md",
+    "000-docs/013-AT-SPEC-canonical-dashboard-evidence-2026-10-12.md",
+    "000-docs/014-AT-DECR-pair-trajectory-assertions-2026-10-12.md",
+    "000-docs/015-AA-EVAL-yaml-shell-substitution-baseline-2026-10-19.md",
+    "000-docs/016-PP-PLAN-kernel-adoption-disposition-2026-11-12.md",
+    "000-docs/017-DR-RFC-evidence-contract-vnext-2026-12-12.md",
+    "000-docs/018-AA-EVAL-evidence-contract-vnext-two-emitter-validation-2026-12-12.md"
+  ],
+  "reused_numbers": []
+}
