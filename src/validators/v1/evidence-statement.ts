@@ -32,7 +32,12 @@
  */
 
 import { z } from 'zod';
-import { GateResultV1ReaderSchema, GateResultV1Schema } from './gate-result-v1.js';
+import {
+  GateResultV1ReaderSchema,
+  GateResultV1Schema,
+  readGateResultV1Row,
+} from './gate-result-v1.js';
+import type { GateResultV1ReadFinding, GateResultV1ReadResult } from './gate-result-v1.js';
 import { GATE_RESULT_V1_URI } from './gate-result-v1.js';
 import { InTotoSubjectSchema } from './evidence-bundle.js';
 
@@ -139,3 +144,87 @@ export type EvidenceBundlePayload = z.infer<typeof EvidenceBundlePayloadSchema>;
 
 /** Reader form of {@link EvidenceBundlePayloadSchema}: every row is read with {@link EvidenceStatementReaderSchema}. */
 export const EvidenceBundlePayloadReaderSchema = z.array(EvidenceStatementReaderSchema);
+
+/** Outcome of reading one statement of a payload. */
+export interface EvidenceStatementReadResult {
+  readonly index: number;
+  /**
+   * `other_predicate`: a well-formed in-toto statement of a predicate type this
+   * reader does not interpret. It is kept, never a pass, and does not affect the
+   * other rows. Otherwise the status of the `gate-result/v1` row.
+   */
+  readonly status: GateResultV1ReadResult['status'] | 'other_predicate';
+  readonly predicate_type?: string;
+  readonly statement?: EvidenceStatement;
+  readonly findings: readonly GateResultV1ReadFinding[];
+}
+
+/** Outcome of reading a payload. `malformed` only when the payload is not an array. */
+export interface EvidenceBundlePayloadReadResult {
+  readonly status: 'read' | 'malformed';
+  readonly rows: readonly EvidenceStatementReadResult[];
+}
+
+/** The in-toto envelope with the predicate left unread. */
+const StatementEnvelopeSchema = z
+  .object({
+    _type: z.literal(IN_TOTO_STATEMENT_V1_TYPE),
+    subject: z.array(InTotoSubjectSchema).min(1),
+    predicateType: z.string(),
+    predicate: z.unknown(),
+    extensions: z.record(z.string(), z.unknown()).optional(),
+  })
+  .strict();
+
+function malformedStatement(index: number, error: z.ZodError): EvidenceStatementReadResult {
+  return {
+    index,
+    status: 'malformed',
+    findings: error.issues.map((issue) => ({
+      rule: 'MALFORMED' as const,
+      path: issue.path.filter((p): p is string | number => typeof p !== 'symbol'),
+      message: issue.message,
+    })),
+  };
+}
+
+function readStatement(input: unknown, index: number): EvidenceStatementReadResult {
+  const envelope = StatementEnvelopeSchema.safeParse(input);
+  if (!envelope.success) return malformedStatement(index, envelope.error);
+  const predicateType = envelope.data.predicateType;
+  if (predicateType !== GATE_RESULT_V1_URI) {
+    return { index, status: 'other_predicate', predicate_type: predicateType, findings: [] };
+  }
+  const row = readGateResultV1Row(envelope.data.predicate);
+  if (row.status !== 'valid') {
+    return {
+      index,
+      status: row.status,
+      predicate_type: predicateType,
+      findings: row.findings.map((f) => ({ ...f, path: ['predicate', ...f.path] })),
+    };
+  }
+  const statement = EvidenceStatementReaderSchema.safeParse(input);
+  if (!statement.success) {
+    return { ...malformedStatement(index, statement.error), predicate_type: predicateType };
+  }
+  return {
+    index,
+    status: 'valid',
+    predicate_type: predicateType,
+    statement: statement.data,
+    findings: [],
+  };
+}
+
+/**
+ * Read a payload one statement at a time (RFC 017 § 8 rule 4; DR-064 MIXING).
+ * A malformed row, a row with an unknown value, or a statement of another
+ * predicate type is reported on its own and never rejects the other rows.
+ * Unlike {@link EvidenceBundlePayloadReaderSchema}, this never fails the whole
+ * payload because of one row.
+ */
+export function readEvidenceBundlePayload(input: unknown): EvidenceBundlePayloadReadResult {
+  if (!Array.isArray(input)) return { status: 'malformed', rows: [] };
+  return { status: 'read', rows: input.map((row: unknown, index) => readStatement(row, index)) };
+}

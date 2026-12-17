@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `readGateResultV1Row` and `readEvidenceBundlePayload` (validators v1): per-row readers that follow
+  RFC 017 § 8 rules 2 to 4. A row whose closed member (`gate_decision`, `advisory_severity`,
+  `replay_fidelity_level`, `coverage_detail[].status`) holds a value this kernel does not know is
+  kept and reported `not_valid`, never a pass, instead of failing to parse. A payload is read one
+  statement at a time: a malformed row, a row with an unknown value, or a statement of another
+  predicate type is reported on its own and never rejects the other rows. The existing reader
+  schemas are unchanged. This is deploy step 2 of RFC 017 § 11.1 and closes gaps 1 to 3 of § 12.
+
 ### Added (draft, not frozen)
 
 - **Evidence contract vNext, revision 2, as a draft namespace** (`lineage: dr-132@2026-12-16`;
