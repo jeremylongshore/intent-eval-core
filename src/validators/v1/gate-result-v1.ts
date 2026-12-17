@@ -179,3 +179,87 @@ export type GateResultV1 = z.infer<typeof GateResultV1Schema>;
 
 /** Canonical predicate URI per ISEDC CISO binding (evals.intentsolutions.io). */
 export const GATE_RESULT_V1_URI = 'https://evals.intentsolutions.io/gate-result/v1' as const;
+
+/** A value or shape problem the per-row reader found. */
+export interface GateResultV1ReadFinding {
+  /** `UNKNOWN_VALUE`: a closed member holds a value this kernel does not know. `MALFORMED`: anything else. */
+  readonly rule: 'UNKNOWN_VALUE' | 'MALFORMED';
+  readonly path: readonly (string | number)[];
+  readonly message: string;
+}
+
+/**
+ * Outcome of reading one `gate-result/v1` row (RFC 017 § 8 rules 2 to 4).
+ *
+ * - `valid`: every member this kernel knows is well formed; `row` holds them.
+ * - `not_valid`: the row is kept, but a closed member holds a value this kernel
+ *   does not know. It is never a pass and never counts toward a promotion.
+ *   `row` is absent, because a typed row would claim a value set it does not have.
+ * - `malformed`: the row does not parse, or breaks a cross-field invariant.
+ */
+export interface GateResultV1ReadResult {
+  readonly status: 'valid' | 'not_valid' | 'malformed';
+  readonly row?: GateResultV1;
+  readonly findings: readonly GateResultV1ReadFinding[];
+}
+
+/** Every v1 member with a closed value set, read as an open string so an unknown value is kept. */
+const GateResultV1OpenValuesSchema = z.object({
+  ...gateResultV1Shape,
+  gate_decision: z.string(),
+  advisory_severity: z.string().optional(),
+  replay_fidelity_level: z.string().optional(),
+  coverage: z.object(CoverageSchema.shape),
+  coverage_detail: z
+    .array(z.object({ ...CoverageDimensionDetailSchema.shape, status: z.string() }))
+    .optional(),
+});
+
+function malformed(error: z.ZodError): GateResultV1ReadResult {
+  return {
+    status: 'malformed',
+    findings: error.issues.map((issue) => ({
+      rule: 'MALFORMED' as const,
+      path: issue.path.filter((p): p is string | number => typeof p !== 'symbol'),
+      message: issue.message,
+    })),
+  };
+}
+
+/**
+ * Read one `gate-result/v1` predicate body the way RFC 017 § 8 says a reader
+ * must: unknown members are dropped, an unknown value in a closed member keeps
+ * the row and marks it `not_valid`, and nothing throws. Use this, not
+ * {@link GateResultV1ReaderSchema}, when a row with a value from a later
+ * revision must be reported rather than treated as a parse failure.
+ */
+export function readGateResultV1Row(input: unknown): GateResultV1ReadResult {
+  const open = GateResultV1OpenValuesSchema.safeParse(input);
+  if (!open.success) return malformed(open.error);
+  const unknown: GateResultV1ReadFinding[] = [];
+  const check = (
+    known: readonly string[],
+    value: string | undefined,
+    path: readonly (string | number)[],
+  ) => {
+    if (value !== undefined && !known.includes(value)) {
+      unknown.push({
+        rule: 'UNKNOWN_VALUE',
+        path,
+        message: `"${value}" is not a value this reader knows. The row is kept and is not valid.`,
+      });
+    }
+  };
+  check(GateDecisionSchema.options, open.data.gate_decision, ['gate_decision']);
+  check(AdvisorySeveritySchema.options, open.data.advisory_severity, ['advisory_severity']);
+  check(ReplayFidelityLevelSchema.options, open.data.replay_fidelity_level, [
+    'replay_fidelity_level',
+  ]);
+  open.data.coverage_detail?.forEach((detail, i) => {
+    check(CoverageDimensionStatusSchema.options, detail.status, ['coverage_detail', i, 'status']);
+  });
+  if (unknown.length > 0) return { status: 'not_valid', findings: unknown };
+  const row = GateResultV1ReaderSchema.safeParse(input);
+  if (!row.success) return malformed(row.error);
+  return { status: 'valid', row: row.data, findings: [] };
+}

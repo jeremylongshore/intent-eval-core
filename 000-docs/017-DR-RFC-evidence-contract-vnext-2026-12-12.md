@@ -566,6 +566,8 @@ measured here.
 
 1. Release Core with reader schemas that drop unknown keys. **Done in 0.13.0.**
 2. Release Core with the unknown-value rule in the readers, and per-row reading of a payload (§ 12).
+   **Implemented on `main` (2026-12-17), not yet released:** `readGateResultV1Row` and
+   `readEvidenceBundlePayload`.
 3. Move every first-party consumer onto the reader forms: dashboard, gate, J-Rig and the CI lanes.
 4. Producers emit `measurement` to the **staging** log only, validated by the draft write-side
    validator.
@@ -609,7 +611,9 @@ are recorded here and characterized by tests in
 | 3 | `EvidenceStatementReaderSchema` fixes `predicateType` to the `gate-result/v1` URI, so a statement of any other predicate type fails, and through gap 2 so does the payload that holds it. A bundle that mixes in a ledger statement is unreadable. | `src/validators/v1/evidence-statement.ts`                                                    |
 | 4 | `measurement` is dropped whole as an unknown key. The v1 reader cannot see inside it, so it honours `gate_decision: pass` on a row whose cell carries a not-pass or unknown reason code. A consumer on 0.13.0 alone is protected only by the producer's validation and by a verifier, not by its own reader. | by design of key-dropping; closed by a reader that knows `measurement` (`readDraftGateResultRow` is the draft of it) |
 
-Gaps 1 to 3 are the work of deploy step 2 (§ 11.1). Gap 4 is why a consumer that gates on
+Gaps 1 to 3 are the work of deploy step 2 (§ 11.1). As of 2026-12-17 they are closed on `main` by
+`readGateResultV1Row` (gap 1) and `readEvidenceBundlePayload` (gaps 2 and 3); the released 0.13.0
+readers still behave as described above until the next Core release. Gap 4 is why a consumer that gates on
 statistics must use a reader that knows `measurement`, and why first-party consumers move to it
 before producers emit.
 
