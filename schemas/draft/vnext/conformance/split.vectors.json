@@ -1157,6 +1157,22 @@
         "rules": ["UNKNOWN_VALUE"],
         "json_schema": "rejects"
       }
+    },
+    {
+      "id": "SP-N15",
+      "title": "A burn event that does not parse is not applied",
+      "operation": "read_split_burn",
+      "note": "Without a well-formed manifest reference there is nothing to burn.",
+      "input": {
+        "format": "iep-split-burn/1",
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "publication"
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
     }
   ]
 }

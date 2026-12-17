@@ -179,7 +179,11 @@ const CRITICAL_ENTRY_PATTERN = /^(cells\.)?[a-z][a-z0-9_]*$/;
  * this revision defines. Writer only: entries are unique and each names a
  * member the producer actually emitted.
  */
-function criticalFindings(m: DraftMeasurement, raw: unknown, forWrite: boolean): DraftFinding[] {
+function criticalFindings(
+  m: DraftMeasurement,
+  raw: Readonly<Record<string, unknown>>,
+  forWrite: boolean,
+): DraftFinding[] {
   const out: DraftFinding[] = [];
   const entries = m.critical ?? [];
   entries.forEach((entry, index) => {
@@ -204,13 +208,12 @@ function criticalFindings(m: DraftMeasurement, raw: unknown, forWrite: boolean):
     if (entries.indexOf(entry) !== index) {
       out.push(draftFinding('CRITICAL_MEMBER_DUPLICATE', path, `"${entry}" is listed twice.`));
     }
-    const record = isRecord(raw) ? raw : {};
-    const cells = Array.isArray(record['cells']) ? (record['cells'] as unknown[]) : [];
+    // `raw` already parsed as a measurement, so `cells` is an array of objects.
+    const cells = raw['cells'] as readonly Readonly<Record<string, unknown>>[];
     const present =
       cellMember === null
-        ? Object.hasOwn(record, entry)
-        : cells.length > 0 &&
-          cells.every((cell) => isRecord(cell) && Object.hasOwn(cell, cellMember));
+        ? Object.hasOwn(raw, entry)
+        : cells.length > 0 && cells.every((cell) => Object.hasOwn(cell, cellMember));
     if (!present) {
       out.push(
         draftFinding(
@@ -231,11 +234,11 @@ function criticalFindings(m: DraftMeasurement, raw: unknown, forWrite: boolean):
 function coverageFindings(
   m: DraftMeasurement,
   gateDecision: string,
-  dimensions: readonly string[] | undefined,
+  dimensions: readonly string[],
 ): DraftFinding[] {
   if (gateDecision !== 'pass') return [];
   const criteria = new Set(m.cells.map((cell) => cell.criterion_id));
-  return (dimensions ?? []).flatMap((dimension, index) =>
+  return dimensions.flatMap((dimension, index) =>
     criteria.has(dimension)
       ? []
       : [
@@ -646,11 +649,11 @@ export function validateDraftGateResultRowForWrite(
   findings.push(
     ...unknownMembers(measurement, parsed.data, ['measurement']),
     ...assess(parsed.data, row.data.gate_decision, true).findings,
-    ...criticalFindings(parsed.data, measurement, true),
+    ...criticalFindings(parsed.data, measurement as Record<string, unknown>, true),
     ...coverageFindings(
       parsed.data,
       row.data.gate_decision,
-      row.data.coverage?.dimensions_evaluated,
+      row.data.coverage.dimensions_evaluated,
     ),
     ...countLimitFindings(parsed.data, limits, 'producer'),
   );
@@ -860,8 +863,8 @@ export function readDraftGateResultRow(
   const assessment = assess(m, row.data.gate_decision, false);
   findings.push(
     ...assessment.findings,
-    ...criticalFindings(m, raw, false),
-    ...coverageFindings(m, row.data.gate_decision, row.data.coverage?.dimensions_evaluated),
+    ...criticalFindings(m, raw as Record<string, unknown>, false),
+    ...coverageFindings(m, row.data.gate_decision, row.data.coverage.dimensions_evaluated),
     ...countLimitFindings(m, limits, 'consumer'),
   );
   if (m.provenance_class === 'executed' && context.signer !== 'first_party_runner') {
