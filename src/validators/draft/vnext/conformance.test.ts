@@ -438,6 +438,17 @@ describe('draft vNext conformance vectors', () => {
     expect([...measurementSchema.properties.critical.items.enum].sort()).toEqual(known);
   });
 
+  it('reads an undefined row as zero bytes and refuses it as not a row', () => {
+    const result = readDraftGateResultRow(undefined, {
+      serialized_bytes: 0,
+      signer: 'first_party_runner',
+      expected_input_hash: null,
+    });
+    expect(result.status).toBe('not_valid');
+    expect(result.measurement).toBe('not_read');
+    expect(result.findings.map((f) => f.rule)).toContain('V1_ROW_INVALID');
+  });
+
   it('uses no real model id, name or address in any vector', () => {
     for (const { name } of LOADED) {
       const text = JSON.stringify(readRepoJson(`schemas/draft/vnext/conformance/${name}`));

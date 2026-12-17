@@ -227,6 +227,38 @@ function criticalFindings(
   return out;
 }
 
+/** The row's `runner` is the harness the measurement pins. */
+function runnerFindings(m: DraftMeasurement, runner: string): DraftFinding[] {
+  return runner === m.pins.harness
+    ? []
+    : [
+        draftFinding(
+          'RUNNER_PIN_MISMATCH',
+          ['runner'],
+          `The row's runner "${runner}" is not the harness the measurement pins ("${m.pins.harness}").`,
+        ),
+      ];
+}
+
+/**
+ * The caller supplies the signed byte length. It can be checked from below: the
+ * signed statement carries the row, so it is never shorter than the row's own
+ * compact JSON. A caller that understates it has not measured what was signed.
+ */
+function serializedBytesFindings(input: unknown, declared: number): DraftFinding[] {
+  const text = JSON.stringify(input) as string | undefined;
+  const actual = text === undefined ? 0 : new TextEncoder().encode(text).length;
+  return declared >= actual
+    ? []
+    : [
+        draftFinding(
+          'SERIALIZED_BYTES_UNDERSTATED',
+          [],
+          `serialized_bytes is ${declared}, but the row alone is ${actual} bytes of compact JSON. Measure the signed statement, not a guess.`,
+        ),
+      ];
+}
+
 /**
  * A passing row may not claim a dimension it carries no statistics for: every
  * entry of `coverage.dimensions_evaluated` needs a cell for that criterion.
@@ -444,6 +476,16 @@ function cellInvariantFindings(cell: DraftCellEntry, path: DraftPath): DraftFind
           'The "with" arm repeats the cell: its config and its graded and passed counts must equal the cell entry.',
         );
       }
+      if (
+        withoutArm.config_id === withArm.config_id &&
+        withoutArm.config_version === withArm.config_version
+      ) {
+        add(
+          'BASELINE_ARM_SAME_CONFIG',
+          ['baseline', 'arms'],
+          'The "without" arm must use a different configuration from the "with" arm, or the difference measures nothing.',
+        );
+      }
       const recomputed = newcombeInterval(withArm, withoutArm);
       const power = minimumDetectableEffect(withArm, withoutArm);
       statistic(difference, recomputed.difference, ['baseline', 'difference']);
@@ -564,6 +606,16 @@ function assess(m: DraftMeasurement, gateDecision: string, exactVersion: boolean
       ),
     );
   }
+  const skipped = m.run_completeness.skipped_graders;
+  if (new Set(skipped).size !== skipped.length) {
+    findings.push(
+      draftFinding(
+        'DUPLICATE_SKIPPED_GRADER',
+        ['measurement', 'run_completeness', 'skipped_graders'],
+        'Each skipped grader is listed once.',
+      ),
+    );
+  }
   if (m.run_completeness.skipped_graders.length > 0 && !m.run_completeness.partial) {
     findings.push(
       draftFinding(
@@ -628,6 +680,7 @@ export function validateDraftGateResultRowForWrite(
   const findings = [
     ...signingModeFindings(context.signing_mode),
     ...draftLimitFindings(limits, 'row_bytes', 'producer', context.serialized_bytes, []),
+    ...serializedBytesFindings(input, context.serialized_bytes),
   ];
   if (!isRecord(input) || !('measurement' in input)) {
     findings.push(
@@ -655,6 +708,7 @@ export function validateDraftGateResultRowForWrite(
       row.data.gate_decision,
       row.data.coverage.dimensions_evaluated,
     ),
+    ...runnerFindings(parsed.data, row.data.runner),
     ...countLimitFindings(parsed.data, limits, 'producer'),
   );
   return { ok: findings.length === 0, findings };
@@ -829,6 +883,8 @@ export function readDraftGateResultRow(
     [],
   );
   if (overBytes.length > 0) return notRead(overBytes);
+  const understated = serializedBytesFindings(input, context.serialized_bytes);
+  if (understated.length > 0) return notRead(understated);
 
   const row = GateResultV1ReaderSchema.safeParse(input);
   if (!row.success) return notRead(shapeFindings(row.error, 'V1_ROW_INVALID', []));
@@ -865,6 +921,7 @@ export function readDraftGateResultRow(
     ...assessment.findings,
     ...criticalFindings(m, raw as Record<string, unknown>, false),
     ...coverageFindings(m, row.data.gate_decision, row.data.coverage.dimensions_evaluated),
+    ...runnerFindings(m, row.data.runner),
     ...countLimitFindings(m, limits, 'consumer'),
   );
   if (m.provenance_class === 'executed' && context.signer !== 'first_party_runner') {
