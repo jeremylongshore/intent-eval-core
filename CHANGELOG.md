@@ -29,6 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   append-only check compares `source` and requires a raised version for any added or deprecated
   code; the limits ratchet refuses a producer limit above the previous consumer ceiling; RFC 017
   § 8 rule 2 now says a later registry version is not by itself unknown.
+- Draft judge-card join and errored runs, after the same review (`lineage: dr-132@2026-12-16`): a
+  cell may name the judge that graded it (`judge`: `identity_digest`, `rubric_digest`), and
+  `checkDraftJudgeCardJoin` applies a card only when criterion, judge and rubric all match; a judge
+  card records `errored_runs` per gold class, and any errored run on a gold-fail item makes the
+  judge not fit. RFC 017 now states that a cell decides the pass rate only.
 - Draft row and split rules, after the same review (`lineage: dr-132@2026-12-16`): `runner` must
   equal `pins.harness`; a declared `serialized_bytes` shorter than the row is refused before the
   row is read; duplicate skipped graders, a `without` arm with the `with` arm's configuration and a

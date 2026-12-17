@@ -14,6 +14,7 @@
     "gold_set",
     "labels",
     "runs_per_item",
+    "errored_runs",
     "confusion",
     "accuracy",
     "false_pass",
@@ -177,6 +178,22 @@
     },
     "runs_per_item": {
       "const": 3
+    },
+    "errored_runs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gold_pass", "gold_fail"],
+      "properties": {
+        "gold_pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gold_fail": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Judge runs that errored, by gold class. Any errored run on a gold-fail item makes the judge not fit."
     },
     "confusion": {
       "type": "object",

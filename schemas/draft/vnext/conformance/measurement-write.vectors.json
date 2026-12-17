@@ -5714,6 +5714,178 @@
         "rules": ["BASELINE_ARM_SAME_CONFIG"],
         "json_schema": "accepts"
       }
+    },
+    {
+      "id": "MW-P14",
+      "title": "A cell names the judge and rubric that graded it",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1638
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              },
+              "judge": {
+                "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+                "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N53",
+      "title": "A cell judge digest in an unknown encoding",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1574
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              },
+              "judge": {
+                "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+                "rubric_digest": "md5:abc"
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
     }
   ]
 }
