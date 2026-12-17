@@ -27,6 +27,7 @@ import {
   attestationReferenceFindings,
   draftFinding,
   readDraft,
+  draftSaltReferenceFindings,
   unknownValueFinding,
   validateDraftForWrite,
 } from './_shared.js';
@@ -131,6 +132,9 @@ export function draftSplitManifestFindings(manifest: DraftSplitManifest): DraftF
       );
     }
     seen.add(entry.case_id);
+    out.push(
+      ...draftSaltReferenceFindings(entry.content_digest, ['cases', index, 'content_digest']),
+    );
     if (!DRAFT_SHA256_DIGEST_PATTERN.test(entry.content_digest.digest)) {
       out.push(
         unknownValueFinding(

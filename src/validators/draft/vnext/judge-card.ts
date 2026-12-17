@@ -31,6 +31,7 @@ import {
   DraftToolVersionSchema,
   draftFinding,
   readDraft,
+  draftSaltReferenceFindings,
   unknownValueFinding,
   validateDraftForWrite,
 } from './_shared.js';
@@ -126,7 +127,7 @@ export const DraftJudgeCardShapeSchema = z.object({
 export type DraftJudgeCard = z.infer<typeof DraftJudgeCardShapeSchema>;
 
 function saltedDigestFindings(value: DraftSaltedDigest, path: DraftPath): DraftFinding[] {
-  const out: DraftFinding[] = [];
+  const out: DraftFinding[] = [...draftSaltReferenceFindings(value, path)];
   if (!DRAFT_SHA256_DIGEST_PATTERN.test(value.digest))
     out.push(unknownValueFinding([...path, 'digest'], value.digest));
   if (!value.salted) {

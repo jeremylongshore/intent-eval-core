@@ -130,8 +130,30 @@ export function isSha256DigestSet(digest: Readonly<Record<string, string>>): boo
 export const DraftSaltedDigestSchema = z.object({
   digest: z.string(),
   salted: z.boolean(),
+  /**
+   * Names the secret salt, which is never published, so a verifier who holds the
+   * salts knows which one recomputes the digest. Required when `salted` is true.
+   */
+  salt_id: DraftIdentifierSchema.optional(),
 });
 export type DraftSaltedDigest = z.infer<typeof DraftSaltedDigestSchema>;
+
+/** A salted digest names its salt, and an unsalted one names none. */
+export function draftSaltReferenceFindings(
+  value: DraftSaltedDigest,
+  path: DraftPath,
+): DraftFinding[] {
+  if (value.salted === (value.salt_id !== undefined)) return [];
+  return [
+    draftFinding(
+      'SALT_REFERENCE',
+      [...path, 'salt_id'],
+      value.salted
+        ? 'A salted digest names its salt in salt_id, or no verifier can recompute it.'
+        : 'An unsalted digest names no salt.',
+    ),
+  ];
+}
 
 /**
  * Typed reference to another signed artifact: the predicate type it must carry

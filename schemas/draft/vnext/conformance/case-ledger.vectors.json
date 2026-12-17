@@ -154,11 +154,13 @@
             "evidence_digests": {
               "reference_solution": {
                 "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
-                "salted": true
+                "salted": true,
+                "salt_id": "salt-synthetic-0001"
               },
               "null_run": {
                 "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
-                "salted": true
+                "salted": true,
+                "salt_id": "salt-synthetic-0001"
               }
             },
             "validity": "valid"
@@ -554,7 +556,8 @@
             "evidence_digests": {
               "reference_solution": {
                 "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
-                "salted": true
+                "salted": true,
+                "salt_id": "salt-synthetic-0001"
               },
               "null_run": {
                 "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
@@ -1358,11 +1361,13 @@
             "evidence_digests": {
               "reference_solution": {
                 "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
-                "salted": true
+                "salted": true,
+                "salt_id": "salt-synthetic-0001"
               },
               "null_run": {
                 "digest": "md5:abcd",
-                "salted": true
+                "salted": true,
+                "salt_id": "salt-synthetic-0001"
               }
             },
             "validity": "quarantined"
@@ -1480,7 +1485,8 @@
             "split": "held_out",
             "content_digest": {
               "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           {
@@ -1583,7 +1589,8 @@
             "split": "held_out",
             "content_digest": {
               "digest": "md5:abc",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           {

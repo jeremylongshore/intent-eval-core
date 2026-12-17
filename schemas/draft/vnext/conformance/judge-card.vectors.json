@@ -28,7 +28,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -36,7 +37,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -51,18 +53,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -132,7 +137,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -140,7 +146,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -155,18 +162,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -236,7 +246,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -244,7 +255,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -259,18 +271,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -312,7 +327,8 @@
         "spot_check_records": [
           {
             "digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         ]
       },
@@ -343,7 +359,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -351,7 +368,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -366,18 +384,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -449,7 +470,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -457,7 +479,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["annotator.one@example.com", "ann-fedcba9876543210"],
@@ -472,18 +495,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -553,7 +579,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -561,7 +588,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef"],
@@ -576,18 +604,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -657,7 +688,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -665,7 +697,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-0123456789abcdef"],
@@ -680,18 +713,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -761,7 +797,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -769,7 +806,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -784,7 +822,8 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
@@ -795,7 +834,8 @@
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -865,7 +905,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -873,7 +914,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -888,18 +930,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -969,7 +1014,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 30,
             "fail": 20
@@ -977,7 +1023,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -992,18 +1039,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1073,7 +1123,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1081,7 +1132,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1096,18 +1148,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1177,7 +1232,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1185,7 +1241,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1200,18 +1257,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1281,7 +1341,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1289,7 +1350,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1304,18 +1366,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1386,7 +1451,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1394,7 +1460,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1409,18 +1476,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1490,7 +1560,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1498,7 +1569,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1513,18 +1585,21 @@
             "reviewer_identity_verified": false,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1594,7 +1669,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1602,7 +1678,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1617,18 +1694,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1698,7 +1778,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1706,7 +1787,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1721,18 +1803,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 1,
@@ -1802,7 +1887,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1810,7 +1896,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1825,18 +1912,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -1903,7 +1993,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -1911,7 +2002,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -1926,18 +2018,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "blake3:abcd",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2007,7 +2102,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2015,7 +2111,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2030,18 +2127,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2111,7 +2211,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2119,7 +2220,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2134,18 +2236,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2231,7 +2336,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2239,7 +2345,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2254,18 +2361,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2348,7 +2458,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2356,7 +2467,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2371,18 +2483,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2452,7 +2567,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2460,7 +2576,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2475,18 +2592,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2556,7 +2676,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2564,7 +2685,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2579,18 +2701,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2661,7 +2786,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2669,7 +2795,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2684,18 +2811,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2762,7 +2892,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2770,7 +2901,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2785,18 +2917,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2870,7 +3005,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2878,7 +3014,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2893,18 +3030,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -2974,7 +3114,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -2982,7 +3123,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -2997,18 +3139,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -3082,7 +3227,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -3090,7 +3236,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -3105,18 +3252,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -3190,7 +3340,8 @@
           "test_items": {
             "digest": {
               "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             },
             "pass": 60,
             "fail": 40
@@ -3198,7 +3349,8 @@
           "development_items": {
             "digest": {
               "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           },
           "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
@@ -3213,18 +3365,21 @@
             "reviewer_identity_verified": true,
             "session_digest": {
               "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
-              "salted": true
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
             }
           }
         },
         "labels": {
           "gold_labels_digest": {
             "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           },
           "judge_verdicts_digest": {
             "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
-            "salted": true
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
           }
         },
         "runs_per_item": 3,
@@ -3275,6 +3430,114 @@
         "result": "not_valid",
         "rules": ["JUDGE_CARD_JOIN_MISMATCH"],
         "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "JC-N27",
+      "title": "A salted digest that names no salt",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true,
+              "salt_id": "salt-synthetic-0001"
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true,
+            "salt_id": "salt-synthetic-0001"
+          }
+        },
+        "runs_per_item": 3,
+        "errored_runs": {
+          "gold_pass": 0,
+          "gold_fail": 0
+        },
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SALT_REFERENCE"],
+        "json_schema": "rejects"
       }
     }
   ]

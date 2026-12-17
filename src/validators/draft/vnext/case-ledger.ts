@@ -25,6 +25,7 @@ import {
   DraftSaltedDigestSchema,
   countsArithmeticHolds,
   draftFinding,
+  draftSaltReferenceFindings,
   longestString,
   shapeFindings,
   signingModeFindings,
@@ -134,6 +135,9 @@ export function draftCaseLedgerFindings(ledger: DraftCaseLedger): DraftFinding[]
       findings.push(unknownValueFinding([...path, 'validity'], entry.validity));
     }
     if (entry.content_digest) {
+      findings.push(
+        ...draftSaltReferenceFindings(entry.content_digest, [...path, 'content_digest']),
+      );
       if (!DRAFT_SHA256_DIGEST_PATTERN.test(entry.content_digest.digest)) {
         findings.push(
           unknownValueFinding([...path, 'content_digest', 'digest'], entry.content_digest.digest),
@@ -152,6 +156,7 @@ export function draftCaseLedgerFindings(ledger: DraftCaseLedger): DraftFinding[]
     for (const name of DRAFT_CASE_EVIDENCE_KINDS) {
       const evidence = entry.evidence_digests?.[name];
       if (!evidence) continue;
+      findings.push(...draftSaltReferenceFindings(evidence, [...path, 'evidence_digests', name]));
       if (!DRAFT_SHA256_DIGEST_PATTERN.test(evidence.digest)) {
         findings.push(
           unknownValueFinding([...path, 'evidence_digests', name, 'digest'], evidence.digest),
