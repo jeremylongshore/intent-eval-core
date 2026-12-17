@@ -65,6 +65,22 @@
           "criterion_id": {
             "$ref": "#/$defs/identifier"
           },
+          "judge": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["identity_digest", "rubric_digest"],
+            "properties": {
+              "identity_digest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              },
+              "rubric_digest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              }
+            },
+            "description": "Join key to the judge card that graded this cell: the judge configuration digest and the rubric digest."
+          },
           "counts": {
             "$ref": "#/$defs/counts"
           },
@@ -331,6 +347,7 @@
           "critical",
           "cells.cell",
           "cells.criterion_id",
+          "cells.judge",
           "cells.counts",
           "cells.interval",
           "cells.pass_all_k",

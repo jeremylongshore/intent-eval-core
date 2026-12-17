@@ -19,6 +19,7 @@ import {
   DRAFT_MEASUREMENT_MEMBERS,
   DRAFT_NOTICE,
   checkDraftCaseLedgerAgainstSplit,
+  checkDraftJudgeCardJoin,
   checkDraftLimitsRatchet,
   checkDraftReasonCodeRegistryAppendOnly,
   readDraftCaseLedger,
@@ -37,6 +38,8 @@ import {
 import type {
   DraftCaseLedger,
   DraftFinding,
+  DraftJudgeCard,
+  DraftJudgedCell,
   DraftLimitsProfile,
   DraftReasonCodeRegistry,
   DraftResolvedHeldOutSplit,
@@ -208,6 +211,12 @@ function run(v: Vector): Outcome {
           v.input as DraftCaseLedger,
           v.context?.['held_out'] as DraftResolvedHeldOutSplit,
         ),
+        'not_valid',
+        'valid',
+      );
+    case 'check_judge_card_join':
+      return check(
+        checkDraftJudgeCardJoin(v.previous as DraftJudgeCard, v.next as DraftJudgedCell),
         'not_valid',
         'valid',
       );

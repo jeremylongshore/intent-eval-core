@@ -122,6 +122,7 @@ statement "no cell was decided", and `skipped_graders` lists what was skipped.
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `cell`         | object: `task_id`, `task_version`, `config_id`, `config_version`, `model`, `grader_snapshot_digest`                                                              | yes      | Method 129 § 2's cell key. `model` must equal `pins.model_id`.                                                                                           |
 | `criterion_id` | identifier                                                                                                                                                       | yes      | The graded dimension.                                                                                                                                    |
+| `judge`        | object: `identity_digest`, `rubric_digest`                                                                                                                       | no       | Join key to the judge card that graded the cell (§ 5.2). Absent when no judge graded it.|
 | `counts`       | object: `attempted`, `completed`, `harness_failures`, `ungraded`, `graded`, `passed`, `unknown`                                                                  | yes      | The source of truth. Every statistic is derived from these.                                                                                              |
 | `interval`     | object: `method` (`wilson`), `confidence` (0.95), `lower`, `upper`                                                                                               | yes      | Wilson score interval of `passed / graded`.                                                                                                              |
 | `pass_all_k`   | object: `k`, `estimate`, `lower`                                                                                                                                 | no       | The chance that **all** `k` trials pass (method 129 writes `pass^k`). It is **not** pass@k. Present only when the policy declares `k`.                    |
@@ -129,6 +130,13 @@ statement "no cell was decided", and `skipped_graders` lists what was skipped.
 | `decision`     | object: `threshold`, `under_sampled`, `reason` (`code`, `outcome_class`, `registry_version`)                                                                     | yes      | The emitting gate's own determination, stated so a verifier can check it against the counts (§ 9).                                                       |
 
 There is no member that sums or averages across criteria or cells (C3).
+
+**A cell decides the pass rate only.** Its `decision` compares the Wilson bound of the pass rate
+with `threshold`. `pass_all_k` and `baseline` are reported, never decided: the cell has no
+threshold for the baseline difference or for pass^k, so it cannot say it is under-sampled against
+them. A policy that gates on either reads the reported statistic and its own threshold. If a later
+revision lets a cell decide on them, it adds the threshold as a must-understand member (§ 8 rule 7),
+so a reader of this revision marks such a row not valid instead of trusting it.
 
 ### 4.3 `pins`
 
@@ -274,6 +282,17 @@ One judge and one criterion, per method 130 § 7. Schema:
 - The Wilson intervals and the fitness result are recomputed from the recorded counts.
   Krippendorff's α and Cohen's κ need the labels, which a verifier rebuilds from the pinned
   digests; the kernel range-checks them only.
+- `errored_runs` records, per gold class, the judge runs that errored. An errored run is not a
+  verdict, and dropping it could hide a false pass, so any errored run on a gold-fail item makes the
+  judge not fit. Errored runs cannot exceed `runs_per_item` times the class's items.
+- **Joining a card to a cell.** `criterion_id` alone is not a join key: a card for another judge
+  configuration or another rubric version would match. A cell names the judge that graded it in
+  `judge` (`identity_digest`, `rubric_digest`), and a card applies to the cell only when the
+  criterion, the judge configuration digest and the rubric digest all match
+  (`checkDraftJudgeCardJoin`; `JUDGE_CARD_JOIN_ABSENT`, `JUDGE_CARD_JOIN_MISMATCH`).
+- **The one rounded comparison.** Fitness compares the recorded `false_pass.upper`, which is
+  rounded up, with the limit (method 130 § 6). This is the only place a decision reads a rounded
+  statistic, and rounding up can only make a judge less fit (§ 6 rule 4).
 - Not production-signed until a real gold set labelled by at least two human annotators exists.
   Written annotator consent comes first (lab, method 130).
 
@@ -721,6 +740,9 @@ Item 8 and the runner binding of item 3 are resolved as of 2026-12-17 (§ 8 rule
 § 6, and duplicate skipped graders, an identical `without` arm and a fraction not in lowest terms
 (`SPLIT_FRACTION_NOT_REDUCED`) are refused. Still open in item 12: a salt reference for
 `salted: true`, and the two digest encodings.
+Items 9–11 are resolved as of 2026-12-17: item 9 by stating that a cell decides the pass rate only
+(§ 4.2), item 10 by `errored_runs` and the rounded-comparison note (§ 5.2), item 11 by the cell's
+`judge` join key (§ 5.2).
 
 1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
    later restrictive member (integrity flags, supersession, a split claim) would be ignored by every

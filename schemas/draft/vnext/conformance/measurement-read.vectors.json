@@ -4601,7 +4601,7 @@
       "title": "A must-understand cell member from a later revision",
       "operation": "read_row",
       "context": {
-        "serialized_bytes": 1498,
+        "serialized_bytes": 1518,
         "signer": "first_party_runner",
         "expected_input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
       },
@@ -4660,7 +4660,7 @@
                   "registry_version": "iep-reasons/1"
                 }
               },
-              "judge": {
+              "integrity_flags": {
                 "card": "later"
               }
             }
@@ -4674,7 +4674,7 @@
             "partial": false,
             "skipped_graders": []
           },
-          "critical": ["cells.judge"]
+          "critical": ["cells.integrity_flags"]
         }
       },
       "expect": {

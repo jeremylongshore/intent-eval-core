@@ -105,6 +105,12 @@ export const DraftJudgeCardShapeSchema = z.object({
     judge_verdicts_digest: DraftSaltedDigestSchema,
   }),
   runs_per_item: z.number().int(),
+  /**
+   * Judge runs that errored, by gold class. An errored run is not a verdict, so a
+   * card that dropped it would hide whatever the judge would have said. Any errored
+   * run on a gold-fail item could hide a false pass, so it makes the judge not fit.
+   */
+  errored_runs: z.object({ gold_pass: Count, gold_fail: Count }),
   /** Item judge labels against gold labels. */
   confusion: z.object({ gold_pass: ConfusionRow, gold_fail: ConfusionRow }),
   accuracy: z.object({ correct: Count, lower: z.number(), upper: z.number() }),
@@ -240,12 +246,14 @@ export function draftJudgeCardFindings(card: DraftJudgeCard): DraftFinding[] {
     card.false_pass.items >= goldFail.pass &&
     card.false_pass.items <= fail - goldFail.fail &&
     card.unknown_items >= goldPass.unknown + goldFail.unknown &&
-    card.unknown_items <= pass + fail;
+    card.unknown_items <= pass + fail &&
+    card.errored_runs.gold_pass <= card.runs_per_item * pass &&
+    card.errored_runs.gold_fail <= card.runs_per_item * fail;
   if (!countsHold) {
     add(
       'JUDGE_CARD_COUNTS',
       ['confusion'],
-      'The confusion matrix rows must sum to the class counts, and the correct, false-pass, false-fail and unknown item counts must follow from it.',
+      'The confusion matrix rows must sum to the class counts, the correct, false-pass, false-fail and unknown item counts must follow from it, and errored runs cannot exceed the runs made.',
     );
     return out; // no statistic can be recomputed from counts that do not add up
   }
@@ -279,7 +287,8 @@ export function draftJudgeCardFindings(card: DraftJudgeCard): DraftFinding[] {
       { graded: total, passed: card.accuracy.correct },
       DRAFT_JUDGE_FITNESS.accuracy_lower_min,
     ) &&
-    card.false_pass.upper <= DRAFT_JUDGE_FITNESS.false_pass_upper_max;
+    card.false_pass.upper <= DRAFT_JUDGE_FITNESS.false_pass_upper_max &&
+    card.errored_runs.gold_fail === 0;
   if (card.fit !== fit) {
     add(
       'JUDGE_CARD_FITNESS',
@@ -306,4 +315,44 @@ export function validateDraftJudgeCardForWrite(
 /** Read side: unknown members dropped, unknown values and broken rules not valid. */
 export function readDraftJudgeCard(input: unknown): DraftReadResult<DraftJudgeCard> {
   return readDraft(DraftJudgeCardShapeSchema, draftJudgeCardFindings, input);
+}
+
+/** The part of a measurement cell that names the judge which graded it. */
+export interface DraftJudgedCell {
+  readonly criterion_id: string;
+  readonly judge?: { readonly identity_digest: string; readonly rubric_digest: string };
+}
+
+/**
+ * Joins a judge card to the cell it is offered for (RFC 017 § 16.1 item 11).
+ * `criterion_id` alone is not a join key: a card for another judge configuration
+ * or another version of the rubric would match. The card applies only when the
+ * criterion, the judge configuration digest and the rubric digest all match.
+ */
+export function checkDraftJudgeCardJoin(
+  card: DraftJudgeCard,
+  cell: DraftJudgedCell,
+): DraftFinding[] {
+  if (cell.judge === undefined) {
+    return [
+      draftFinding(
+        'JUDGE_CARD_JOIN_ABSENT',
+        ['judge'],
+        'The cell names no judge, so no judge card can be shown to be the one that graded it.',
+      ),
+    ];
+  }
+  const matches =
+    card.criterion.criterion_id === cell.criterion_id &&
+    card.judge.identity_digest === cell.judge.identity_digest &&
+    card.criterion.rubric_digest === cell.judge.rubric_digest;
+  return matches
+    ? []
+    : [
+        draftFinding(
+          'JUDGE_CARD_JOIN_MISMATCH',
+          ['judge'],
+          'The card is for another criterion, judge configuration or rubric than the one that graded this cell.',
+        ),
+      ];
 }

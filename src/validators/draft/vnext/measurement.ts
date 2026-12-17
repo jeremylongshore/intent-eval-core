@@ -91,6 +91,11 @@ const CellEntrySchema = z.object({
     grader_snapshot_digest: z.string(),
   }),
   criterion_id: DraftIdentifierSchema,
+  /**
+   * The join key to the judge card that graded this cell (RFC 017 § 16.1 item 11):
+   * the judge configuration digest and the rubric digest. Absent when no judge graded it.
+   */
+  judge: z.object({ identity_digest: z.string(), rubric_digest: z.string() }).optional(),
   counts: DraftCountsSchema,
   interval: IntervalSchema,
   /** The chance that all k trials pass. Not pass@k. */
@@ -320,6 +325,12 @@ function cellValueFindings(cell: DraftCellEntry, path: DraftPath): DraftFinding[
         cell.cell.grader_snapshot_digest,
       ),
     );
+  }
+  if (cell.judge) {
+    for (const name of ['identity_digest', 'rubric_digest'] as const) {
+      if (!DRAFT_SHA256_DIGEST_PATTERN.test(cell.judge[name]))
+        out.push(unknownValueFinding([...path, 'judge', name], cell.judge[name]));
+    }
   }
   if (cell.interval.method !== DRAFT_INTERVAL_METHOD) {
     out.push(unknownValueFinding([...path, 'interval', 'method'], cell.interval.method));
