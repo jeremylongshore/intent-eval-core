@@ -432,7 +432,7 @@
     },
     {
       "id": "SP-N09",
-      "title": "A burn cause, format and reference this revision does not know",
+      "title": "A burn whose manifest reference this revision does not know: it cannot be matched to a split",
       "operation": "read_split_burn",
       "input": {
         "format": "iep-split-burn/2",
@@ -1134,6 +1134,44 @@
         "result": "not_valid",
         "rules": ["SPLIT_BURNED"],
         "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-P08",
+      "title": "A burn whose cause and format this revision does not know still takes effect",
+      "operation": "read_split_burn",
+      "note": "Review 2026-12-17: restrictive evidence fails closed by being applied. A burn only restricts, so an unknown value is reported but does not stop it. The findings are informational; the burn is valid and applies.",
+      "input": {
+        "format": "iep-split-burn/2",
+        "manifest": {
+          "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+          "digest": {
+            "sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679"
+          }
+        },
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "suspected"
+      },
+      "expect": {
+        "result": "valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N15",
+      "title": "A burn event that does not parse is not applied",
+      "operation": "read_split_burn",
+      "note": "Without a well-formed manifest reference there is nothing to burn.",
+      "input": {
+        "format": "iep-split-burn/1",
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "publication"
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
       }
     }
   ]

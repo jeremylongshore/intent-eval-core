@@ -32,7 +32,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": true,
         "measurement": "absent",
         "rules": [],
         "json_schema": "not_applicable"
@@ -246,7 +246,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": true,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -335,7 +335,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": true,
         "measurement": "present",
         "rules": [],
         "json_schema": "rejects"
@@ -420,7 +420,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -428,7 +428,7 @@
     },
     {
       "id": "MR-P05",
-      "title": "A renderer that is not deciding a revision does not check the subject",
+      "title": "A renderer that is not deciding a revision: the row is valid, but never a self-consistent pass",
       "operation": "read_row",
       "context": {
         "serialized_bytes": 1446,
@@ -505,7 +505,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": false,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -596,7 +596,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": true,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -681,7 +681,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": true,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -730,7 +730,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -933,7 +933,7 @@
       },
       "expect": {
         "result": "valid",
-        "counts_as_pass": true,
+        "self_consistent_pass": true,
         "measurement": "present",
         "rules": [],
         "json_schema": "accepts"
@@ -1020,7 +1020,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["STATISTIC_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1149,7 +1149,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_UNRESOLVED"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1275,7 +1275,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_UNRESOLVED"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1361,7 +1361,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["EXECUTED_CLAIM_UNVERIFIED"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1447,7 +1447,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["PASS_ABOVE_NOT_PASS_CELL", "REASON_CODE_UNKNOWN"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1533,7 +1533,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["REASON_CODE_UNKNOWN"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1620,7 +1620,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["OVER_LIMIT"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "not_read",
         "json_schema": "accepts"
       }
@@ -1706,7 +1706,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["SUBJECT_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1827,7 +1827,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["PASS_ABOVE_NOT_PASS_CELL"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1913,7 +1913,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["PARTIAL_RUN_WITH_PASS"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -1998,7 +1998,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -2083,7 +2083,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -2168,7 +2168,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -2253,7 +2253,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["OUTCOME_CLASS_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -2467,7 +2467,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_DIGEST_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -2681,7 +2681,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_SUBJECT_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -2896,7 +2896,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_COUNTS_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -3110,7 +3110,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_COUNTS_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -3324,7 +3324,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_INVALID"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -3456,7 +3456,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_INVALID"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -3541,7 +3541,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["V1_ROW_INVALID"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "not_read",
         "json_schema": "accepts"
       }
@@ -3590,7 +3590,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["MALFORMED"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "not_read",
         "json_schema": "rejects"
       }
@@ -3676,7 +3676,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["PROVENANCE_SOURCE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -3801,7 +3801,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["LEDGER_UNRESOLVED", "UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -3812,7 +3812,7 @@
       "covers": ["E5: an over-limit row"],
       "operation": "read_row",
       "context": {
-        "serialized_bytes": 2450,
+        "serialized_bytes": 2427,
         "signer": "first_party_runner",
         "expected_input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
       },
@@ -3823,7 +3823,7 @@
         "gate_decision": "pass",
         "gate_reasons": [],
         "coverage": {
-          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_evaluated": [],
           "dimensions_skipped": []
         },
         "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
@@ -3887,7 +3887,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["OVER_LIMIT"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "accepts"
       }
@@ -3922,7 +3922,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["SUBJECT_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "absent",
         "json_schema": "not_applicable"
       }
@@ -4008,7 +4008,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -4093,7 +4093,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["REGISTRY_VERSION_MISMATCH"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -4178,7 +4178,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -4392,7 +4392,7 @@
       "expect": {
         "result": "not_valid",
         "rules": ["UNKNOWN_VALUE"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "present",
         "json_schema": "rejects"
       }
@@ -4410,10 +4410,366 @@
       "expect": {
         "result": "not_valid",
         "rules": ["V1_ROW_INVALID"],
-        "counts_as_pass": false,
+        "self_consistent_pass": false,
         "measurement": "not_read",
         "json_schema": "not_applicable"
       }
+    },
+    {
+      "id": "MR-P10",
+      "title": "Must-understand members this revision knows: read normally",
+      "operation": "read_row",
+      "context": {
+        "serialized_bytes": 1483,
+        "signer": "first_party_runner",
+        "expected_input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "critical": ["cells.decision", "pins"]
+        }
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "self_consistent_pass": true,
+        "measurement": "present",
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MR-N32",
+      "title": "A must-understand member from a later revision that restricts a pass",
+      "operation": "read_row",
+      "note": "Without the must-understand list a reader of this revision would drop integrity_flags and read the row as a valid pass. Review 2026-12-17: a later member that restricts a pass must not be dropped",
+      "context": {
+        "serialized_bytes": 1552,
+        "signer": "first_party_runner",
+        "expected_input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "integrity_flags": {
+            "flags": [
+              {
+                "severity": "block",
+                "code": "SYNTHETIC_FLAG"
+              }
+            ]
+          },
+          "critical": ["integrity_flags"]
+        }
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["CRITICAL_MEMBER_UNKNOWN"],
+        "self_consistent_pass": false,
+        "measurement": "present",
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MR-N33",
+      "title": "A must-understand cell member from a later revision",
+      "operation": "read_row",
+      "context": {
+        "serialized_bytes": 1498,
+        "signer": "first_party_runner",
+        "expected_input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              },
+              "judge": {
+                "card": "later"
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "critical": ["cells.judge"]
+        }
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["CRITICAL_MEMBER_UNKNOWN"],
+        "self_consistent_pass": false,
+        "measurement": "present",
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MR-N34",
+      "title": "A passing row claims a dimension it carries no cell for",
+      "operation": "read_row",
+      "context": {
+        "serialized_bytes": 1468,
+        "signer": "first_party_runner",
+        "expected_input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report", "handles-empty-input"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["COVERAGE_WITHOUT_CELL"],
+        "self_consistent_pass": false,
+        "measurement": "present",
+        "json_schema": "accepts"
+      },
+      "note": "Review 2026-12-17: an uncovered criterion inside a pass"
     }
   ]
 }

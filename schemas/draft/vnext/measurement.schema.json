@@ -312,6 +312,33 @@
       },
       "description": "Optional typed reference to the independently signed case ledger. `digest` is the SHA-256 of the ledger's canonical content (RFC 8785 JSON), not of its signature envelope. A reader that cannot resolve it treats the row as not-pass. The gate, not this schema, refuses a promotion that lacks a ledger."
     },
+    "critical": {
+      "description": "Must-understand members. Each entry names a member of measurement (name) or of every cell (cells.name) that a reader must know to decide the row; a reader that does not know one marks the row not valid. A producer lists only members it emits.",
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "enum": [
+          "methods",
+          "cells",
+          "pins",
+          "provenance_class",
+          "run_completeness",
+          "suite_role",
+          "case_ledger",
+          "source_artifact",
+          "critical",
+          "cells.cell",
+          "cells.criterion_id",
+          "cells.counts",
+          "cells.interval",
+          "cells.pass_all_k",
+          "cells.baseline",
+          "cells.decision"
+        ]
+      }
+    },
     "source_artifact": {
       "type": "object",
       "additionalProperties": false,

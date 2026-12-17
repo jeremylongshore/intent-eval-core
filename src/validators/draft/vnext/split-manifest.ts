@@ -192,8 +192,19 @@ export function validateDraftSplitBurnForWrite(
   );
 }
 
+/**
+ * A burn restricts: it turns a held-out split into development data. So it
+ * fails closed by being applied (RFC 017 § 8 rule 8). Once it parses and its
+ * manifest reference is well formed, it is `valid` and takes effect even when
+ * its `cause`, `format` or `burned_at` is one this revision does not know; those
+ * findings are still returned for display. A producer is still refused them by
+ * `validateDraftSplitBurnForWrite`.
+ */
 export function readDraftSplitBurn(input: unknown): DraftReadResult<DraftSplitBurn> {
-  return readDraft(DraftSplitBurnShapeSchema, draftSplitBurnFindings, input);
+  const read = readDraft(DraftSplitBurnShapeSchema, draftSplitBurnFindings, input);
+  if (read.value === undefined) return read;
+  const blocking = read.findings.filter((finding) => finding.path[0] === 'manifest');
+  return { ...read, status: blocking.length === 0 ? 'valid' : 'not_valid' };
 }
 
 /** What a verifier resolved about the held-out split a ledger's cases claim. */

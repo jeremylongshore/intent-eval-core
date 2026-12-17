@@ -372,6 +372,9 @@ cross-field rule.
 | `LEDGER_UNRESOLVED`, `LEDGER_DIGEST_MISMATCH`, `LEDGER_SUBJECT_MISMATCH`, `LEDGER_INVALID`, `LEDGER_COUNTS_MISMATCH` | A referenced ledger resolves, hashes to the reference, has the row's subject, is itself valid, and recomputes every cell and arm. (Reader only.) | needs the ledger |
 | `SPLIT_MISMATCH`, `SPLIT_BURNED` | A case that claims `held_out` is in the held-out manifest, and that split is not burned.                                                               | needs the manifest and burn events |
 | `OVER_LIMIT`                     | The row is within the limits profile (§ 10).                                                                                                           | the limits are a separate file; bytes are not visible to a schema |
+| `CRITICAL_MEMBER_UNKNOWN`        | Every must-understand entry names a member this revision defines (§ 8 rule 7).                                                                         | a later revision's names are unknown by definition |
+| `CRITICAL_MEMBER_ABSENT`, `CRITICAL_MEMBER_DUPLICATE` | A producer lists each must-understand member once and emits it. (Writer only.)                                                       | presence of another member |
+| `COVERAGE_WITHOUT_CELL`          | A passing row carries a cell for every dimension in `coverage.dimensions_evaluated`.                                                                   | `coverage` is outside `measurement` |
 | `UNKNOWN_MEMBER`                 | A producer emits no member this revision does not define. (Writer only; the JSON Schema also states this.)                                             |                           |
 | `UNKNOWN_VALUE`                  | A producer emits no value outside a closed set. A reader marks it not valid (§ 8).                                                                     |                           |
 | `PRODUCTION_SIGNING_RESERVED`    | A draft definition is never signed in production mode (§ 11.2).                                                                                        | not a property of the data |
@@ -398,10 +401,23 @@ must not validate with the closed producer schema.
 5. **Absence means only "no statistics carried".** A row without `measurement` is an ordinary v1
    row.
 6. **The byte ceiling is checked before the row is parsed** (§ 10).
+7. **A must-understand member is never dropped.** `measurement.critical` lists members (`name`, or
+   `cells.name` for a member of every cell) that a reader must know to decide the row. A reader
+   that does not know a listed member marks the row not valid. This is what lets a later revision
+   add a member that restricts a pass (integrity flags, supersession) without every reader of this
+   revision ignoring it. A producer lists only members it emits.
+8. **Restrictive evidence fails closed by being applied.** A document whose only effect is to
+   restrict, such as a split burn, takes effect once it parses and its reference to what it
+   restricts is well formed, even when it carries a closed value the reader does not know. The
+   unknown values are still reported.
 
 The draft reader `readDraftGateResultRow` implements this for a row carrying `measurement`. It
-never throws on row content. It returns `status` (`valid` or `not_valid`), `counts_as_pass`, the
-findings with their rule ids, and per-cell verifiability.
+never throws on row content. It returns `status` (`valid` or `not_valid`), `self_consistent_pass`,
+the findings with their rule ids, and per-cell verifiability. `self_consistent_pass` is true only
+for a valid passing row read against an expected revision. It is not a promotion signal: a
+release decision still compares thresholds to policy, requires the policy's criteria, a ledger,
+executed provenance and a judge card where the policy says so. A renderer that passes no expected
+revision never gets true.
 
 ## 9. Reason-code registry
 
@@ -678,7 +694,9 @@ An independent adversarial review ran attacks against the built draft. Two cheap
 before this draft merged: the unknown-member check accepted names inherited from `Object.prototype`,
 and the draft subpaths would have shipped in the next npm release with no note that they sit outside
 semantic versioning. The rest must be resolved before the owner review package. Items 1–3 cannot be
-fixed after the first production signature.
+fixed after the first production signature, and are resolved in the draft as of 2026-12-17: item 1
+by § 8 rule 7, item 2 by § 8 rule 8, item 3 by the rename to `self_consistent_pass`, its new
+renderer rule, and `COVERAGE_WITHOUT_CELL`. Binding `runner` to `pins.harness` is still open.
 
 1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
    later restrictive member (integrity flags, supersession, a split claim) would be ignored by every

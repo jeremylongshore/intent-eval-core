@@ -15,6 +15,8 @@ import Ajv2020Module from 'ajv/dist/2020.js';
 import type { ValidateFunction } from 'ajv';
 import { describe, expect, it } from 'vitest';
 import {
+  DRAFT_CELL_MEMBERS,
+  DRAFT_MEASUREMENT_MEMBERS,
   DRAFT_NOTICE,
   checkDraftCaseLedgerAgainstSplit,
   checkDraftLimitsRatchet,
@@ -83,7 +85,7 @@ interface Vector {
     result: string;
     rules: string[];
     json_schema: 'accepts' | 'rejects' | 'not_applicable';
-    counts_as_pass?: boolean;
+    self_consistent_pass?: boolean;
     measurement?: string;
   };
 }
@@ -144,7 +146,7 @@ const SCHEMA_FOR: Record<string, string> = {
 interface Outcome {
   result: string;
   findings: readonly DraftFinding[];
-  counts_as_pass?: boolean;
+  self_consistent_pass?: boolean;
   measurement?: string;
 }
 const write = (r: { ok: boolean; findings: readonly DraftFinding[] }): Outcome => ({
@@ -169,7 +171,11 @@ function run(v: Vector): Outcome {
       );
     case 'read_row': {
       const r = readDraftGateResultRow(v.input, v.context as unknown as DraftRowReadContext);
-      return { ...read(r), counts_as_pass: r.counts_as_pass, measurement: r.measurement };
+      return {
+        ...read(r),
+        self_consistent_pass: r.self_consistent_pass,
+        measurement: r.measurement,
+      };
     }
     case 'write_case_ledger':
       return write(
@@ -258,7 +264,10 @@ describe('draft vNext conformance vectors', () => {
       expect(['accepted', 'refused', 'valid', 'not_valid'], `${vector.id} result`).toContain(
         vector.expect.result,
       );
-      // A negative vector names at least one rule; a positive vector names none.
+      // A negative vector names at least one rule; a positive vector names none,
+      // except a restrictive document that applies despite values it does not
+      // know (a split burn): its findings are reported and do not stop it.
+      if (vector.operation === 'read_split_burn' && positive) continue;
       expect(vector.expect.rules.length > 0, `${vector.id} rules`).toBe(!positive);
     }
   });
@@ -271,11 +280,11 @@ describe('draft vNext conformance vectors', () => {
       rules: vector.expect.rules,
     });
     if (vector.operation === 'read_row') {
-      expect(outcome.counts_as_pass).toBe(vector.expect.counts_as_pass);
+      expect(outcome.self_consistent_pass).toBe(vector.expect.self_consistent_pass);
       expect(outcome.measurement).toBe(vector.expect.measurement);
     }
     // Nothing that is not valid ever counts as a pass.
-    if (outcome.result !== 'valid') expect(outcome.counts_as_pass ?? false).toBe(false);
+    if (outcome.result !== 'valid') expect(outcome.self_consistent_pass ?? false).toBe(false);
     // Every finding says what, where and why.
     for (const finding of outcome.findings) {
       expect(finding.message.length).toBeGreaterThan(10);
@@ -416,6 +425,17 @@ describe('draft vNext conformance vectors', () => {
         ).toBe(true);
       }
     }
+  });
+
+  it('lists the same must-understand names in the JSON Schema as the validator knows', () => {
+    const measurementSchema = readRepoJson('schemas/draft/vnext/measurement.schema.json') as {
+      properties: { critical: { items: { enum: string[] } } };
+    };
+    const known = [
+      ...DRAFT_MEASUREMENT_MEMBERS,
+      ...DRAFT_CELL_MEMBERS.map((member) => `cells.${member}`),
+    ].sort();
+    expect([...measurementSchema.properties.critical.items.enum].sort()).toEqual(known);
   });
 
   it('uses no real model id, name or address in any vector', () => {
