@@ -107,6 +107,15 @@ export function draftSplitManifestFindings(manifest: DraftSplitManifest): DraftF
       ),
     );
   }
+  if (numerator < denominator && greatestCommonDivisor(numerator, denominator) !== 1) {
+    out.push(
+      draftFinding(
+        'SPLIT_FRACTION_NOT_REDUCED',
+        ['held_out_fraction'],
+        'Write the held-out fraction in lowest terms, so one split has one manifest digest.',
+      ),
+    );
+  }
   if (manifest.cases.length === 0) {
     out.push(draftFinding('SPLIT_EMPTY', ['cases'], 'A split manifest lists at least one case.'));
   }
@@ -141,6 +150,10 @@ export function draftSplitManifestFindings(manifest: DraftSplitManifest): DraftF
     }
   });
   return out;
+}
+
+function greatestCommonDivisor(a: number, b: number): number {
+  return b === 0 ? a : greatestCommonDivisor(b, a % b);
 }
 
 /** Closed value sets and rules of a parsed split-burn event. */

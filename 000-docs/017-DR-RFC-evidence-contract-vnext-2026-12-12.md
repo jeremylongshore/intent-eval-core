@@ -309,6 +309,9 @@ Both cannot hold. The rule is now:
    exact algebraic test of method 129 § 5 on the counts: `passed/graded ≥ t` and
    `graded × (passed/graded − t)² ≥ z² × t × (1 − t)`.
 5. A statistic derived from another is derived from the **unrounded** value.
+   A consequence for display: a rounded lower bound can equal the threshold while the exact test
+   fails (vector MW-P13: 355 of 554 at threshold 0.6 carries `lower: 0.6` and `FAIL_LOWER_BOUND`).
+   A renderer shows the carried decision and never re-decides from the rounded bound.
 
 | Statistic                                   | Definition                                                                                                   | Range      | Rounding              |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------- | --------------------- |
@@ -375,6 +378,9 @@ cross-field rule.
 | `CRITICAL_MEMBER_UNKNOWN`        | Every must-understand entry names a member this revision defines (§ 8 rule 7).                                                                         | a later revision's names are unknown by definition |
 | `CRITICAL_MEMBER_ABSENT`, `CRITICAL_MEMBER_DUPLICATE` | A producer lists each must-understand member once and emits it. (Writer only.)                                                       | presence of another member |
 | `COVERAGE_WITHOUT_CELL`          | A passing row carries a cell for every dimension in `coverage.dimensions_evaluated`.                                                                   | `coverage` is outside `measurement` |
+| `RUNNER_PIN_MISMATCH`            | The row's `runner` is the harness `pins.harness` names.                                                                                                | `runner` is outside `measurement` |
+| `SERIALIZED_BYTES_UNDERSTATED`   | The declared signed length is at least the row's compact JSON length.                                                                                  | bytes are not visible to a schema |
+| `DUPLICATE_SKIPPED_GRADER`, `BASELINE_ARM_SAME_CONFIG` | Each skipped grader is listed once; the `without` arm uses a different configuration from the `with` arm.                            | uniqueness and comparison across members |
 | `UNKNOWN_MEMBER`                 | A producer emits no member this revision does not define. (Writer only; the JSON Schema also states this.)                                             |                           |
 | `UNKNOWN_VALUE`                  | A producer emits no value outside a closed set. A reader marks it not valid (§ 8).                                                                     |                           |
 | `PRODUCTION_SIGNING_RESERVED`    | A draft definition is never signed in production mode (§ 11.2).                                                                                        | not a property of the data |
@@ -403,7 +409,10 @@ must not validate with the closed producer schema.
    MIXING).
 5. **Absence means only "no statistics carried".** A row without `measurement` is an ordinary v1
    row.
-6. **The byte ceiling is checked before the row is parsed** (§ 10).
+6. **The byte ceiling is checked before the row is parsed** (§ 10). The caller supplies the byte
+   length of the signed statement, because only the caller holds those bytes. The reader checks it
+   from below: a declared length shorter than the row's own compact JSON is refused
+   (`SERIALIZED_BYTES_UNDERSTATED`) before anything else is read.
 7. **A must-understand member is never dropped.** `measurement.critical` lists members (`name`, or
    `cells.name` for a member of every cell) that a reader must know to decide the row. A reader
    that does not know a listed member marks the row not valid. This is what lets a later revision
@@ -707,6 +716,11 @@ registry version is not unknown; an unknown code is), item 6 by comparing `sourc
 raised version for any addition or deprecation (`REGISTRY_VERSION_NOT_RAISED`), pinning each
 source digest in the baseline, and failing instead of skipping when `origin/main` exists but the
 file does not; item 7 by `LIMITS_PRODUCER_ABOVE_PREVIOUS_CEILING`.
+Item 8 and the runner binding of item 3 are resolved as of 2026-12-17 (§ 8 rule 6,
+`RUNNER_PIN_MISMATCH`). Of item 12, the display disagreement now has a vector and a sentence in
+§ 6, and duplicate skipped graders, an identical `without` arm and a fraction not in lowest terms
+(`SPLIT_FRACTION_NOT_REDUCED`) are refused. Still open in item 12: a salt reference for
+`salted: true`, and the two digest encodings.
 
 1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
    later restrictive member (integrity flags, supersession, a split claim) would be ignored by every

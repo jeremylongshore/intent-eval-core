@@ -1173,6 +1173,41 @@
         "rules": ["MALFORMED"],
         "json_schema": "rejects"
       }
+    },
+    {
+      "id": "SP-N16",
+      "title": "A held-out fraction not in lowest terms",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 6,
+          "denominator": 20
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_FRACTION_NOT_REDUCED"],
+        "json_schema": "accepts"
+      }
     }
   ]
 }
