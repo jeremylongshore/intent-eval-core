@@ -307,8 +307,15 @@ Schemas: `schemas/draft/vnext/split-manifest.schema.json`, `split-burn.schema.js
   draft's proposal; neither the owner nor record 132 names one (§ 16).
 - A development result must not be presented as held-out. `measurement.split` is held out of
   revision 2, so a row cannot itself claim a split. A held-out claim exists only in the case
-  ledger, and it is checked there: every ledger case that claims `held_out` must be listed in the
-  held-out manifest, and that split must not be burned.
+  ledger, and it is checked there (`checkDraftCaseLedgerAgainstSplit`): every ledger case that
+  claims `held_out` must be listed in the held-out manifest, the ledger's `suite_id` must be the
+  manifest's suite (`SPLIT_SUITE_MISMATCH`), the case must carry the salted `content_digest` the
+  manifest lists for it (`SPLIT_CONTENT_MISMATCH`), and that split must not be burned. A case id
+  alone does not show that the same content was run.
+- **The row reader does not check splits.** `readDraftGateResultRow` resolves the case ledger but
+  is not given the held-out manifest, so `self_consistent_pass` says nothing about whether held-out
+  evidence is really held out. A policy that requires held-out evidence must run the split check
+  itself.
 - Not production-signed until a real split has been created and burned.
 
 ## 6. Number encoding and tolerance
@@ -743,6 +750,8 @@ Item 8 and the runner binding of item 3 are resolved as of 2026-12-17 (§ 8 rule
 Items 9–11 are resolved as of 2026-12-17: item 9 by stating that a cell decides the pass rate only
 (§ 4.2), item 10 by `errored_runs` and the rounded-comparison note (§ 5.2), item 11 by the cell's
 `judge` join key (§ 5.2).
+Item 4 is resolved as of 2026-12-17: the ledger carries `suite_id` and a salted `content_digest`
+per case, the split check compares both, and § 5.3 says the row reader does not check splits.
 
 1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
    later restrictive member (integrity flags, supersession, a split claim) would be ignored by every

@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   append-only check compares `source` and requires a raised version for any added or deprecated
   code; the limits ratchet refuses a producer limit above the previous consumer ceiling; RFC 017
   § 8 rule 2 now says a later registry version is not by itself unknown.
+- Draft split binding by content, after the same review (`lineage: dr-132@2026-12-16`): a case
+  ledger may carry `suite_id` and a salted `content_digest` per case, and the held-out check
+  refuses a claim from another suite (`SPLIT_SUITE_MISMATCH`) or whose content digest differs from
+  the manifest's (`SPLIT_CONTENT_MISMATCH`).
 - Draft judge-card join and errored runs, after the same review (`lineage: dr-132@2026-12-16`): a
   cell may name the judge that graded it (`judge`: `identity_digest`, `rubric_digest`), and
   `checkDraftJudgeCardJoin` applies a card only when criterion, judge and rubric all match; a judge

@@ -241,7 +241,9 @@ export function checkDraftCaseLedgerAgainstSplit(
   heldOut: DraftResolvedHeldOutSplit,
 ): DraftFinding[] {
   const out: DraftFinding[] = [];
-  const listed = new Set(heldOut.manifest.cases.map((entry) => entry.case_id));
+  const listed = new Map(
+    heldOut.manifest.cases.map((entry) => [entry.case_id, entry.content_digest.digest]),
+  );
   const burned = heldOut.burns.some(
     (burn) => burn.manifest.digest['sha256'] === heldOut.content_sha256,
   );
@@ -253,6 +255,22 @@ export function checkDraftCaseLedgerAgainstSplit(
           'SPLIT_MISMATCH',
           ['cases', index, 'split'],
           `Case "${entry.case_id}" claims held_out but is not in the held-out manifest. A development result is not held-out evidence.`,
+        ),
+      );
+    } else if (ledger.suite_id !== heldOut.manifest.suite_id) {
+      out.push(
+        draftFinding(
+          'SPLIT_SUITE_MISMATCH',
+          ['suite_id'],
+          `The ledger names suite "${String(ledger.suite_id)}", but the held-out manifest is for suite "${heldOut.manifest.suite_id}".`,
+        ),
+      );
+    } else if (entry.content_digest?.digest !== listed.get(entry.case_id)) {
+      out.push(
+        draftFinding(
+          'SPLIT_CONTENT_MISMATCH',
+          ['cases', index, 'content_digest'],
+          `Case "${entry.case_id}" does not carry the content digest the held-out manifest lists for it. A case id alone does not show the same content was run.`,
         ),
       );
     } else if (burned) {
