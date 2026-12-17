@@ -219,7 +219,7 @@ export function unknownMembers(input: unknown, parsed: unknown, path: DraftPath)
   }
   if (!isRecord(input) || !isRecord(parsed)) return [];
   return Object.keys(input).flatMap((key) =>
-    key in parsed
+    Object.hasOwn(parsed, key)
       ? unknownMembers(input[key], parsed[key], [...path, key])
       : [
           draftFinding(

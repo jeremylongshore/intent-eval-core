@@ -17,7 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   validators exported at `@intentsolutions/core/draft/vnext`. Every draft schema `$id` is a
   `urn:intent-eval-core:draft:vnext:` name, every draft write validator refuses production signing
   mode, and nothing here is a contract. `gate-result/v1` and every released schema, writer and
-  reader are unchanged.
+  reader are unchanged. The draft subpaths are outside semantic versioning: any release may
+  change or remove them.
+- Writer strictness: the draft unknown-member check now uses own properties, so members named
+  after `Object.prototype` methods (`constructor`, `toString` and the like) are refused.
 
 ## [0.13.0] - 2026-12-16
 

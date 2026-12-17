@@ -672,6 +672,45 @@ None of these is decided by this revision. Each is reversible until the first pr
 7. **Whether the rollout gate needs registry codes** for missing-ledger and over-limit outcomes.
 8. **Limits.** Every number, and the consumer-to-producer ratio, once staging rows exist.
 
+### 16.1 Adversarial review of revision 2 (2026-12-17)
+
+An independent adversarial review ran attacks against the built draft. Two cheap defects were fixed
+before this draft merged: the unknown-member check accepted names inherited from `Object.prototype`,
+and the draft subpaths would have shipped in the next npm release with no note that they sit outside
+semantic versioning. The rest must be resolved before the owner review package. Items 1–3 cannot be
+fixed after the first production signature.
+
+1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
+   later restrictive member (integrity flags, supersession, a split claim) would be ignored by every
+   reader of this revision. Proposed: a must-understand list in `measurement`; a reader that does not
+   know a listed member marks the row not valid.
+2. **An unknown burn `cause` un-burns a split.** Restrictive evidence must take effect when its
+    signature and references verify, whatever its closed values say.
+3. **`counts_as_pass` overclaims.** It means only "self-consistent and the decision is pass". It
+    says nothing about the policy threshold, criteria with no cell, ledger failures the row omits,
+    a missing ledger, a null expected input hash, `reported` provenance, or a missing judge card.
+    Rename it or require a policy context; bind `coverage.dimensions_evaluated` to the cells and
+    `runner` to `pins.harness`.
+4. **Split binding uses `case_id` only.** Add a salted content digest per ledger case and a suite
+    binding; the row reader does not check splits and must say so or take the split context.
+5. **Unknown registry version** is accepted on read, contrary to § 8 rule 2. Change the text or
+    the code.
+6. **Registry append-only check** does not compare `source` and allows deprecation without a
+    version bump; the main-branch comparisons skip while the files are absent from `main`.
+7. **Limits ratchet** must also require each new producer limit to stay at or below the previous
+    consumer ceiling.
+8. **"Byte ceiling before parse"** is not possible with an API that takes a parsed object and a
+    caller-supplied byte count. Take raw bytes or reword the rule.
+9. **A cell cannot express the baseline δ or a pass^k threshold**, so under-sampling against those
+    cannot be checked. Add them or state that a cell decides the pass rate only.
+10. **Judge-card fitness** can drop false passes caused by errored runs; record missing and errored
+    runs per class, and state the rounded-statistic exception.
+11. **No join key binds a cell to a judge card** beyond `criterion_id`.
+12. Nits: `salted: true` has no salt reference; interval and decision can disagree on display at
+    the boundary (needs a vector); duplicate `skipped_graders` accepted by the validator but not the
+    schema; a `without` arm identical to `with` is accepted; two encodings of one held-out fraction
+    give two manifest digests; two digest encodings in one body.
+
 ## 17. History
 
 ### 17.1 The review questions of revision 1, and where they were answered

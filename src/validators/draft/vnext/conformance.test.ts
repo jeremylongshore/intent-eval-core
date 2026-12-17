@@ -378,6 +378,46 @@ describe('draft vNext conformance vectors', () => {
     expect(checked).toBeGreaterThanOrEqual(5);
   });
 
+  it('refuses inherited Object.prototype names as unknown members, at the top and in a cell', () => {
+    const vectors = readRepoJson(
+      'schemas/draft/vnext/conformance/measurement-write.vectors.json',
+    ) as {
+      vectors: { id: string; input: unknown }[];
+    };
+    const base = vectors.vectors.find((v) => v.id === 'MW-P01')?.input;
+    if (base === undefined) throw new Error('MW-P01 missing');
+    const text = JSON.stringify(base);
+    for (const key of [
+      'constructor',
+      'toString',
+      'valueOf',
+      'hasOwnProperty',
+      'isPrototypeOf',
+      '__proto__',
+    ]) {
+      const top = JSON.parse(
+        text.replace('"methods":', `"${key}":{"smuggled":true},"methods":`),
+      ) as unknown;
+      const cell = JSON.parse(
+        text.replace('"criterion_id":', `"${key}":"x","criterion_id":`),
+      ) as unknown;
+      for (const [where, row] of [
+        ['top', top],
+        ['cell', cell],
+      ] as const) {
+        const result = validateDraftGateResultRowForWrite(row, {
+          signing_mode: 'sigstore_staging',
+          serialized_bytes: 1500,
+        });
+        expect(result.ok, `${key} at ${where}`).toBe(false);
+        expect(
+          result.findings.some((f: DraftFinding) => f.rule === 'UNKNOWN_MEMBER'),
+          `${key} at ${where}`,
+        ).toBe(true);
+      }
+    }
+  });
+
   it('uses no real model id, name or address in any vector', () => {
     for (const { name } of LOADED) {
       const text = JSON.stringify(readRepoJson(`schemas/draft/vnext/conformance/${name}`));
