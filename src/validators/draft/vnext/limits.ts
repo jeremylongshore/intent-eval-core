@@ -189,7 +189,12 @@ export function validateDraftLimitsProfile(input: unknown): DraftWriteResult {
   return { ok: findings.length === 0, findings };
 }
 
-/** The ratchet between two profile versions: a consumer ceiling never goes down. */
+/**
+ * The ratchet between two profile versions: a consumer ceiling never goes
+ * down, and a producer limit never rises above the previous consumer ceiling,
+ * so a reader still on the previous profile can read every row a producer on
+ * the new one may emit.
+ */
 export function checkDraftLimitsRatchet(
   previous: DraftLimitsProfile,
   next: DraftLimitsProfile,
@@ -207,6 +212,15 @@ export function checkDraftLimitsRatchet(
           'LIMITS_CONSUMER_CEILING_LOWERED',
           ['limits', name, 'consumer'],
           `The consumer ceiling for ${name} went from ${previous.limits[name].consumer} to ${next.limits[name].consumer}. Ceilings only rise.`,
+        ),
+      );
+    }
+    if (next.limits[name].producer > previous.limits[name].consumer) {
+      findings.push(
+        draftFinding(
+          'LIMITS_PRODUCER_ABOVE_PREVIOUS_CEILING',
+          ['limits', name, 'producer'],
+          `The producer limit for ${name} (${next.limits[name].producer}) is above the previous consumer ceiling (${previous.limits[name].consumer}), so readers on the previous profile would refuse valid rows.`,
         ),
       );
     }
