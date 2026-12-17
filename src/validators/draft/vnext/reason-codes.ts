@@ -179,7 +179,8 @@ export function validateDraftReasonCodeRegistry(input: unknown): DraftWriteResul
 /**
  * The append-only rule between two registry versions. `previous` is the
  * committed registry; `next` is the proposed one. A code may be added or
- * deprecated. Nothing else may change.
+ * deprecated, under a raised version. Nothing else may change, `source`
+ * included.
  */
 export function checkDraftReasonCodeRegistryAppendOnly(
   previous: DraftReasonCodeRegistry,
@@ -209,6 +210,7 @@ export function checkDraftReasonCodeRegistryAppendOnly(
       after.outcome_class !== before.outcome_class ||
       after.definition !== before.definition ||
       after.introduced_in !== before.introduced_in ||
+      after.source !== before.source ||
       (before.status === 'deprecated' && after.status !== 'deprecated')
     ) {
       findings.push(
@@ -219,6 +221,20 @@ export function checkDraftReasonCodeRegistryAppendOnly(
         ),
       );
     }
+  }
+  const changed =
+    next.codes.length !== previous.codes.length ||
+    next.codes.some(
+      (after) => lookupDraftReasonCode(after.code, previous)?.status !== after.status,
+    );
+  if (changed && next.version === previous.version) {
+    findings.push(
+      draftFinding(
+        'REGISTRY_VERSION_NOT_RAISED',
+        ['version'],
+        'A registry that adds or deprecates a code needs a new version, so a row can name the version it was validated against.',
+      ),
+    );
   }
   for (const after of next.codes) {
     if (!lookupDraftReasonCode(after.code, previous) && after.introduced_in <= previous.version) {

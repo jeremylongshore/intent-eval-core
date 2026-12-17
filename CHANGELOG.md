@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `self_consistent_pass` and is never true without an expected revision; a passing row must carry a
   cell for every dimension it claims (`COVERAGE_WITHOUT_CELL`). Draft only, outside semantic
   versioning.
+- Draft registry and limits rules, after the same review (`lineage: dr-132@2026-12-16`): the
+  append-only check compares `source` and requires a raised version for any added or deprecated
+  code; the limits ratchet refuses a producer limit above the previous consumer ceiling; RFC 017
+  § 8 rule 2 now says a later registry version is not by itself unknown.
 - Writer strictness: the draft unknown-member check now uses own properties, so members named
   after `Object.prototype` methods (`constructor`, `toString` and the like) are refused.
 

@@ -39,18 +39,27 @@ const readJson = (path: string) =>
   JSON.parse(readFileSync(join(REPO_ROOT, path), 'utf-8')) as unknown;
 const sha256 = (text: string) => createHash('sha256').update(text).digest('hex');
 
+/**
+ * The committed copy of `path` on origin/main. `undefined` only when origin/main
+ * itself is not available (a shallow clone). Once origin/main exists, a missing
+ * file there is an error: a rename must not silently skip the comparison.
+ */
 function committedOnMain(path: string): unknown {
   try {
-    return JSON.parse(
-      execFileSync('git', ['show', `origin/main:${path}`], {
-        cwd: REPO_ROOT,
-        encoding: 'utf-8',
-        stdio: ['ignore', 'pipe', 'ignore'],
-      }),
-    );
+    execFileSync('git', ['rev-parse', '--verify', '--quiet', 'origin/main'], {
+      cwd: REPO_ROOT,
+      stdio: 'ignore',
+    });
   } catch {
     return undefined;
   }
+  return JSON.parse(
+    execFileSync('git', ['show', `origin/main:${path}`], {
+      cwd: REPO_ROOT,
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }),
+  ) as unknown;
 }
 
 /**
@@ -59,42 +68,54 @@ function committedOnMain(path: string): unknown {
  * never removed and never re-meant, so no line here is ever edited or deleted.
  * A later registry version only adds lines.
  */
-const REGISTRY_BASELINE: readonly (readonly [string, 'pass' | 'not_pass', number, string])[] = [
+const REGISTRY_BASELINE: readonly (readonly [
+  string,
+  'pass' | 'not_pass',
+  number,
+  string,
+  string,
+])[] = [
   [
     'PASS_LOWER_BOUND',
     'pass',
     1,
     '5e2b639745feae7cfd3f57a506671697d2abe21d2e8868e6de4fb6157b539df6',
+    'ffe2917d5dc48c9dcd4594f3cd751f6fc06ac3a770f632f04b3cf560a614408b',
   ],
   [
     'FAIL_LOWER_BOUND',
     'not_pass',
     1,
     '4205d35318348837a753dd293e9f771502cbe29527f8c8929d0795c370a8247d',
+    'ffe2917d5dc48c9dcd4594f3cd751f6fc06ac3a770f632f04b3cf560a614408b',
   ],
   [
     'UNDER_SAMPLED',
     'not_pass',
     1,
     '5f15f63d065163a4bfc6cc8ecf6c7c8ab74b0b5f9683459f6f3582bd88effe22',
+    '1a68c166c3b0ad5412e8e86ee04c9da9456212f4263bb8e6409392f959bf5c05',
   ],
   [
     'JUDGE_UNVALIDATED',
     'not_pass',
     1,
     '7d52254812b16ee16678f0989dcaf7107fc92b609dad3cabb5111e531d6cac04',
+    '0b7390f685d45bec1e7efd4f1d87616ea8a58351a08269fa953ac5a0023c7162',
   ],
   [
     'HELD_OUT_MISSING',
     'not_pass',
     1,
     'b10d871afe401cf103aa2ab44a03456e237e07eca2f2714dac55ab4f45ef32c0',
+    '0cc0db1bcdccc3bbf974b12d3a32bd99ed43d1258e349e1341d3543b03f3556d',
   ],
   [
     'CASE_INVALID',
     'not_pass',
     1,
     '29077a4a75b3fec84cca52f874132aa693031decdf39bccf84f3250207b3ad65',
+    'ea6df2832ff952397ce647b9d7017aaf97c9b4bb9cc83f81116d22acb3312156',
   ],
 ];
 
@@ -133,12 +154,13 @@ describe('reason-code registry v1', () => {
     expect(lookupDraftReasonCode('x-example:PASS')).toBeUndefined();
   });
 
-  it('FAILS if an existing code changes meaning, outcome class or origin (pinned baseline)', () => {
+  it('FAILS if an existing code changes meaning, outcome class, origin or source (pinned baseline)', () => {
     const current = file.codes.map((entry) => [
       entry.code,
       entry.outcome_class,
       entry.introduced_in,
       sha256(entry.definition),
+      sha256(entry.source),
     ]);
     for (const [index, pinned] of REGISTRY_BASELINE.entries()) {
       expect(current[index], `${pinned[0]} must stay as first committed`).toEqual([...pinned]);
@@ -151,7 +173,7 @@ describe('reason-code registry v1', () => {
     expect(checkDraftReasonCodeRegistryAppendOnly(onMain!, file)).toEqual([]);
   });
   it.skipIf(onMain !== undefined)(
-    'has no registry on origin/main to compare with yet (first commit, or a shallow clone)',
+    'has no origin/main to compare the registry with (a shallow clone)',
     () => {
       expect(onMain).toBeUndefined();
     },
@@ -244,7 +266,7 @@ describe('limits profile v1', () => {
     expect(checkDraftLimitsRatchet(onMain!, file)).toEqual([]);
   });
   it.skipIf(onMain !== undefined)(
-    'has no profile on origin/main to compare with yet (first commit, or a shallow clone)',
+    'has no origin/main to compare the profile with (a shallow clone)',
     () => {
       expect(onMain).toBeUndefined();
     },

@@ -392,8 +392,11 @@ must not validate with the closed producer schema.
 2. **An unknown value is never a pass and never valid-and-ignored.** This covers every closed set:
    an enumerated value (`provenance_class`, `suite_role`, an arm, `outcome_class`), a reason code, a
    method id, an interval method or confidence, a role, a digest form, a referenced predicate type,
-   and a format or registry version. The reader **keeps the row**, marks the cell or row
-   **not valid**, and says which value it did not know.
+   and a format version. The reader **keeps the row**, marks the cell or row **not valid**, and
+   says which value it did not know. A later **registry version** is not by itself unknown: the
+   registry is append-only, so a code the reader's registry defines keeps its meaning and class in
+   every later version, and the reader checks the code against its own registry. A code the reader
+   does not know is not valid, whatever version the row names.
 3. **Not valid means not-pass.** The row is recorded as not covered. It never counts toward a
    promotion, whatever `gate_decision` or `outcome_class` it carries.
 4. **A row that is not valid does not reject the bundle.** Rows are read one at a time (DR-064,
@@ -439,7 +442,7 @@ validator. Version 1:
 Rules:
 
 - **Append-only.** A code is never removed and never given a new meaning, outcome class or origin.
-  It can only be deprecated. A new code needs a new registry version. A test fails if any committed
+  It can only be deprecated. Adding or deprecating a code needs a new registry version. A test fails if any committed
   code changes, against both a pinned baseline and the registry on `main`.
 - **A code is added by a Core pull request** whose entry cites the lab method clause or decision
   record it implements (`source`).
@@ -469,7 +472,9 @@ move without a new predicate version.
 - **On read:** an over-limit row is **not-pass** and recorded as not covered. The byte ceiling is
   checked before the row is parsed. An over-limit row never crashes a consumer and never defaults
   to pass.
-- **Ratchet:** a consumer ceiling is at or above its producer limit and only ever rises.
+- **Ratchet:** a consumer ceiling is at or above its producer limit and only ever rises, and a new
+  producer limit never exceeds the previous profile's consumer ceiling, so a reader one profile
+  behind can still read every row a producer may emit.
 - The message names the limit, the measured value, the profile version and what to do.
 
 **Every number in profile version 1 is a PLACEHOLDER: provisional, to be set from measured staging
@@ -697,6 +702,11 @@ semantic versioning. The rest must be resolved before the owner review package. 
 fixed after the first production signature, and are resolved in the draft as of 2026-12-17: item 1
 by § 8 rule 7, item 2 by § 8 rule 8, item 3 by the rename to `self_consistent_pass`, its new
 renderer rule, and `COVERAGE_WITHOUT_CELL`. Binding `runner` to `pins.harness` is still open.
+Items 5–7 are resolved as of 2026-12-17: item 5 by changing the text of § 8 rule 2 (a later
+registry version is not unknown; an unknown code is), item 6 by comparing `source`, requiring a
+raised version for any addition or deprecation (`REGISTRY_VERSION_NOT_RAISED`), pinning each
+source digest in the baseline, and failing instead of skipping when `origin/main` exists but the
+file does not; item 7 by `LIMITS_PRODUCER_ABOVE_PREVIOUS_CEILING`.
 
 1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
    later restrictive member (integrity flags, supersession, a split claim) would be ignored by every
