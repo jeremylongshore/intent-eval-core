@@ -1,0 +1,1140 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "synthetic": true,
+  "notice": "Synthetic conformance vectors. Every input was built by hand to exercise one rule. None is evidence from a real run, and no identifier, digest, model id or count in this file describes a real system.",
+  "subject": "split-manifest/v1 draft predicate body, the split-burn event, and a case ledger checked against a split",
+  "vectors": [
+    {
+      "id": "SP-P01",
+      "title": "Held-out manifest at fraction 3/10 with the exact threshold",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-P02",
+      "title": "Development manifest: unsalted content digests are allowed",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "dev",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0002",
+            "content_digest": {
+              "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "salted": false
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-P03",
+      "title": "A reader drops a member from a later revision",
+      "operation": "read_split_manifest",
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ],
+        "refresh_due": "2027-06-01"
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N01",
+      "title": "A threshold computed in floating point",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865280",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_THRESHOLD"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-N02",
+      "title": "A burned status inside the immutable manifest",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ],
+        "burned": true
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_MEMBER"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N03",
+      "title": "An unsalted content digest in a held-out manifest",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": false
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_UNSALTED_HELD_OUT"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-N04",
+      "title": "A case listed twice",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          },
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_DUPLICATE_CASE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-N05",
+      "title": "A manifest with no cases",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": []
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_EMPTY"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N06",
+      "title": "A held-out fraction of 1",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 3
+        },
+        "threshold": "18446744073709551616",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_THRESHOLD"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-N07",
+      "title": "Values this revision does not know: format, method, split, assignment and digest form",
+      "operation": "read_split_manifest",
+      "input": {
+        "format": "iep-split-manifest/2",
+        "method": "iep-task/2",
+        "suite_id": "synthetic-suite",
+        "split": "shadow",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "stratified",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "blake3:abcd",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N08",
+      "title": "Production signing of a draft definition",
+      "operation": "write_split_manifest",
+      "context": {
+        "signing_mode": "rekor_production"
+      },
+      "input": {
+        "format": "iep-split-manifest/1",
+        "method": "iep-task/1",
+        "suite_id": "synthetic-suite",
+        "split": "held_out",
+        "salt": "synthetic-salt-2026",
+        "held_out_fraction": {
+          "numerator": 3,
+          "denominator": 10
+        },
+        "threshold": "5534023222112865484",
+        "assignment": "threshold",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PRODUCTION_SIGNING_RESERVED"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-P04",
+      "title": "Burn event that references the manifest by typed reference",
+      "operation": "write_split_burn",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-burn/1",
+        "manifest": {
+          "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+          "digest": {
+            "sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679"
+          }
+        },
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "publication"
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-P05",
+      "title": "A reader drops a member from a later revision of the burn event",
+      "operation": "read_split_burn",
+      "input": {
+        "format": "iep-split-burn/1",
+        "manifest": {
+          "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+          "digest": {
+            "sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679"
+          }
+        },
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "publication",
+        "replacement_salt_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N09",
+      "title": "A burn cause, format and reference this revision does not know",
+      "operation": "read_split_burn",
+      "input": {
+        "format": "iep-split-burn/2",
+        "manifest": {
+          "predicate_type": "https://evals.intentsolutions.io/split-manifest/v2",
+          "digest": {
+            "sha512": "ab"
+          }
+        },
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "suspected"
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N10",
+      "title": "A burn date that is not a UTC instant",
+      "operation": "write_split_burn",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-split-burn/1",
+        "manifest": {
+          "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+          "digest": {
+            "sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679"
+          }
+        },
+        "burned_at": "yesterday",
+        "cause": "publication"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SPLIT_BURNED_AT"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "SP-N11",
+      "title": "Production signing of a draft burn event",
+      "operation": "write_split_burn",
+      "context": {
+        "signing_mode": "rekor_production"
+      },
+      "input": {
+        "format": "iep-split-burn/1",
+        "manifest": {
+          "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+          "digest": {
+            "sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679"
+          }
+        },
+        "burned_at": "2026-12-16T00:00:00Z",
+        "cause": "publication"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PRODUCTION_SIGNING_RESERVED"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-P06",
+      "title": "A held-out case that is listed in the held-out manifest",
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": []
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-P07",
+      "title": "A burn of another split does not affect this one",
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": [
+            {
+              "format": "iep-split-burn/1",
+              "manifest": {
+                "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+                "digest": {
+                  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "burned_at": "2026-12-16T00:00:00Z",
+              "cause": "publication"
+            }
+          ]
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-N12",
+      "title": "A development case presented as held-out",
+      "covers": ["E5: a dev-split result presented as held-out"],
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": []
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out"
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["SPLIT_MISMATCH"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-N13",
+      "title": "A held-out claim checked against a development manifest",
+      "covers": ["E5: a dev-split result presented as held-out"],
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "dev",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0002",
+                "content_digest": {
+                  "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "salted": false
+                }
+              }
+            ]
+          },
+          "content_sha256": "c0ca2b6a910482acac5c3d4a5823e6d70bf8038aeb10c7153c135f7b9c4b9cc0",
+          "burns": []
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out"
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["SPLIT_MISMATCH"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-N14",
+      "title": "A held-out claim on a burned split",
+      "covers": ["E5: a dev-split result presented as held-out"],
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": [
+            {
+              "format": "iep-split-burn/1",
+              "manifest": {
+                "predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+                "digest": {
+                  "sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679"
+                }
+              },
+              "burned_at": "2026-12-16T00:00:00Z",
+              "cause": "publication"
+            }
+          ]
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["SPLIT_BURNED"],
+        "json_schema": "not_applicable"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "registry": "iep-reasons",
+  "version": 1,
+  "append_only": true,
+  "unknown_code_rule": "not_pass",
+  "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+  "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+  "codes": [
+    {
+      "code": "PASS_LOWER_BOUND",
+      "outcome_class": "pass",
+      "introduced_in": 1,
+      "status": "active",
+      "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+      "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+    },
+    {
+      "code": "FAIL_LOWER_BOUND",
+      "outcome_class": "not_pass",
+      "introduced_in": 1,
+      "status": "active",
+      "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+      "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+    },
+    {
+      "code": "UNDER_SAMPLED",
+      "outcome_class": "not_pass",
+      "introduced_in": 1,
+      "status": "active",
+      "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+      "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+    },
+    {
+      "code": "JUDGE_UNVALIDATED",
+      "outcome_class": "not_pass",
+      "introduced_in": 1,
+      "status": "active",
+      "definition": "A model judge graded this criterion and no fit, fresh, matching judge card supports it.",
+      "source": "intent-eval-lab 130 (iep-judge/1) section 9.1"
+    },
+    {
+      "code": "HELD_OUT_MISSING",
+      "outcome_class": "not_pass",
+      "introduced_in": 1,
+      "status": "active",
+      "definition": "The ship claim does not rest on valid held-out evidence, the held-out manifest does not match the one the policy names, or a required optimizer row is missing.",
+      "source": "intent-eval-lab 131 (iep-task/1) section 5.3"
+    },
+    {
+      "code": "CASE_INVALID",
+      "outcome_class": "not_pass",
+      "introduced_in": 1,
+      "status": "active",
+      "definition": "An achievement criterion the policy gates on has no valid held-out case behind it.",
+      "source": "intent-eval-lab 131 (iep-task/1) section 3.5"
+    }
+  ]
+}

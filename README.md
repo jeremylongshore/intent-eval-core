@@ -49,6 +49,15 @@ import { evalRunTransitions, canTransition } from '@intentsolutions/core';
 canTransition(evalRunTransitions, 'queued', 'running'); // true
 ```
 
+## Draft namespace (not a contract)
+
+`@intentsolutions/core/draft/vnext` and `@intentsolutions/core/schemas/draft/vnext/*` hold the
+draft of the evidence contract vNext (RFC `000-docs/017`). They are **outside semantic
+versioning**: any release may change or remove them without a major version. Every schema `$id`
+there is a `urn:intent-eval-core:draft:vnext:` name, every write validator refuses production
+signing, and the conformance vectors are synthetic. Do not build on them except to review the
+draft.
+
 ## What this is
 
 `intent-eval-core` maintains the platform's shared contracts in two schema families:

@@ -1,0 +1,980 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "synthetic": true,
+  "notice": "Synthetic conformance vectors. Every input was built by hand to exercise one rule. None is evidence from a real run, and no identifier, digest, model id or count in this file describes a real system.",
+  "subject": "reason-code registry document and its append-only rule",
+  "vectors": [
+    {
+      "id": "RC-P01",
+      "title": "Registry version 1 as committed",
+      "operation": "validate_registry",
+      "input": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "JUDGE_UNVALIDATED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "A model judge graded this criterion and no fit, fresh, matching judge card supports it.",
+            "source": "intent-eval-lab 130 (iep-judge/1) section 9.1"
+          },
+          {
+            "code": "HELD_OUT_MISSING",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The ship claim does not rest on valid held-out evidence, the held-out manifest does not match the one the policy names, or a required optimizer row is missing.",
+            "source": "intent-eval-lab 131 (iep-task/1) section 5.3"
+          },
+          {
+            "code": "CASE_INVALID",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "An achievement criterion the policy gates on has no valid held-out case behind it.",
+            "source": "intent-eval-lab 131 (iep-task/1) section 3.5"
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "RC-N01",
+      "title": "A code listed twice",
+      "operation": "validate_registry",
+      "input": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_DUPLICATE_CODE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "RC-N02",
+      "title": "A code that claims a later registry version than the file",
+      "operation": "validate_registry",
+      "input": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "SYNTHETIC_NEW_CODE",
+            "outcome_class": "not_pass",
+            "introduced_in": 2,
+            "status": "active",
+            "definition": "Synthetic code used only by this vector.",
+            "source": "synthetic vector"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_FROM_FUTURE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "RC-N03",
+      "title": "A third outcome class",
+      "operation": "validate_registry",
+      "input": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "advisory",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "RC-P02",
+      "title": "Append: a new code under a new registry version",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "SYNTHETIC_NEW_CODE",
+            "outcome_class": "not_pass",
+            "introduced_in": 2,
+            "status": "active",
+            "definition": "Synthetic code used only by this vector.",
+            "source": "synthetic vector"
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-P03",
+      "title": "Deprecate: a code stays, marked deprecated",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "deprecated",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "SYNTHETIC_NEW_CODE",
+            "outcome_class": "not_pass",
+            "introduced_in": 2,
+            "status": "active",
+            "definition": "Synthetic code used only by this vector.",
+            "source": "synthetic vector"
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N04",
+      "title": "A code is removed",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_REMOVED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N05",
+      "title": "A code changes outcome class",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_REDEFINED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N06",
+      "title": "A code changes meaning",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence was sampled.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_REDEFINED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N07",
+      "title": "A deprecated code is made active again",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "deprecated",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_REDEFINED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N08",
+      "title": "A new code added without a new registry version",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "SYNTHETIC_NEW_CODE",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "Synthetic code used only by this vector.",
+            "source": "synthetic vector"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_BACKDATED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N09",
+      "title": "The registry version goes down",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "SYNTHETIC_NEW_CODE",
+            "outcome_class": "not_pass",
+            "introduced_in": 2,
+            "status": "active",
+            "definition": "Synthetic code used only by this vector.",
+            "source": "synthetic vector"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          },
+          {
+            "code": "SYNTHETIC_NEW_CODE",
+            "outcome_class": "not_pass",
+            "introduced_in": 2,
+            "status": "active",
+            "definition": "Synthetic code used only by this vector.",
+            "source": "synthetic vector"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_VERSION_DECREASED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "RC-N10",
+      "title": "A code changes the version it claims to come from",
+      "operation": "check_registry_append_only",
+      "previous": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 1,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "next": {
+        "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+        "registry": "iep-reasons",
+        "version": 2,
+        "append_only": true,
+        "unknown_code_rule": "not_pass",
+        "namespaced_code_syntax": "x-<namespace>:<CODE>. Reserved in the syntax for vendor and experimental codes. Never present in this registry, never valid on a first-party production signature, and read as an unknown code (not-pass) by every consumer.",
+        "gate_reasons_relationship": "gate_reasons on gate-result/v1 stays free text and unchanged. Registry codes are carried only in measurement.cells[].decision.reason. A producer may repeat a code in gate_reasons for display. A consumer never parses a code out of gate_reasons and never decides from it.",
+        "codes": [
+          {
+            "code": "PASS_LOWER_BOUND",
+            "outcome_class": "pass",
+            "introduced_in": 2,
+            "status": "active",
+            "definition": "The criterion met its pass-rate threshold in this cell: the Wilson lower bound is at least the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "FAIL_LOWER_BOUND",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The criterion did not meet its pass-rate threshold in this cell: the Wilson lower bound is below the threshold, by the exact comparison on the counts.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 5"
+          },
+          {
+            "code": "UNDER_SAMPLED",
+            "outcome_class": "not_pass",
+            "introduced_in": 1,
+            "status": "active",
+            "definition": "The evidence for this criterion in this cell is too thin to decide. A property of the evidence, not of the skill.",
+            "source": "intent-eval-lab 129 (iep-stats/1) section 6"
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_CODE_REDEFINED"],
+        "json_schema": "not_applicable"
+      }
+    }
+  ]
+}

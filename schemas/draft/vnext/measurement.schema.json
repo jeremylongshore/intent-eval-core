@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:measurement:rev2",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT gate-result/v1 `measurement` object, revision 2",
+  "description": "Draft of the additive optional `measurement` member proposed for gate-result/v1 (Core RFC 017, revision 2026-12-16; intent-eval-lab record 132, Q1). `measurement` is a proposed name. gate-result/v1 is unchanged: its canonical schema does not define this member. Supersedes draft 018a. This schema is the PRODUCER shape: closed objects and closed value sets. A reader must not validate with it. A reader drops members it does not know and treats a value it does not know as not valid (never a pass, never valid-and-ignored); use the reader functions of the draft validators. Cross-field rules a JSON Schema cannot express are enforced by the write-side validator and published as conformance vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["methods", "cells", "pins", "provenance_class", "run_completeness"],
+  "properties": {
+    "methods": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stats"],
+      "properties": {
+        "stats": {
+          "const": "iep-stats/1",
+          "description": "The statistics method. It fixes the interval methods, the confidence and the recomputation rules."
+        }
+      },
+      "description": "Method identifiers. Only `stats` is defined in this revision."
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cell", "criterion_id", "counts", "interval", "decision"],
+        "properties": {
+          "cell": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task_id",
+              "task_version",
+              "config_id",
+              "config_version",
+              "model",
+              "grader_snapshot_digest"
+            ],
+            "properties": {
+              "task_id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "task_version": {
+                "$ref": "#/$defs/identifier"
+              },
+              "config_id": {
+                "$ref": "#/$defs/identifier"
+              },
+              "config_version": {
+                "$ref": "#/$defs/identifier"
+              },
+              "model": {
+                "$ref": "#/$defs/identifier",
+                "description": "Resolved model id. Must equal pins.model_id (rule MODEL_PIN_MISMATCH)."
+              },
+              "grader_snapshot_digest": {
+                "$ref": "#/$defs/sha256_digest",
+                "description": "Digest of the grader snapshot. A cell graded by a different grader is a different cell."
+              }
+            },
+            "description": "The cell key of method iep-stats/1."
+          },
+          "criterion_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "counts": {
+            "$ref": "#/$defs/counts"
+          },
+          "interval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["method", "confidence", "lower", "upper"],
+            "properties": {
+              "method": {
+                "const": "wilson",
+                "description": "Fixed by methods.stats. Stated so a row is readable on its own; a producer may not vary it."
+              },
+              "confidence": {
+                "const": 0.95,
+                "description": "Two-sided confidence. Fixed by methods.stats."
+              },
+              "lower": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Lower bound. Encoded with at most six decimal places."
+              },
+              "upper": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Upper bound. Encoded with at most six decimal places."
+              }
+            },
+            "description": "Wilson score interval of passed / graded."
+          },
+          "pass_all_k": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["k", "estimate", "lower"],
+            "properties": {
+              "k": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Declared by the policy. 1 <= k <= graded."
+              },
+              "estimate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "C(passed, k) / C(graded, k). Encoded with at most six decimal places."
+              },
+              "lower": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "The Wilson lower bound raised to the power k. Encoded with at most six decimal places."
+              }
+            },
+            "description": "The chance that ALL k trials pass (method 129 writes pass^k). This is not pass@k, the chance that at least one of k passes. Present only when the policy declares k."
+          },
+          "baseline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["arms", "difference", "interval", "mde", "mde_reference_rate"],
+            "properties": {
+              "arms": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["arm", "config_id", "config_version", "graded", "passed"],
+                  "properties": {
+                    "arm": {
+                      "enum": ["with", "without"]
+                    },
+                    "config_id": {
+                      "$ref": "#/$defs/identifier"
+                    },
+                    "config_version": {
+                      "$ref": "#/$defs/identifier"
+                    },
+                    "graded": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "passed": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "description": "One arm of a baseline comparison. Each arm names its own config, because the arms are separate cells."
+                },
+                "description": "Exactly one `with` arm and one `without` arm. The `with` arm repeats this cell entry: its config and its graded and passed counts must equal it (rule WITH_ARM_MISMATCH)."
+              },
+              "difference": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1,
+                "description": "with rate minus without rate. Encoded with at most six decimal places."
+              },
+              "interval": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["method", "confidence", "lower", "upper"],
+                "properties": {
+                  "method": {
+                    "const": "newcombe",
+                    "description": "Fixed by methods.stats. Stated so a row is readable on its own; a producer may not vary it."
+                  },
+                  "confidence": {
+                    "const": 0.95,
+                    "description": "Two-sided confidence. Fixed by methods.stats."
+                  },
+                  "lower": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "description": "Lower bound. Encoded with at most six decimal places."
+                  },
+                  "upper": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "description": "Upper bound. Encoded with at most six decimal places."
+                  }
+                },
+                "description": "Newcombe hybrid score interval of the difference."
+              },
+              "mde": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Minimum detectable effect at 80% power. No upper bound: a value above 1 means no lift is detectable at this size. Encoded with at most six decimal places."
+              },
+              "mde_reference_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Mean of the two arms' pass rates, the rate the MDE is computed at. Encoded with at most six decimal places."
+              }
+            },
+            "description": "Comparison against a without-skill arm. Present only when a baseline was run."
+          },
+          "decision": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["threshold", "under_sampled", "reason"],
+            "properties": {
+              "threshold": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1,
+                "description": "The policy pass-rate threshold compared against the Wilson lower bound."
+              },
+              "under_sampled": {
+                "type": "boolean",
+                "description": "True when the evidence is too thin to decide. Under-sampled evidence never carries a pass."
+              },
+              "reason": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code", "outcome_class", "registry_version"],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$",
+                    "description": "A code from the reason-code registry. A reader that does not know the code treats the cell as not-pass, whatever outcome_class says."
+                  },
+                  "outcome_class": {
+                    "enum": ["pass", "not_pass"],
+                    "description": "Must equal the registry's class for the code (rule OUTCOME_CLASS_MISMATCH). Carried so an older reader can tell that a code it does not know is at least claimed as not_pass; it never upgrades an unknown code to a pass."
+                  },
+                  "registry_version": {
+                    "type": "string",
+                    "pattern": "^iep-reasons/[1-9][0-9]*$",
+                    "description": "The registry version the producer validated against."
+                  }
+                },
+                "description": "Why the emitting gate decided this cell as it did."
+              }
+            },
+            "description": "The emitting gate's own determination for this criterion in this cell, stated so a verifier can check it against the counts."
+          }
+        },
+        "description": "One criterion in one cell. There is no member that sums or averages across criteria or cells."
+      },
+      "description": "One entry per criterion per cell. Empty exactly when gate_decision is error (rule ERROR_ROW_CELLS)."
+    },
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "harness"],
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "The resolved model id the provider reported. Never an alias."
+        },
+        "harness": {
+          "$ref": "#/$defs/tool_version",
+          "description": "name@version of the executing harness. On a reported row, the external harness."
+        },
+        "judge_model_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Resolved judge model id, when a model judge graded any criterion."
+        }
+      },
+      "description": "What exactly ran."
+    },
+    "provenance_class": {
+      "enum": ["executed", "reported"],
+      "description": "executed: the signer ran the trials. A reader honours it only for a signer on its first-party runner allowlist. reported: the row was built from another harness's output. A reported row attests that the source_artifact bytes were ingested and the statistics recomputed from them. It does not attest that the other harness's result is true."
+    },
+    "run_completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partial", "skipped_graders"],
+      "properties": {
+        "partial": {
+          "type": "boolean",
+          "description": "True when the run did not complete as planned. A partial run cannot carry a pass."
+        },
+        "skipped_graders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          },
+          "uniqueItems": true,
+          "description": "Graders that did not run. Non-empty implies partial."
+        }
+      }
+    },
+    "suite_role": {
+      "enum": ["capability", "regression"],
+      "description": "Optional. The gate takes the suite role from its own policy and treats a mismatch with this value as not-pass."
+    },
+    "case_ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate_type", "digest"],
+      "properties": {
+        "predicate_type": {
+          "const": "https://evals.intentsolutions.io/case-ledger/v1",
+          "description": "The predicate type the referenced statement must carry."
+        },
+        "digest": {
+          "$ref": "#/$defs/digest_set"
+        }
+      },
+      "description": "Optional typed reference to the independently signed case ledger. `digest` is the SHA-256 of the ledger's canonical content (RFC 8785 JSON), not of its signature envelope. A reader that cannot resolve it treats the row as not-pass. The gate, not this schema, refuses a promotion that lacks a ledger."
+    },
+    "source_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["media_type", "digest"],
+      "properties": {
+        "media_type": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*$"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest_set"
+        }
+      },
+      "description": "The ingested bytes a reported row attests to. Required when provenance_class is reported and forbidden when it is executed (rule PROVENANCE_SOURCE, enforced by the write-side validator)."
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "description": "Free-text identifier. Character set is fixed here; its length limit is in the limits profile. Must not contain a client or partner name."
+    },
+    "tool_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*@[A-Za-z0-9][A-Za-z0-9._+-]*$",
+      "description": "name@version."
+    },
+    "sha256_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "digest_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "description": "in-toto DigestSet, closed to sha256 for producers."
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempted",
+        "completed",
+        "harness_failures",
+        "ungraded",
+        "graded",
+        "passed",
+        "unknown"
+      ],
+      "description": "Trial counts for one criterion in one cell. The source of truth: every statistic is derived from these.",
+      "properties": {
+        "attempted": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials started."
+        },
+        "completed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials that ran to completion. attempted = completed + harness_failures."
+        },
+        "harness_failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials that did not run because of the infrastructure. Excluded from graded."
+        },
+        "ungraded": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Completed trials with no grade. completed = graded + ungraded. Always 0 in a cell that carries a decision."
+        },
+        "graded": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Completed trials with a verdict for this criterion. The denominator of every rate. (Method 129 writes n.)"
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Graded trials whose verdict is pass. (Method 129 writes c.) passed <= graded."
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Graded trials a judge answered unknown. They count as fail and are shown separately. unknown <= graded - passed."
+        }
+      }
+    }
+  }
+}

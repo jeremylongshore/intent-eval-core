@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:limits-profile:rev1",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT evidence limits profile document",
+  "description": "Schema of the limits profile data file (limits-profile.json). Limits live in this versioned profile, not in any predicate, so a producer limit can move without a new predicate version. They are enforced on both sides and never by truncation. That a consumer ceiling never decreases between versions is enforced by checkDraftLimitsRatchet and a test, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$comment",
+    "profile",
+    "version",
+    "provisional",
+    "basis",
+    "rules",
+    "limits",
+    "observed"
+  ],
+  "properties": {
+    "$comment": {
+      "const": "DRAFT. Not frozen. Not valid for production signing."
+    },
+    "profile": {
+      "const": "iep-limits"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "provisional": {
+      "type": "boolean"
+    },
+    "basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "truncation",
+        "over_limit_on_write",
+        "over_limit_on_read",
+        "consumer_ceilings",
+        "sharding"
+      ],
+      "properties": {
+        "truncation": {
+          "const": "never"
+        },
+        "over_limit_on_write": {
+          "const": "refuse_and_split_rows"
+        },
+        "over_limit_on_read": {
+          "const": "not_pass"
+        },
+        "consumer_ceilings": {
+          "const": "only_rise"
+        },
+        "sharding": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row_bytes",
+        "cells_per_row",
+        "skipped_graders",
+        "identifier_length",
+        "ledger_cases",
+        "ledger_bytes"
+      ],
+      "properties": {
+        "row_bytes": {
+          "$ref": "#/$defs/limit"
+        },
+        "cells_per_row": {
+          "$ref": "#/$defs/limit"
+        },
+        "skipped_graders": {
+          "$ref": "#/$defs/limit"
+        },
+        "identifier_length": {
+          "$ref": "#/$defs/limit"
+        },
+        "ledger_cases": {
+          "$ref": "#/$defs/limit"
+        },
+        "ledger_bytes": {
+          "$ref": "#/$defs/limit"
+        }
+      }
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "caveat", "fixtures"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caveat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixtures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["jrig", "plugin_eval"],
+          "properties": {
+            "jrig": {
+              "$ref": "#/$defs/observed"
+            },
+            "plugin_eval": {
+              "$ref": "#/$defs/observed"
+            }
+          }
+        }
+      },
+      "description": "What the committed validation fixtures let us measure. Constructed fixtures, not staging rows; they set no limit."
+    }
+  },
+  "$defs": {
+    "limit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["producer", "consumer", "unit", "provisional", "measures"],
+      "properties": {
+        "producer": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "A producer over this value refuses to emit and splits the evidence into several rows."
+        },
+        "consumer": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "A consumer treats a row over this value as not-pass. At or above the producer limit; it only ever rises."
+        },
+        "unit": {
+          "enum": ["bytes", "items", "characters"]
+        },
+        "provisional": {
+          "type": "boolean",
+          "description": "True until the number is set from measured staging rows."
+        },
+        "measures": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cells_per_row",
+        "measurement_bytes",
+        "skipped_graders",
+        "longest_string",
+        "ledger_cases",
+        "ledger_bytes"
+      ],
+      "properties": {
+        "cells_per_row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "measurement_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_graders": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "longest_string": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ledger_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ledger_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

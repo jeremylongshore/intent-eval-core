@@ -56,7 +56,12 @@
     "./otel/v1": {
       "types": "./dist/otel/v1/index.d.ts",
       "import": "./dist/otel/v1/index.js"
-    }
+    },
+    "./draft/vnext": {
+      "types": "./dist/validators/draft/vnext/index.d.ts",
+      "import": "./dist/validators/draft/vnext/index.js"
+    },
+    "./schemas/draft/vnext/*.json": "./schemas/draft/vnext/*.json"
   },
   "files": [
     "dist",

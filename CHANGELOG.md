@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (draft, not frozen)
+
+- **Evidence contract vNext, revision 2, as a draft namespace** (`lineage: dr-132@2026-12-16`;
+  RFC `000-docs/017`). Draft JSON Schemas under `schemas/draft/vnext/` for the proposed
+  `measurement` member of `gate-result/v1`, `case-ledger/v1`, `judge-card/v1`,
+  `split-manifest/v1` and a split-burn event; the `iep-reasons` reason-code registry and the
+  `iep-limits` profile (every number a placeholder); synthetic conformance vectors; and draft
+  validators exported at `@intentsolutions/core/draft/vnext`. Every draft schema `$id` is a
+  `urn:intent-eval-core:draft:vnext:` name, every draft write validator refuses production signing
+  mode, and nothing here is a contract. `gate-result/v1` and every released schema, writer and
+  reader are unchanged. The draft subpaths are outside semantic versioning: any release may
+  change or remove them.
+- Writer strictness: the draft unknown-member check now uses own properties, so members named
+  after `Object.prototype` methods (`constructor`, `toString` and the like) are refused.
+
 ## [0.13.0] - 2026-12-16
 
 Additive. Adds reader schemas for consumers of signed evidence. Nothing is removed or changed:

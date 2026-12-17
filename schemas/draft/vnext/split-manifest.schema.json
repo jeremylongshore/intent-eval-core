@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:split-manifest:rev1",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT split-manifest/v1 predicate body",
+  "description": "Draft body of the proposed split-manifest/v1 predicate (method iep-task/1, intent-eval-lab 131 section 5; record 132, Q5). A manifest is immutable and lists the cases of one split with their content digests; its content digest identifies the split. It carries no burned status: burning is a separate signed event that references the manifest. Not production-signed until a real split has been created and burned; none exists yet. A held-out manifest is not published; a public repository may carry its digest only. This schema is the PRODUCER shape: closed objects and closed value sets. A reader must not validate with it. A reader drops members it does not know and treats a value it does not know as not valid (never a pass, never valid-and-ignored); use the reader functions of the draft validators. Cross-field rules a JSON Schema cannot express are enforced by the write-side validator and published as conformance vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "method",
+    "suite_id",
+    "split",
+    "salt",
+    "held_out_fraction",
+    "threshold",
+    "assignment",
+    "cases"
+  ],
+  "properties": {
+    "format": {
+      "const": "iep-split-manifest/1"
+    },
+    "method": {
+      "const": "iep-task/1"
+    },
+    "suite_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "split": {
+      "enum": ["dev", "held_out"]
+    },
+    "salt": {
+      "$ref": "#/$defs/identifier",
+      "description": "Chosen and recorded before any result exists."
+    },
+    "held_out_fraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numerator", "denominator"],
+      "properties": {
+        "numerator": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "description": "The held-out fraction f as an exact fraction, 0 < f < 1."
+    },
+    "threshold": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "T = floor(f * 2^64) in exact integer arithmetic, as a decimal string (an unsigned 64-bit integer does not fit a JSON number). For 3/10 it is 5534023222112865484."
+    },
+    "assignment": {
+      "enum": ["threshold", "per_criterion"],
+      "description": "threshold: a case is held out when its hash is below T. per_criterion: the small-suite rule."
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "content_digest"],
+        "properties": {
+          "case_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "content_digest": {
+            "$ref": "#/$defs/salted_digest"
+          }
+        }
+      },
+      "description": "The cases of this split. Case ids are unique. In a held_out manifest every content digest is salted."
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "description": "Free-text identifier. Character set is fixed here; its length limit is in the limits profile. Must not contain a client or partner name."
+    },
+    "sha256_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "salted_digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest", "salted"],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/sha256_digest"
+        },
+        "salted": {
+          "type": "boolean"
+        }
+      },
+      "description": "Digest of content that may not be public. `salted` says whether a secret salt was mixed in before hashing; short content hashed without one can be confirmed by brute force."
+    }
+  }
+}
