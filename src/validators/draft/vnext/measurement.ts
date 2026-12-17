@@ -154,9 +154,99 @@ export const DraftMeasurementShapeSchema = z.object({
   source_artifact: z
     .object({ media_type: z.string().regex(MEDIA_TYPE_PATTERN), digest: DraftDigestSetSchema })
     .optional(),
+  /**
+   * Must-understand members (RFC 017 § 8 rule 7). Each entry names a member of
+   * `measurement` (`name`) or of every cell (`cells.name`) that a reader must
+   * know to decide the row. A reader that does not know a listed member marks
+   * the row not valid instead of dropping the member, so a later revision can
+   * add a member that restricts a pass and older readers cannot ignore it.
+   */
+  critical: z.array(z.string()).optional(),
 });
 export type DraftMeasurement = z.infer<typeof DraftMeasurementShapeSchema>;
 type DraftCellEntry = DraftMeasurement['cells'][number];
+
+/** Members of `measurement` this revision defines. */
+export const DRAFT_MEASUREMENT_MEMBERS: readonly string[] = Object.keys(
+  DraftMeasurementShapeSchema.shape,
+);
+/** Members of a cell this revision defines. */
+export const DRAFT_CELL_MEMBERS: readonly string[] = Object.keys(CellEntrySchema.shape);
+const CRITICAL_ENTRY_PATTERN = /^(cells\.)?[a-z][a-z0-9_]*$/;
+
+/**
+ * Must-understand check. Reader and writer: every listed member must be one
+ * this revision defines. Writer only: entries are unique and each names a
+ * member the producer actually emitted.
+ */
+function criticalFindings(m: DraftMeasurement, raw: unknown, forWrite: boolean): DraftFinding[] {
+  const out: DraftFinding[] = [];
+  const entries = m.critical ?? [];
+  entries.forEach((entry, index) => {
+    const path: DraftPath = ['measurement', 'critical', index];
+    const cellMember = entry.startsWith('cells.') ? entry.slice('cells.'.length) : null;
+    const known =
+      CRITICAL_ENTRY_PATTERN.test(entry) &&
+      (cellMember === null
+        ? DRAFT_MEASUREMENT_MEMBERS.includes(entry)
+        : DRAFT_CELL_MEMBERS.includes(cellMember));
+    if (!known) {
+      out.push(
+        draftFinding(
+          'CRITICAL_MEMBER_UNKNOWN',
+          path,
+          `The producer marks "${entry}" as must-understand and this revision does not define it. The row cannot be decided without it.`,
+        ),
+      );
+      return;
+    }
+    if (!forWrite) return;
+    if (entries.indexOf(entry) !== index) {
+      out.push(draftFinding('CRITICAL_MEMBER_DUPLICATE', path, `"${entry}" is listed twice.`));
+    }
+    const record = isRecord(raw) ? raw : {};
+    const cells = Array.isArray(record['cells']) ? (record['cells'] as unknown[]) : [];
+    const present =
+      cellMember === null
+        ? Object.hasOwn(record, entry)
+        : cells.length > 0 &&
+          cells.every((cell) => isRecord(cell) && Object.hasOwn(cell, cellMember));
+    if (!present) {
+      out.push(
+        draftFinding(
+          'CRITICAL_MEMBER_ABSENT',
+          path,
+          `"${entry}" is marked must-understand but the producer did not emit it${cellMember === null ? '' : ' in every cell'}.`,
+        ),
+      );
+    }
+  });
+  return out;
+}
+
+/**
+ * A passing row may not claim a dimension it carries no statistics for: every
+ * entry of `coverage.dimensions_evaluated` needs a cell for that criterion.
+ */
+function coverageFindings(
+  m: DraftMeasurement,
+  gateDecision: string,
+  dimensions: readonly string[] | undefined,
+): DraftFinding[] {
+  if (gateDecision !== 'pass') return [];
+  const criteria = new Set(m.cells.map((cell) => cell.criterion_id));
+  return (dimensions ?? []).flatMap((dimension, index) =>
+    criteria.has(dimension)
+      ? []
+      : [
+          draftFinding(
+            'COVERAGE_WITHOUT_CELL',
+            ['coverage', 'dimensions_evaluated', index],
+            `The row passes and claims "${dimension}" as evaluated, but carries no cell for it.`,
+          ),
+        ],
+  );
+}
 
 /** Row-level members with a closed value set. */
 function rowValueFindings(m: DraftMeasurement): DraftFinding[] {
@@ -556,6 +646,12 @@ export function validateDraftGateResultRowForWrite(
   findings.push(
     ...unknownMembers(measurement, parsed.data, ['measurement']),
     ...assess(parsed.data, row.data.gate_decision, true).findings,
+    ...criticalFindings(parsed.data, measurement, true),
+    ...coverageFindings(
+      parsed.data,
+      row.data.gate_decision,
+      row.data.coverage?.dimensions_evaluated,
+    ),
     ...countLimitFindings(parsed.data, limits, 'producer'),
   );
   return { ok: findings.length === 0, findings };
@@ -603,13 +699,24 @@ export interface DraftRowReadResult {
    * pass. It does not mean reject the bundle; other rows are read on their own.
    */
   readonly status: 'valid' | 'not_valid';
-  /** True only for a valid row whose `gate_decision` is `pass`. */
-  readonly counts_as_pass: boolean;
+  /**
+   * True only for a valid row whose `gate_decision` is `pass`, read against an
+   * expected revision. It says the row is internally consistent. It is not a
+   * promotion signal: it does not compare the row's thresholds to a policy,
+   * check that the policy's required criteria have cells, require a ledger,
+   * refuse `reported` provenance, or require a judge card. A release decision
+   * applies those on top. A renderer (`expected_input_hash: null`) never gets
+   * true, because it has not checked which revision the row is about.
+   */
+  readonly self_consistent_pass: boolean;
   /** `absent`: a v1 row with no statistics, which says nothing else. */
   readonly measurement: 'absent' | 'present' | 'not_read';
   readonly findings: readonly DraftFinding[];
   /** Per cell, in order: whether its carried outcome can be believed. */
-  readonly cells: readonly { readonly verifiable: boolean; readonly counts_as_pass: boolean }[];
+  readonly cells: readonly {
+    readonly verifiable: boolean;
+    readonly self_consistent_pass: boolean;
+  }[];
   /** The measurement with unknown members dropped. Unknown values are kept for display only. */
   readonly value?: DraftMeasurement;
 }
@@ -617,7 +724,7 @@ export interface DraftRowReadResult {
 function notRead(findings: DraftFinding[]): DraftRowReadResult {
   return {
     status: 'not_valid',
-    counts_as_pass: false,
+    self_consistent_pass: false,
     measurement: 'not_read',
     findings,
     cells: [],
@@ -724,7 +831,8 @@ export function readDraftGateResultRow(
   if (!row.success) return notRead(shapeFindings(row.error, 'V1_ROW_INVALID', []));
 
   const findings: DraftFinding[] = [];
-  if (context.expected_input_hash !== null && row.data.input_hash !== context.expected_input_hash) {
+  const bound = context.expected_input_hash !== null;
+  if (bound && row.data.input_hash !== context.expected_input_hash) {
     findings.push(
       draftFinding(
         'SUBJECT_MISMATCH',
@@ -738,7 +846,7 @@ export function readDraftGateResultRow(
     const status = findings.length === 0 ? 'valid' : 'not_valid';
     return {
       status,
-      counts_as_pass: status === 'valid' && row.data.gate_decision === 'pass',
+      self_consistent_pass: bound && status === 'valid' && row.data.gate_decision === 'pass',
       measurement: 'absent',
       findings,
       cells: [],
@@ -750,7 +858,12 @@ export function readDraftGateResultRow(
   }
   const m = parsed.data;
   const assessment = assess(m, row.data.gate_decision, false);
-  findings.push(...assessment.findings, ...countLimitFindings(m, limits, 'consumer'));
+  findings.push(
+    ...assessment.findings,
+    ...criticalFindings(m, raw, false),
+    ...coverageFindings(m, row.data.gate_decision, row.data.coverage?.dimensions_evaluated),
+    ...countLimitFindings(m, limits, 'consumer'),
+  );
   if (m.provenance_class === 'executed' && context.signer !== 'first_party_runner') {
     findings.push(
       draftFinding(
@@ -765,13 +878,13 @@ export function readDraftGateResultRow(
   const status = findings.length === 0 ? 'valid' : 'not_valid';
   return {
     status,
-    counts_as_pass: status === 'valid' && row.data.gate_decision === 'pass',
+    self_consistent_pass: bound && status === 'valid' && row.data.gate_decision === 'pass',
     measurement: 'present',
     findings,
     cells: assessment.verifiable.map((verifiable, index) => ({
       verifiable,
-      counts_as_pass:
-        status === 'valid' && m.cells[index]?.decision.reason.outcome_class === 'pass',
+      self_consistent_pass:
+        bound && status === 'valid' && m.cells[index]?.decision.reason.outcome_class === 'pass',
     })),
     value: m,
   };

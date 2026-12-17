@@ -32,9 +32,10 @@ input       the document  (or `previous` and `next` for a rule between two versi
 expect
   result       accepted | refused        for a write, a validation or a version rule
                valid | not_valid         for a read or a cross-document check
-  rules        the rule identifiers reported, sorted, without repeats. Empty for a positive vector.
+  rules        the rule identifiers reported, sorted, without repeats. Empty for a positive vector,
+               except a split burn that applies despite values it does not know (§ 8 rule 8).
   json_schema  accepts | rejects | not_applicable: what the producer JSON Schema alone says
-  counts_as_pass, measurement   (read_row only)
+  self_consistent_pass, measurement   (read_row only)
 ```
 
 `not_valid` means: record the row as not covered and never count it as a pass. It is not an

@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mode, and nothing here is a contract. `gate-result/v1` and every released schema, writer and
   reader are unchanged. The draft subpaths are outside semantic versioning: any release may
   change or remove them.
+- Draft revision 2, after the 2026-12-17 adversarial review (`lineage: dr-132@2026-12-16`): a
+  must-understand list (`measurement.critical`) that a reader cannot drop; split burns apply even
+  with a cause or format the reader does not know; the reader's `counts_as_pass` is renamed
+  `self_consistent_pass` and is never true without an expected revision; a passing row must carry a
+  cell for every dimension it claims (`COVERAGE_WITHOUT_CELL`). Draft only, outside semantic
+  versioning.
 - Writer strictness: the draft unknown-member check now uses own properties, so members named
   after `Object.prototype` methods (`constructor`, `toString` and the like) are refused.
 

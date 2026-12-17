@@ -138,11 +138,14 @@ describe('existing gate-result/v1 rows validate exactly as before', () => {
     const result = readDraftGateResultRow(entry.row, {
       serialized_bytes: Buffer.byteLength(JSON.stringify(entry.row)),
       signer: 'other',
-      expected_input_hash: null,
+      expected_input_hash:
+        typeof entry.row['input_hash'] === 'string' ? entry.row['input_hash'] : null,
     });
     expect(result.status).toBe(entry.accepted ? 'valid' : 'not_valid');
     expect(result.measurement).toBe(entry.accepted ? 'absent' : 'not_read');
-    expect(result.counts_as_pass).toBe(entry.accepted && entry.row['gate_decision'] === 'pass');
+    expect(result.self_consistent_pass).toBe(
+      entry.accepted && entry.row['gate_decision'] === 'pass',
+    );
   });
 });
 
@@ -247,7 +250,7 @@ describe('what the v1 reader schemas do today with a value they do not know (cha
         expected_input_hash: null,
       });
       expect(draft.status).toBe('not_valid');
-      expect(draft.counts_as_pass).toBe(false);
+      expect(draft.self_consistent_pass).toBe(false);
     }
   });
 });
