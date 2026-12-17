@@ -11,6 +11,11 @@
     "format": {
       "const": "iep-case-ledger/1"
     },
+    "suite_id": {
+      "type": "string",
+      "description": "The suite the cases come from. A held-out claim needs it to match the manifest's suite.",
+      "$ref": "#/$defs/identifier"
+    },
     "cases": {
       "type": "array",
       "items": {
@@ -31,6 +36,10 @@
           "split": {
             "enum": ["dev", "held_out"],
             "description": "Optional until a real split exists. A held_out claim is checked against the split manifest; a development result is never held-out evidence."
+          },
+          "content_digest": {
+            "$ref": "#/$defs/salted_digest",
+            "description": "Salted digest of the case content; equal to the value the split manifest lists for this case."
           },
           "validity": {
             "enum": ["unverified", "valid", "suspect", "pass_unreliable", "fail_unreliable"],

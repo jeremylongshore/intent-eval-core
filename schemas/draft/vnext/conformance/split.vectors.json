@@ -533,6 +533,7 @@
       },
       "input": {
         "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
         "cases": [
           {
             "case_id": "case-0001",
@@ -572,7 +573,11 @@
                 }
               }
             ],
-            "split": "held_out"
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
           },
           {
             "case_id": "case-0002",
@@ -667,6 +672,7 @@
       },
       "input": {
         "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
         "cases": [
           {
             "case_id": "case-0001",
@@ -706,7 +712,11 @@
                 }
               }
             ],
-            "split": "held_out"
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
           },
           {
             "case_id": "case-0002",
@@ -790,6 +800,7 @@
       },
       "input": {
         "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
         "cases": [
           {
             "case_id": "case-0001",
@@ -913,6 +924,7 @@
       },
       "input": {
         "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
         "cases": [
           {
             "case_id": "case-0001",
@@ -991,7 +1003,11 @@
                 }
               }
             ],
-            "split": "held_out"
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "salted": false
+            }
           }
         ]
       },
@@ -1048,6 +1064,7 @@
       },
       "input": {
         "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
         "cases": [
           {
             "case_id": "case-0001",
@@ -1087,7 +1104,11 @@
                 }
               }
             ],
-            "split": "held_out"
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
           },
           {
             "case_id": "case-0002",
@@ -1207,6 +1228,383 @@
         "result": "refused",
         "rules": ["SPLIT_FRACTION_NOT_REDUCED"],
         "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "SP-N17",
+      "title": "A held-out claim from another suite",
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": []
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "suite_id": "another-suite",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["SPLIT_SUITE_MISMATCH"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-N18",
+      "title": "A held-out case with the right id but other content",
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": []
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "salted": true
+            }
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["SPLIT_CONTENT_MISMATCH"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "SP-N19",
+      "title": "A held-out case with no content digest",
+      "operation": "check_ledger_against_split",
+      "context": {
+        "held_out": {
+          "manifest": {
+            "format": "iep-split-manifest/1",
+            "method": "iep-task/1",
+            "suite_id": "synthetic-suite",
+            "split": "held_out",
+            "salt": "synthetic-salt-2026",
+            "held_out_fraction": {
+              "numerator": 3,
+              "denominator": 10
+            },
+            "threshold": "5534023222112865484",
+            "assignment": "threshold",
+            "cases": [
+              {
+                "case_id": "case-0001",
+                "content_digest": {
+                  "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "salted": true
+                }
+              }
+            ]
+          },
+          "content_sha256": "d86f6f64a0e33ae6ce1aa83c39e95b3fc10a2ed77211d4bb1d0fb9f21102d679",
+          "burns": []
+        }
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "suite_id": "synthetic-suite",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["SPLIT_CONTENT_MISMATCH"],
+        "json_schema": "not_applicable"
       }
     }
   ]

@@ -1427,6 +1427,315 @@
         "rules": ["MALFORMED"],
         "json_schema": "rejects"
       }
+    },
+    {
+      "id": "CL-P04",
+      "title": "A held-out case carries its salted content digest and the suite",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1686
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": true
+            }
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ],
+        "suite_id": "synthetic-suite"
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N14",
+      "title": "A case content digest in an unknown encoding",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1622
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "content_digest": {
+              "digest": "md5:abc",
+              "salted": true
+            }
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ],
+        "suite_id": "synthetic-suite"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N15",
+      "title": "An unsalted case content digest",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1687
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "content_digest": {
+              "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "salted": false
+            }
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ],
+        "suite_id": "synthetic-suite"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["LEDGER_UNSALTED_HELD_OUT"],
+        "json_schema": "accepts"
+      }
     }
   ]
 }

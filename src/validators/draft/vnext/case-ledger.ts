@@ -68,6 +68,11 @@ const LedgerCaseSchema = z.object({
   task_id: DraftIdentifierSchema,
   task_version: DraftIdentifierSchema,
   split: z.string().optional(),
+  /**
+   * Salted digest of the case content, the same value the split manifest lists for
+   * this case. A held-out claim binds by content, not only by `case_id`.
+   */
+  content_digest: DraftSaltedDigestSchema.optional(),
   validity: z.string().optional(),
   evidence_digests: z
     .object({
@@ -87,6 +92,8 @@ const LedgerCaseSchema = z.object({
  */
 export const DraftCaseLedgerShapeSchema = z.object({
   format: z.string(),
+  /** The suite the cases come from. A held-out claim needs it to match the manifest's suite. */
+  suite_id: DraftIdentifierSchema.optional(),
   cases: z.array(LedgerCaseSchema),
 });
 export type DraftCaseLedger = z.infer<typeof DraftCaseLedgerShapeSchema>;
@@ -125,6 +132,22 @@ export function draftCaseLedgerFindings(ledger: DraftCaseLedger): DraftFinding[]
     }
     if (entry.validity !== undefined && !DRAFT_CASE_VALIDITY.some((v) => v === entry.validity)) {
       findings.push(unknownValueFinding([...path, 'validity'], entry.validity));
+    }
+    if (entry.content_digest) {
+      if (!DRAFT_SHA256_DIGEST_PATTERN.test(entry.content_digest.digest)) {
+        findings.push(
+          unknownValueFinding([...path, 'content_digest', 'digest'], entry.content_digest.digest),
+        );
+      }
+      if (!entry.content_digest.salted) {
+        findings.push(
+          draftFinding(
+            'LEDGER_UNSALTED_HELD_OUT',
+            [...path, 'content_digest'],
+            'A case content digest must be salted, because short content can be confirmed by brute force.',
+          ),
+        );
+      }
     }
     for (const name of DRAFT_CASE_EVIDENCE_KINDS) {
       const evidence = entry.evidence_digests?.[name];
