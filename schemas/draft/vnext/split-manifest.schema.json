@@ -98,9 +98,30 @@
         },
         "salted": {
           "type": "boolean"
+        },
+        "salt_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+          "maxLength": 128,
+          "description": "Names the secret salt (never published). Required when salted is true; absent when it is false."
         }
       },
-      "description": "Digest of content that may not be public. `salted` says whether a secret salt was mixed in before hashing; short content hashed without one can be confirmed by brute force."
+      "description": "Digest of content that may not be public. `salted` says whether a secret salt was mixed in before hashing; short content hashed without one can be confirmed by brute force.",
+      "if": {
+        "properties": {
+          "salted": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": ["salt_id"]
+      },
+      "else": {
+        "not": {
+          "required": ["salt_id"]
+        }
+      }
     }
   }
 }

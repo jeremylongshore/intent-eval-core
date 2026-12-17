@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   append-only check compares `source` and requires a raised version for any added or deprecated
   code; the limits ratchet refuses a producer limit above the previous consumer ceiling; RFC 017
   § 8 rule 2 now says a later registry version is not by itself unknown.
+- Draft salt reference, after the same review (`lineage: dr-132@2026-12-16`): a salted digest
+  names its salt in `salt_id` (required when `salted` is true, absent when false;
+  `SALT_REFERENCE`), and RFC 017 § 4.4 fixes which members use a DigestSet and which a prefixed
+  digest string.
 - Draft split binding by content, after the same review (`lineage: dr-132@2026-12-16`): a case
   ledger may carry `suite_id` and a salted `content_digest` per case, and the held-out check
   refuses a claim from another suite (`SPLIT_SUITE_MISMATCH`) or whose content digest differs from

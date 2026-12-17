@@ -156,6 +156,13 @@ Every reference to another signed artifact is an object, never a bare digest str
 { "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1", "digest": { "sha256": "<64 hex>" } }
 ```
 
+**Two digest encodings, each with one job.** A reference to another signed statement or an
+ingested artifact uses the in-toto DigestSet (`{ "sha256": "<64 hex>" }`), because that is what
+in-toto subjects and verifiers already compare. A content digest inside a body (the grader
+snapshot, judge and rubric digests, case content) is a prefixed string (`sha256:<64 hex>`). Each
+member has exactly one encoding, fixed by its schema, so two producers can never write one value
+two ways. A verifier that compares across the two converts explicitly.
+
 - `digest` is an in-toto DigestSet. Producers emit `sha256` only.
 - `predicate_type` says what the referenced statement must be. A reference to plain bytes
   (`source_artifact`) carries `media_type` in its place.
@@ -265,7 +272,10 @@ Schema: `schemas/draft/vnext/case-ledger.schema.json`.
   matching tallies. The kernel implements the checks that need only the data; the verifier does the
   hashing, retrieval, signature and log checks and passes the results in.
 - A reference that resolves to nothing retrievable is not-pass.
-- A digest of content that is not public is salted. For a held-out case this is enforced.
+- A digest of content that is not public is salted. For a held-out case this is enforced. A
+  salted digest names its salt in `salt_id`; the salt itself is never published, so `salt_id` tells
+  a verifier who holds the salts which one recomputes the digest. An unsalted digest names no salt
+  (`SALT_REFERENCE`).
 - Not production-signed until a real run has produced a ledger.
 
 ### 5.2 `judge-card/v1`
@@ -752,6 +762,8 @@ Items 9–11 are resolved as of 2026-12-17: item 9 by stating that a cell decide
 `judge` join key (§ 5.2).
 Item 4 is resolved as of 2026-12-17: the ledger carries `suite_id` and a salted `content_digest`
 per case, the split check compares both, and § 5.3 says the row reader does not check splits.
+Item 12 is resolved as of 2026-12-17: the salt reference by `salt_id` (§ 5.1) and the digest
+encodings by the rule in § 4.4. Every item in this list is now resolved in the draft.
 
 1. **No member can restrict a pass later (one-way door).** § 8 rule 1 drops unknown members, so a
    later restrictive member (integrity flags, supersession, a split claim) would be ignored by every
