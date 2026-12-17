@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:split-burn:rev1",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT split-burn event body",
+  "description": "Draft body of the event that burns a held-out split (method iep-task/1, intent-eval-lab 131 section 5.4; record 132, Q5: burning is its own signed event, not a status inside an immutable manifest). The predicate identifier this draft proposes for it, split-burn/v1, has not been ruled on. A burned split is development data and cannot be restored. This schema is the PRODUCER shape: closed objects and closed value sets. A reader must not validate with it. A reader drops members it does not know and treats a value it does not know as not valid (never a pass, never valid-and-ignored); use the reader functions of the draft validators. Cross-field rules a JSON Schema cannot express are enforced by the write-side validator and published as conformance vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "manifest", "burned_at", "cause"],
+  "properties": {
+    "format": {
+      "const": "iep-split-burn/1"
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate_type", "digest"],
+      "properties": {
+        "predicate_type": {
+          "const": "https://evals.intentsolutions.io/split-manifest/v1",
+          "description": "The predicate type the referenced statement must carry."
+        },
+        "digest": {
+          "$ref": "#/$defs/digest_set"
+        }
+      },
+      "description": "Typed reference to the manifest of the split that is burned."
+    },
+    "burned_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "cause": {
+      "enum": ["optimizer_row_match", "skill_text_match", "publication", "recorded_access"],
+      "description": "How the exposure was found."
+    }
+  },
+  "$defs": {
+    "digest_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "description": "in-toto DigestSet, closed to sha256 for producers."
+    }
+  }
+}

@@ -1,0 +1,2240 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "synthetic": true,
+  "notice": "Synthetic conformance vectors. Every input was built by hand to exercise one rule. None is evidence from a real run, and no identifier, digest, model id or count in this file describes a real system.",
+  "subject": "judge-card/v1 draft predicate body",
+  "vectors": [
+    {
+      "id": "JC-P01",
+      "title": "Fit judge: the worked example of method iep-judge/1 (92 of 100 correct, 2 false passes)",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-P02",
+      "title": "A card may record that a judge is not fit",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 48,
+            "fail": 10,
+            "unknown": 2
+          },
+          "gold_fail": {
+            "pass": 6,
+            "fail": 34,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 82,
+          "lower": 0.733326,
+          "upper": 0.882998
+        },
+        "false_pass": {
+          "items": 6,
+          "lower": 0.070612,
+          "upper": 0.290724
+        },
+        "false_fail": {
+          "items": 12,
+          "lower": 0.118285,
+          "upper": 0.317818
+        },
+        "unknown_items": 2,
+        "kappa": 0.83,
+        "fit": false,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-P03",
+      "title": "A card with spot-check records",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z",
+        "spot_check_records": [
+          {
+            "digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+            "salted": true
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-P04",
+      "title": "A reader drops a member from a later revision",
+      "operation": "read_judge_card",
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z",
+        "notes_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N01",
+      "title": "An annotator given as an email address",
+      "operation": "write_judge_card",
+      "note": "The address uses the reserved example domain. A real name, address or handle is never a valid annotator value.",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["annotator.one@example.com", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_ANNOTATOR_NOT_PSEUDONYM"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N02",
+      "title": "A gold set with one annotator",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_ANNOTATORS"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N03",
+      "title": "The same annotator listed twice",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-0123456789abcdef"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_ANNOTATORS"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N04",
+      "title": "An unsalted gold-label digest",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": false
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_UNSALTED_DIGEST"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N05",
+      "title": "A judge recorded as fit whose accuracy does not reach the limit",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 48,
+            "fail": 10,
+            "unknown": 2
+          },
+          "gold_fail": {
+            "pass": 6,
+            "fail": 34,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 82,
+          "lower": 0.733326,
+          "upper": 0.882998
+        },
+        "false_pass": {
+          "items": 6,
+          "lower": 0.070612,
+          "upper": 0.290724
+        },
+        "false_fail": {
+          "items": 12,
+          "lower": 0.118285,
+          "upper": 0.317818
+        },
+        "unknown_items": 2,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_FITNESS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N06",
+      "title": "A judge recorded as fit on a gold set below the size floor",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 30,
+            "fail": 20
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 30,
+            "fail": 0,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 0,
+            "fail": 20,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 50,
+          "lower": 0.928652,
+          "upper": 1
+        },
+        "false_pass": {
+          "items": 0,
+          "lower": 0,
+          "upper": 0.161126
+        },
+        "false_fail": {
+          "items": 0,
+          "lower": 0,
+          "upper": 0.113513
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_FITNESS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N07",
+      "title": "A confusion matrix that does not sum to the class counts",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 55,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_COUNTS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N08",
+      "title": "The false-pass upper bound rounded down instead of up",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165037
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["STATISTIC_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N09",
+      "title": "A staleness flag inside the card",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z",
+        "stale": false
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_MEMBER"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N10",
+      "title": "Production signing of a draft definition",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "rekor_production"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PRODUCTION_SIGNING_RESERVED"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N11",
+      "title": "Gold labels without a verified reviewer identity",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": false,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_PROVENANCE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N12",
+      "title": "A measured date that is not a UTC instant",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "16 December 2026"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_MEASURED_AT"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N13",
+      "title": "A judge run once per item",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 1,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_RUNS"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N14",
+      "title": "Agreement out of order: alpha above its upper bound",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.5,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_AGREEMENT_RANGE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N15",
+      "title": "Values this revision does not know: format, method, settlement, confidence and digest forms",
+      "operation": "read_judge_card",
+      "input": {
+        "format": "iep-judge-card/2",
+        "method": "iep-judge/2",
+        "judge": {
+          "identity_digest": "blake3:abcd",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "blake3:abcd"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.9
+          },
+          "settlement": "majority_vote",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "blake3:abcd",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N16",
+      "title": "An accuracy bound with more than six decimal places",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.8500123456,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["STATISTIC_ENCODING"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N17",
+      "title": "Kappa outside its range",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 1.2,
+        "fit": true,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_AGREEMENT_RANGE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N19",
+      "title": "A producer submits something that is not a judge card",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "JC-N20",
+      "title": "A fit judge recorded as not fit: the result must be the recomputed one in both directions",
+      "operation": "write_judge_card",
+      "context": {
+        "signing_mode": "sigstore_staging"
+      },
+      "input": {
+        "format": "iep-judge-card/1",
+        "method": "iep-judge/1",
+        "judge": {
+          "identity_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "provider": "synthetic-provider",
+          "model_id": "synthetic-judge-2026-01-01",
+          "runner": "synthetic-harness@1.0.0"
+        },
+        "criterion": {
+          "criterion_id": "produces-valid-report",
+          "rubric_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+        },
+        "gold_set": {
+          "test_items": {
+            "digest": {
+              "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "salted": true
+            },
+            "pass": 60,
+            "fail": 40
+          },
+          "development_items": {
+            "digest": {
+              "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "salted": true
+            }
+          },
+          "annotators": ["ann-0123456789abcdef", "ann-fedcba9876543210"],
+          "agreement": {
+            "alpha": 0.86,
+            "lower": 0.78,
+            "upper": 0.93,
+            "confidence": 0.95
+          },
+          "settlement": "third_annotator",
+          "provenance": {
+            "reviewer_identity_verified": true,
+            "session_digest": {
+              "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "salted": true
+            }
+          }
+        },
+        "labels": {
+          "gold_labels_digest": {
+            "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "salted": true
+          },
+          "judge_verdicts_digest": {
+            "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "salted": true
+          }
+        },
+        "runs_per_item": 3,
+        "confusion": {
+          "gold_pass": {
+            "pass": 54,
+            "fail": 6,
+            "unknown": 0
+          },
+          "gold_fail": {
+            "pass": 2,
+            "fail": 38,
+            "unknown": 0
+          }
+        },
+        "accuracy": {
+          "correct": 92,
+          "lower": 0.850019,
+          "upper": 0.958907
+        },
+        "false_pass": {
+          "items": 2,
+          "lower": 0.013821,
+          "upper": 0.165039
+        },
+        "false_fail": {
+          "items": 6,
+          "lower": 0.046643,
+          "upper": 0.201495
+        },
+        "unknown_items": 0,
+        "kappa": 0.83,
+        "fit": false,
+        "measured_at": "2026-12-16T00:00:00Z"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["JUDGE_CARD_FITNESS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "JC-N18",
+      "title": "Not a judge card",
+      "operation": "read_judge_card",
+      "input": {
+        "format": "iep-judge-card/1"
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    }
+  ]
+}

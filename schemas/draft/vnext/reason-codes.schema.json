@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:reason-codes:rev1",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT decision reason-code registry document",
+  "description": "Schema of the reason-code registry data file (reason-codes.json). The registry is append-only: a code is never removed and never given a new meaning or outcome class; it can only be deprecated. A JSON Schema cannot express a rule between two versions of a file, so the append-only rule is enforced by checkDraftReasonCodeRegistryAppendOnly and by a test that compares the file with its committed predecessor.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$comment",
+    "registry",
+    "version",
+    "append_only",
+    "unknown_code_rule",
+    "namespaced_code_syntax",
+    "gate_reasons_relationship",
+    "codes"
+  ],
+  "properties": {
+    "$comment": {
+      "const": "DRAFT. Not frozen. Not valid for production signing."
+    },
+    "registry": {
+      "const": "iep-reasons"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "append_only": {
+      "const": true
+    },
+    "unknown_code_rule": {
+      "const": "not_pass"
+    },
+    "namespaced_code_syntax": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate_reasons_relationship": {
+      "type": "string",
+      "minLength": 1
+    },
+    "codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "outcome_class", "introduced_in", "status", "definition", "source"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"
+          },
+          "outcome_class": {
+            "enum": ["pass", "not_pass"]
+          },
+          "introduced_in": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The registry version that introduced the code."
+          },
+          "status": {
+            "enum": ["active", "deprecated"]
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The meaning. Never read from the code's name."
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

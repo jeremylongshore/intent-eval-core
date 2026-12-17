@@ -1,0 +1,4771 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "synthetic": true,
+  "notice": "Synthetic conformance vectors. Every input was built by hand to exercise one rule. None is evidence from a real run, and no identifier, digest, model id or count in this file describes a real system.",
+  "subject": "gate-result/v1 row with the draft measurement member, write side (strict producer validation)",
+  "vectors": [
+    {
+      "id": "MW-P01",
+      "title": "Minimal row: required members only, one cell, pass",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P02",
+      "title": "Full row: pass_all_k, baseline, suite_role, judge model pin and a case ledger reference",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2089
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "without",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.072146,
+                  "upper": 0.570072
+                },
+                "mde": 0.395643,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P03",
+      "title": "Fail row: 11 of 20 does not meet a 0.6 threshold",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1480
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P04",
+      "title": "Under-sampled row: 3 of 3 is below the floor for a 0.6 threshold",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1465
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 3,
+                "completed": 3,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 3,
+                "passed": 3,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.438503,
+                "upper": 1
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": true,
+                "reason": {
+                  "code": "UNDER_SAMPLED",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P05",
+      "title": "Error row: no cells, partial run, one skipped grader",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 892
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "error",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": true,
+            "skipped_graders": ["produces-valid-report"]
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P06",
+      "title": "Reported row with the digest of the ingested artifact",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1585
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "reported",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "source_artifact": {
+            "media_type": "application/json",
+            "digest": {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P07",
+      "title": "Unsigned experimental signing mode is allowed",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "unsigned_experimental",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P08",
+      "title": "Perfect record: 20 of 20, upper bound exactly 1",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1439
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 20,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.838875,
+                "upper": 1
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P09",
+      "title": "A not-pass code that does not depend on the counts (JUDGE_UNVALIDATED)",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1481
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "JUDGE_UNVALIDATED",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P10",
+      "title": "Two criteria in one row, one failing, row decision fail",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2080
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            },
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "cites-sources",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-P11",
+      "title": "Partial run with a fail decision",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1490
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": true,
+            "skipped_graders": ["cites-sources"]
+          }
+        }
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N01",
+      "title": "Counts say 17 of 20 passed; the interval is the one for 18 of 20",
+      "covers": ["E5: counts that disagree with the statistics"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 17,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["STATISTIC_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N02",
+      "title": "gate_decision is pass above a FAIL_LOWER_BOUND cell",
+      "covers": ["E5: a pass above a not-pass cell"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2050
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            },
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "cites-sources",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PASS_ABOVE_NOT_PASS_CELL"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N03",
+      "title": "Partial run with gate_decision pass",
+      "covers": ["E5: a partial run with a pass"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1445
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": true,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PARTIAL_RUN_WITH_PASS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N04",
+      "title": "Executed row that carries a source artifact",
+      "covers": ["E5: reported presented as executed"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1585
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "source_artifact": {
+            "media_type": "application/json",
+            "digest": {
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PROVENANCE_SOURCE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N05",
+      "title": "Reported row without the digest of what it ingested",
+      "covers": ["E5: reported presented as executed"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "reported",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PROVENANCE_SOURCE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N06",
+      "title": "A reason code that is not in the registry",
+      "covers": ["E5: an unknown reason code"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1479
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "NOT_IN_REGISTRY",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REASON_CODE_UNKNOWN"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N07",
+      "title": "A namespaced vendor code: reserved syntax, never emitted by a validated producer",
+      "covers": ["E5: an unknown reason code"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1486
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "x-example:CUSTOM_CHECK",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REASON_CODE_UNKNOWN"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N08",
+      "title": "FAIL_LOWER_BOUND carried with outcome class pass",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1476
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["OUTCOME_CLASS_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N09",
+      "title": "Row over the producer byte limit",
+      "covers": ["E5: an over-limit row"],
+      "operation": "write_row",
+      "note": "serialized_bytes is supplied by the caller. This vector declares a length one byte over the provisional producer limit instead of carrying 64 KiB of padding.",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 65537
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["OVER_LIMIT"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N10",
+      "title": "An identifier longer than the producer limit",
+      "covers": ["E5: an over-limit row"],
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1682
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["OVER_LIMIT"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N11",
+      "title": "Production signing of a draft definition",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "rekor_production",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PRODUCTION_SIGNING_RESERVED"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N12",
+      "title": "A signing mode the kernel does not know",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "production",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["SIGNING_MODE_UNKNOWN"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N13",
+      "title": "PASS_LOWER_BOUND on counts that do not meet the threshold",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["DECISION_DISAGREES_WITH_COUNTS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N14",
+      "title": "3 of 3 at a 0.6 threshold without the under_sampled flag",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1469
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 3,
+                "completed": 3,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 3,
+                "passed": 3,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.438503,
+                "upper": 1
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNDER_SAMPLED_FLAG"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N15",
+      "title": "Under-sampled evidence carrying a pass",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1445
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": true,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNDER_SAMPLED_FLAG"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N16",
+      "title": "attempted is not completed plus harness_failures",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 21,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["COUNTS_ARITHMETIC"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N17",
+      "title": "An ungraded trial in a cell that carries a decision",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 21,
+                "completed": 21,
+                "harness_failures": 0,
+                "ungraded": 1,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["COUNTS_ARITHMETIC"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N18",
+      "title": "Interval bounds in the wrong order",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.972134,
+                "upper": 0.698966
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["INTERVAL_BOUNDS", "STATISTIC_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N19",
+      "title": "A statistic with more than six decimal places",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1449
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698965837,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["STATISTIC_ENCODING"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N20",
+      "title": "pass_all_k with k larger than graded",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2090
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 21,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "without",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.072146,
+                  "upper": 0.570072
+                },
+                "mde": 0.395643,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PASS_ALL_K_UNDEFINED"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N21",
+      "title": "pass_all_k carrying the pass@k value (at least one of k) instead of all-k",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2082
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 1,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "without",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.072146,
+                  "upper": 0.570072
+                },
+                "mde": 0.395643,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["STATISTIC_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N22",
+      "title": "A baseline with two \"with\" arms",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2086
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "with",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.072146,
+                  "upper": 0.570072
+                },
+                "mde": 0.395643,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["BASELINE_ARMS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N23",
+      "title": "The \"with\" arm does not repeat the cell counts",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2086
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 17
+                  },
+                  {
+                    "arm": "without",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.3,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.015282,
+                  "upper": 0.529696
+                },
+                "mde": 0.406048,
+                "mde_reference_rate": 0.7
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["WITH_ARM_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N24",
+      "title": "cell.model differs from pins.model_id",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1444
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "another-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MODEL_PIN_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N25",
+      "title": "Two entries for the same criterion in the same cell",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2054
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            },
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["DUPLICATE_CELL"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N26",
+      "title": "Error row that carries a decided cell",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1481
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "error",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["ERROR_ROW_CELLS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N27",
+      "title": "Pass row with no cells",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 839
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["ERROR_ROW_CELLS"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N28",
+      "title": "A member held out of this revision (split)",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1479
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "split": {
+            "evaluated": "held_out"
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_MEMBER"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N29",
+      "title": "An empty flags array: the held-out member that reads as \"checked and clean\"",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1469
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "reward_hack_flags": []
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_MEMBER"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N30",
+      "title": "A statistics method this revision does not know",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/2"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N31",
+      "title": "The held-out self_generated baseline arm",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2096
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "self_generated",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.072146,
+                  "upper": 0.570072
+                },
+                "mde": 0.395643,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N32",
+      "title": "The gate-result/v1 part of the row is invalid",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1387
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:short",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["V1_ROW_INVALID"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N33",
+      "title": "A required member is missing (pins.harness)",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1410
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N34",
+      "title": "A threshold of 1 can never be met",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1444
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 1,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["THRESHOLD_RANGE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N35",
+      "title": "A skipped grader on a run not marked partial",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1495
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": ["cites-sources"]
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PARTIAL_FLAG"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N36",
+      "title": "A producer names a registry version it was not validated against",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1446
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/2"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["REGISTRY_VERSION_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N37",
+      "title": "The MDE computed with other constants than the method text states",
+      "operation": "write_row",
+      "note": "Method iep-stats/1 writes the multiplier as 1.960 + 0.842. The value below uses the unrounded quantiles and differs in the fifth decimal place.",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2089
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "without",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.072146,
+                  "upper": 0.570072
+                },
+                "mde": 0.395585,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["STATISTIC_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N38",
+      "title": "A baseline difference interval in the wrong order",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 2089
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "pass_all_k": {
+                "k": 3,
+                "estimate": 0.715789,
+                "lower": 0.341483
+              },
+              "baseline": {
+                "arms": [
+                  {
+                    "arm": "with",
+                    "config_id": "with-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 18
+                  },
+                  {
+                    "arm": "without",
+                    "config_id": "without-skill",
+                    "config_version": "1",
+                    "graded": 20,
+                    "passed": 11
+                  }
+                ],
+                "difference": 0.35,
+                "interval": {
+                  "method": "newcombe",
+                  "confidence": 0.95,
+                  "lower": 0.570072,
+                  "upper": 0.072146
+                },
+                "mde": 0.395643,
+                "mde_reference_rate": 0.725
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0",
+            "judge_model_id": "synthetic-judge-2026-01-01"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "suite_role": "capability",
+          "case_ledger": {
+            "predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+            "digest": {
+              "sha256": "6611390d76fe12d8e039eb317e78ca651894e25735fd037a4345551b2ee09c7d"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["INTERVAL_BOUNDS", "STATISTIC_MISMATCH"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N39",
+      "title": "A case ledger reference given as a bare digest string",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1534
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "case_ledger": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N40",
+      "title": "A row object without the measurement member is not a draft row",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 605
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MALFORMED"],
+        "json_schema": "not_applicable"
+      }
+    },
+    {
+      "id": "MW-N41",
+      "title": "UNDER_SAMPLED carried with the under_sampled flag false",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1477
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 11,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.342085,
+                "upper": 0.741802
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "UNDER_SAMPLED",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNDER_SAMPLED_FLAG"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "MW-N42",
+      "title": "An unknown digest algorithm in the source artifact reference",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1523
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "pass",
+        "gate_reasons": [],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "PASS_LOWER_BOUND",
+                  "outcome_class": "pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "reported",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          },
+          "source_artifact": {
+            "media_type": "application/json",
+            "digest": {
+              "sha512": "ab"
+            }
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "MW-N43",
+      "title": "FAIL_LOWER_BOUND on counts that meet the threshold",
+      "operation": "write_row",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1480
+      },
+      "input": {
+        "gate_id": "synthetic-harness:ci:behavioral-eval",
+        "gate_name": "behavioral-eval",
+        "gate_version": "1.0.0",
+        "gate_decision": "fail",
+        "gate_reasons": ["synthetic vector: not a pass"],
+        "coverage": {
+          "dimensions_evaluated": ["produces-valid-report"],
+          "dimensions_skipped": []
+        },
+        "policy_ref": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee:tests/TESTING.md",
+        "policy_hash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "evaluated_at": "2026-12-16T00:00:00Z",
+        "runner": "synthetic-harness@1.0.0",
+        "commit_sha": "abc1234",
+        "measurement": {
+          "methods": {
+            "stats": "iep-stats/1"
+          },
+          "cells": [
+            {
+              "cell": {
+                "task_id": "t-01",
+                "task_version": "1",
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              },
+              "criterion_id": "produces-valid-report",
+              "counts": {
+                "attempted": 20,
+                "completed": 20,
+                "harness_failures": 0,
+                "ungraded": 0,
+                "graded": 20,
+                "passed": 18,
+                "unknown": 0
+              },
+              "interval": {
+                "method": "wilson",
+                "confidence": 0.95,
+                "lower": 0.698966,
+                "upper": 0.972134
+              },
+              "decision": {
+                "threshold": 0.6,
+                "under_sampled": false,
+                "reason": {
+                  "code": "FAIL_LOWER_BOUND",
+                  "outcome_class": "not_pass",
+                  "registry_version": "iep-reasons/1"
+                }
+              }
+            }
+          ],
+          "pins": {
+            "model_id": "synthetic-model-2026-01-01",
+            "harness": "synthetic-harness@1.0.0"
+          },
+          "provenance_class": "executed",
+          "run_completeness": {
+            "partial": false,
+            "skipped_graders": []
+          }
+        }
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["DECISION_DISAGREES_WITH_COUNTS"],
+        "json_schema": "accepts"
+      }
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:judge-card:rev1",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT judge-card/v1 predicate body",
+  "description": "Draft body of the proposed judge-card/v1 predicate: one judge and one criterion measured against human-labelled test items (method iep-judge/1, intent-eval-lab 130 section 7; record 132, Q5). Not production-signed until a real gold set labelled by at least two human annotators exists; none exists yet. The card carries identifiers, counts, statistics and salted digests only. It carries no client content, no annotator name, email address or handle, and no staleness flag: it records when it was measured and the reader decides staleness. This schema is the PRODUCER shape: closed objects and closed value sets. A reader must not validate with it. A reader drops members it does not know and treats a value it does not know as not valid (never a pass, never valid-and-ignored); use the reader functions of the draft validators. Cross-field rules a JSON Schema cannot express are enforced by the write-side validator and published as conformance vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "method",
+    "judge",
+    "criterion",
+    "gold_set",
+    "labels",
+    "runs_per_item",
+    "confusion",
+    "accuracy",
+    "false_pass",
+    "false_fail",
+    "unknown_items",
+    "kappa",
+    "fit",
+    "measured_at"
+  ],
+  "properties": {
+    "format": {
+      "const": "iep-judge-card/1"
+    },
+    "method": {
+      "const": "iep-judge/1"
+    },
+    "judge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity_digest", "provider", "model_id", "runner"],
+      "properties": {
+        "identity_digest": {
+          "$ref": "#/$defs/sha256_digest",
+          "description": "SHA-256 over the canonical JSON of the full judge configuration. Changing any part makes a new judge."
+        },
+        "provider": {
+          "$ref": "#/$defs/identifier"
+        },
+        "model_id": {
+          "$ref": "#/$defs/identifier",
+          "description": "Resolved model id. Never an alias."
+        },
+        "runner": {
+          "$ref": "#/$defs/tool_version"
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion_id", "rubric_digest"],
+      "properties": {
+        "criterion_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "rubric_digest": {
+          "$ref": "#/$defs/sha256_digest"
+        }
+      }
+    },
+    "gold_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "test_items",
+        "development_items",
+        "annotators",
+        "agreement",
+        "settlement",
+        "provenance"
+      ],
+      "properties": {
+        "test_items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["digest", "pass", "fail"],
+          "properties": {
+            "digest": {
+              "$ref": "#/$defs/salted_digest"
+            },
+            "pass": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Gold-pass test items."
+            },
+            "fail": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Gold-fail test items."
+            }
+          }
+        },
+        "development_items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["digest"],
+          "properties": {
+            "digest": {
+              "$ref": "#/$defs/salted_digest"
+            }
+          }
+        },
+        "annotators": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^ann-[a-f0-9]{16,64}$"
+          },
+          "description": "Opaque pseudonyms only, derived with a salt that is new for each card, so a pseudonym is never stable across cards. A name, an email address or a handle is not a valid value."
+        },
+        "agreement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["alpha", "lower", "upper", "confidence"],
+          "properties": {
+            "alpha": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "lower": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "upper": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            "confidence": {
+              "const": 0.95
+            }
+          },
+          "description": "Krippendorff's alpha on the independent first-pass labels, with its bootstrap interval."
+        },
+        "settlement": {
+          "enum": ["third_annotator", "recorded_discussion"]
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reviewer_identity_verified", "session_digest"],
+          "properties": {
+            "reviewer_identity_verified": {
+              "type": "boolean"
+            },
+            "session_digest": {
+              "$ref": "#/$defs/salted_digest"
+            }
+          },
+          "description": "Label provenance: a verified reviewer identity and a pinned session."
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gold_labels_digest", "judge_verdicts_digest"],
+      "properties": {
+        "gold_labels_digest": {
+          "$ref": "#/$defs/salted_digest"
+        },
+        "judge_verdicts_digest": {
+          "$ref": "#/$defs/salted_digest"
+        }
+      },
+      "description": "Digests of the per-item gold labels and of every per-run judge verdict, so a verifier can rebuild the confusion matrix."
+    },
+    "runs_per_item": {
+      "const": 3
+    },
+    "confusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gold_pass", "gold_fail"],
+      "properties": {
+        "gold_pass": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pass", "fail", "unknown"],
+          "properties": {
+            "pass": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fail": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "gold_fail": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["pass", "fail", "unknown"],
+          "properties": {
+            "pass": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fail": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "description": "Item judge labels against gold labels. Each row sums to its class count."
+    },
+    "accuracy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correct", "lower", "upper"],
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lower": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Wilson lower bound. Encoded with at most six decimal places."
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Wilson upper bound. Encoded with at most six decimal places."
+        }
+      },
+      "description": "Correct items over all test items."
+    },
+    "false_pass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "lower", "upper"],
+      "properties": {
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lower": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Wilson lower bound. Encoded with at most six decimal places."
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Wilson upper bound. Encoded with at most six decimal places."
+        }
+      },
+      "description": "False-pass items over gold-fail items. `upper` is rounded up to six decimal places and is the bound the method writes f_U."
+    },
+    "false_fail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "lower", "upper"],
+      "properties": {
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lower": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Wilson lower bound. Encoded with at most six decimal places."
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Wilson upper bound. Encoded with at most six decimal places."
+        }
+      },
+      "description": "False-fail items over gold-pass items."
+    },
+    "unknown_items": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kappa": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "description": "Cohen's kappa. A diagnostic, not a fitness limit."
+    },
+    "fit": {
+      "type": "boolean",
+      "description": "The fitness result. Must equal the result recomputed from the recorded counts and agreement (rule JUDGE_CARD_FITNESS)."
+    },
+    "measured_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "spot_check_records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/salted_digest"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "description": "Free-text identifier. Character set is fixed here; its length limit is in the limits profile. Must not contain a client or partner name."
+    },
+    "tool_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*@[A-Za-z0-9][A-Za-z0-9._+-]*$",
+      "description": "name@version."
+    },
+    "sha256_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "salted_digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest", "salted"],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/sha256_digest"
+        },
+        "salted": {
+          "type": "boolean"
+        }
+      },
+      "description": "Digest of content that may not be public. `salted` says whether a secret salt was mixed in before hashing; short content hashed without one can be confirmed by brute force."
+    }
+  }
+}

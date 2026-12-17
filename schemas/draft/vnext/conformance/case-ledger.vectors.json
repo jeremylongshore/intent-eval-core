@@ -1,0 +1,1432 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "synthetic": true,
+  "notice": "Synthetic conformance vectors. Every input was built by hand to exercise one rule. None is evidence from a real run, and no identifier, digest, model id or count in this file describes a real system.",
+  "subject": "case-ledger/v1 draft predicate body",
+  "vectors": [
+    {
+      "id": "CL-P01",
+      "title": "Minimal ledger: two cases, tallies only",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1522
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-P02",
+      "title": "Ledger with a split, a validity status and salted evidence digests",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1811
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "evidence_digests": {
+              "reference_solution": {
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+                "salted": true
+              },
+              "null_run": {
+                "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+                "salted": true
+              }
+            },
+            "validity": "valid"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "accepted",
+        "rules": [],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-P03",
+      "title": "A reader drops a member from a later revision",
+      "operation": "read_case_ledger",
+      "context": {
+        "serialized_bytes": 1619
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "reviewer_note_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "valid",
+        "rules": [],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N01",
+      "title": "Two cases share an id",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1522
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["LEDGER_DUPLICATE_CASE"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N02",
+      "title": "A split value this revision does not know",
+      "operation": "read_case_ledger",
+      "context": {
+        "serialized_bytes": 1539
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "shadow"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N03",
+      "title": "An unsalted digest of held-out content",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1793
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "evidence_digests": {
+              "reference_solution": {
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+                "salted": true
+              },
+              "null_run": {
+                "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+                "salted": false
+              }
+            }
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["LEDGER_UNSALTED_HELD_OUT"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N04",
+      "title": "Two tallies of one case for the same criterion and cell",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1519
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["LEDGER_DUPLICATE_TALLY"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N05",
+      "title": "Tally counts that do not add up",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1523
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 11,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["COUNTS_ARITHMETIC"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N06",
+      "title": "A producer emits a member this revision does not define",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 1578
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "transcript": "case content does not belong in a ledger"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["UNKNOWN_MEMBER"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N07",
+      "title": "A ledger format this revision does not know",
+      "operation": "read_case_ledger",
+      "context": {
+        "serialized_bytes": 1522
+      },
+      "input": {
+        "format": "iep-case-ledger/2",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N08",
+      "title": "Production signing of a draft definition",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "rekor_production",
+        "serialized_bytes": 1522
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["PRODUCTION_SIGNING_RESERVED"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N09",
+      "title": "Ledger over the producer byte limit",
+      "operation": "write_case_ledger",
+      "note": "serialized_bytes is supplied by the caller; the vector declares a length over the provisional limit.",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 4194305
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["OVER_LIMIT"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N10",
+      "title": "Ledger over the consumer byte ceiling: refused before it is read",
+      "operation": "read_case_ledger",
+      "note": "serialized_bytes is supplied by the caller; the vector declares a length over the provisional ceiling.",
+      "context": {
+        "serialized_bytes": 16777217
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ]
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["OVER_LIMIT"],
+        "json_schema": "accepts"
+      }
+    },
+    {
+      "id": "CL-N11",
+      "title": "Not a ledger",
+      "operation": "write_case_ledger",
+      "context": {
+        "signing_mode": "sigstore_staging",
+        "serialized_bytes": 30
+      },
+      "input": {
+        "format": "iep-case-ledger/1"
+      },
+      "expect": {
+        "result": "refused",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N12",
+      "title": "A validity status and digests this revision does not know",
+      "operation": "read_case_ledger",
+      "context": {
+        "serialized_bytes": 1694
+      },
+      "input": {
+        "format": "iep-case-ledger/1",
+        "cases": [
+          {
+            "case_id": "case-0001",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "blake3:abcd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 6,
+                  "unknown": 0
+                }
+              }
+            ],
+            "split": "held_out",
+            "evidence_digests": {
+              "reference_solution": {
+                "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+                "salted": true
+              },
+              "null_run": {
+                "digest": "md5:abcd",
+                "salted": true
+              }
+            },
+            "validity": "quarantined"
+          },
+          {
+            "case_id": "case-0002",
+            "task_id": "t-01",
+            "task_version": "1",
+            "tallies": [
+              {
+                "config_id": "with-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 9,
+                  "unknown": 0
+                }
+              },
+              {
+                "config_id": "without-skill",
+                "config_version": "1",
+                "model": "synthetic-model-2026-01-01",
+                "grader_snapshot_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "criterion_id": "produces-valid-report",
+                "counts": {
+                  "attempted": 10,
+                  "completed": 10,
+                  "harness_failures": 0,
+                  "ungraded": 0,
+                  "graded": 10,
+                  "passed": 5,
+                  "unknown": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": {
+        "result": "not_valid",
+        "rules": ["UNKNOWN_VALUE"],
+        "json_schema": "rejects"
+      }
+    },
+    {
+      "id": "CL-N13",
+      "title": "Unreadable ledger content",
+      "operation": "read_case_ledger",
+      "context": {
+        "serialized_bytes": 2
+      },
+      "input": [],
+      "expect": {
+        "result": "not_valid",
+        "rules": ["MALFORMED"],
+        "json_schema": "rejects"
+      }
+    }
+  ]
+}

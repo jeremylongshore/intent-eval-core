@@ -1,0 +1,122 @@
+{
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT @intentsolutions/core evidence contract vNext catalog",
+  "description": "Catalog of the draft artifacts under schemas/draft/vnext/. None is a contract. Names, shapes, rule identifiers and predicate identifiers may change until the owner authorizes the first production signature. The intended predicate types below are recorded so draft rows can be signed to the staging transparency log under the final identifiers (intent-eval-lab record 132, Q6); recording one here mints nothing, and every draft write validator refuses rekor_production.",
+  "status": {
+    "status": "draft",
+    "frozen": false,
+    "production_signing": "refused"
+  },
+  "signing_mode": "sigstore_staging",
+  "governing_record": "intent-eval-lab 000-docs/132-AT-DECR-evidence-vnext-isedc-review.md",
+  "design": "000-docs/017-DR-RFC-evidence-contract-vnext-2026-12-12.md (revision 2026-12-16)",
+  "schemas": {
+    "measurement": {
+      "path": "measurement.schema.json",
+      "title": "gate-result/v1 measurement object, revision 2 (producer shape)",
+      "kind": "member",
+      "status": "draft",
+      "extends": "https://evals.intentsolutions.io/gate-result/v1",
+      "supersedes": "000-docs/018a-AA-EVAL-vnext-draft-measurement-schema.json"
+    },
+    "case-ledger": {
+      "path": "case-ledger.schema.json",
+      "title": "case-ledger/v1 predicate body (producer shape)",
+      "kind": "predicate",
+      "status": "draft",
+      "intended_predicate_type": "https://evals.intentsolutions.io/case-ledger/v1",
+      "real_instance_exists": false
+    },
+    "judge-card": {
+      "path": "judge-card.schema.json",
+      "title": "judge-card/v1 predicate body (producer shape)",
+      "kind": "predicate",
+      "status": "draft",
+      "intended_predicate_type": "https://evals.intentsolutions.io/judge-card/v1",
+      "real_instance_exists": false
+    },
+    "split-manifest": {
+      "path": "split-manifest.schema.json",
+      "title": "split-manifest/v1 predicate body (producer shape)",
+      "kind": "predicate",
+      "status": "draft",
+      "intended_predicate_type": "https://evals.intentsolutions.io/split-manifest/v1",
+      "real_instance_exists": false
+    },
+    "split-burn": {
+      "path": "split-burn.schema.json",
+      "title": "split-burn event body (producer shape)",
+      "kind": "predicate",
+      "status": "draft",
+      "intended_predicate_type": "https://evals.intentsolutions.io/split-burn/v1",
+      "real_instance_exists": false,
+      "identifier_status": "proposed by this draft; not named by the owner or by record 132"
+    },
+    "reason-codes-schema": {
+      "path": "reason-codes.schema.json",
+      "title": "Schema of the reason-code registry document",
+      "kind": "registry-schema",
+      "status": "draft"
+    },
+    "reason-codes": {
+      "path": "reason-codes.json",
+      "title": "Decision reason-code registry iep-reasons, version 1 (append-only)",
+      "kind": "registry",
+      "status": "draft"
+    },
+    "limits-profile-schema": {
+      "path": "limits-profile.schema.json",
+      "title": "Schema of the limits profile document",
+      "kind": "profile-schema",
+      "status": "draft"
+    },
+    "limits-profile": {
+      "path": "limits-profile.json",
+      "title": "Evidence limits profile iep-limits, version 1 (every number provisional)",
+      "kind": "profile",
+      "status": "draft"
+    },
+    "vectors-measurement-write": {
+      "path": "conformance/measurement-write.vectors.json",
+      "title": "Conformance vectors: row with the draft measurement member, write side (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    },
+    "vectors-measurement-read": {
+      "path": "conformance/measurement-read.vectors.json",
+      "title": "Conformance vectors: row with the draft measurement member, read side (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    },
+    "vectors-case-ledger": {
+      "path": "conformance/case-ledger.vectors.json",
+      "title": "Conformance vectors: case ledger (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    },
+    "vectors-judge-card": {
+      "path": "conformance/judge-card.vectors.json",
+      "title": "Conformance vectors: judge card (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    },
+    "vectors-split": {
+      "path": "conformance/split.vectors.json",
+      "title": "Conformance vectors: split manifest, split-burn event, ledger against split (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    },
+    "vectors-reason-codes": {
+      "path": "conformance/reason-codes.vectors.json",
+      "title": "Conformance vectors: reason-code registry and its append-only rule (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    },
+    "vectors-limits": {
+      "path": "conformance/limits.vectors.json",
+      "title": "Conformance vectors: limits profile and its ratchet rule (synthetic)",
+      "kind": "conformance-vectors",
+      "status": "draft"
+    }
+  }
+}

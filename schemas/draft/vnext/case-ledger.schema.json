@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-eval-core:draft:vnext:case-ledger:rev1",
+  "$comment": "DRAFT. Not frozen. Not valid for production signing.",
+  "title": "DRAFT case-ledger/v1 predicate body",
+  "description": "Draft body of the proposed case-ledger/v1 predicate (intent-eval-lab record 132, Q2). The ledger is signed on its own as an in-toto Statement whose subject is the subject of the row that references it. A row references the SHA-256 of this body's RFC 8785 canonical JSON, not the signature envelope, so re-signing never breaks the link. The body names its own format. Not production-signed until a real run has produced a ledger. This schema is the PRODUCER shape: closed objects and closed value sets. A reader must not validate with it. A reader drops members it does not know and treats a value it does not know as not valid (never a pass, never valid-and-ignored); use the reader functions of the draft validators. Cross-field rules a JSON Schema cannot express are enforced by the write-side validator and published as conformance vectors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "cases"],
+  "properties": {
+    "format": {
+      "const": "iep-case-ledger/1"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "task_id", "task_version", "tallies"],
+        "properties": {
+          "case_id": {
+            "$ref": "#/$defs/identifier",
+            "description": "Opaque, unique within the ledger. Must not carry case content or a client name."
+          },
+          "task_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "task_version": {
+            "$ref": "#/$defs/identifier"
+          },
+          "split": {
+            "enum": ["dev", "held_out"],
+            "description": "Optional until a real split exists. A held_out claim is checked against the split manifest; a development result is never held-out evidence."
+          },
+          "validity": {
+            "enum": ["unverified", "valid", "suspect", "pass_unreliable", "fail_unreliable"],
+            "description": "Optional. Case validity status of method iep-task/1."
+          },
+          "evidence_digests": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reference_solution": {
+                "$ref": "#/$defs/salted_digest"
+              },
+              "null_run": {
+                "$ref": "#/$defs/salted_digest"
+              }
+            },
+            "description": "Optional digests of the case's validity evidence. For a held_out case each must be salted."
+          },
+          "tallies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "config_id",
+                "config_version",
+                "model",
+                "grader_snapshot_digest",
+                "criterion_id",
+                "counts"
+              ],
+              "properties": {
+                "config_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "config_version": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "model": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "grader_snapshot_digest": {
+                  "$ref": "#/$defs/sha256_digest"
+                },
+                "criterion_id": {
+                  "$ref": "#/$defs/identifier"
+                },
+                "counts": {
+                  "$ref": "#/$defs/counts"
+                }
+              },
+              "description": "The trials this case contributed to one criterion in one cell. At most one tally per criterion and cell."
+            }
+          }
+        }
+      },
+      "description": "One entry per case. The counts of every cell in the referencing row must equal the sum of the matching tallies."
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$",
+      "description": "Free-text identifier. Character set is fixed here; its length limit is in the limits profile. Must not contain a client or partner name."
+    },
+    "sha256_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "salted_digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest", "salted"],
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/sha256_digest"
+        },
+        "salted": {
+          "type": "boolean"
+        }
+      },
+      "description": "Digest of content that may not be public. `salted` says whether a secret salt was mixed in before hashing; short content hashed without one can be confirmed by brute force."
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempted",
+        "completed",
+        "harness_failures",
+        "ungraded",
+        "graded",
+        "passed",
+        "unknown"
+      ],
+      "description": "Trial counts for one criterion in one cell. The source of truth: every statistic is derived from these.",
+      "properties": {
+        "attempted": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials started."
+        },
+        "completed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials that ran to completion. attempted = completed + harness_failures."
+        },
+        "harness_failures": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Trials that did not run because of the infrastructure. Excluded from graded."
+        },
+        "ungraded": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Completed trials with no grade. completed = graded + ungraded. Always 0 in a cell that carries a decision."
+        },
+        "graded": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Completed trials with a verdict for this criterion. The denominator of every rate. (Method 129 writes n.)"
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Graded trials whose verdict is pass. (Method 129 writes c.) passed <= graded."
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Graded trials a judge answered unknown. They count as fail and are shown separately. unknown <= graded - passed."
+        }
+      }
+    }
+  }
+}
